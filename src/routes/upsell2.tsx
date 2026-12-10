@@ -24,7 +24,7 @@ export const Route = createFileRoute("/upsell2")({
       title={<>Espere! Seu treino merece uma <span className="text-brand">trilha sonora</span> 🎧</>}
       pitch="Quem treina com música corre mais e desiste menos. Por isso liberamos uma oferta que só aparece agora, para quem está montando a academia em casa."
       productName="JBL PartyBox Stage 320"
-      productSubtitle="Caixa De Som Bluetooth Partybox Stage 320 Jbl - Branca"
+      productSubtitle="Caixa De Som Bluetooth Partybox Stage 320 Jbl - Preto"
       benefits={[
         "Som potente que enche a casa e passa por cima do barulho da esteira",
         "Bateria longa: dura vários treinos sem recarregar",

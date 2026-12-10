@@ -1,25 +1,3 @@
-import media52 from "@/assets/reference/d338fdbdaf5a769b.webp.asset.json";
-import media53 from "@/assets/reference/fc88feb0b4afc82a.webp.asset.json";
-import media54 from "@/assets/reference/6c6b104d9846a3a6.webp.asset.json";
-import media55 from "@/assets/reference/765ebb52db7296a1.webp.asset.json";
-import media56 from "@/assets/reference/898b1f42c428de36.webp.asset.json";
-import media57 from "@/assets/reference/f66f566ff3d181db.webp.asset.json";
-import media58 from "@/assets/reference/2a268499aebfb8b4.webp.asset.json";
-import media59 from "@/assets/reference/ad53bc5cc534dd56.webp.asset.json";
-import media60 from "@/assets/reference/225aae4c051e35cf.webp.asset.json";
-import media61 from "@/assets/reference/577d927239d6e29f.webp.asset.json";
-import media62 from "@/assets/reference/6d47b89983b598f2.webp.asset.json";
-import media63 from "@/assets/reference/3cd62a1c7b97143a.webp.asset.json";
-import media64 from "@/assets/reference/07447b43ed41e05d.webp.asset.json";
-import media65 from "@/assets/reference/facb15e9afa6d70d.webp.asset.json";
-import media66 from "@/assets/reference/87d89393eb4b2614.webp.asset.json";
-import media67 from "@/assets/reference/632629fcf2b5a95a.webp.asset.json";
-import media68 from "@/assets/reference/01798eba985c796c.webp.asset.json";
-import media69 from "@/assets/reference/0eb6201990baf0e7.webp.asset.json";
-import media70 from "@/assets/reference/341689e6934ba7c9.webp.asset.json";
-import media71 from "@/assets/reference/04dd4ad23f3245db.webp.asset.json";
-import media72 from "@/assets/reference/3d779617975c3531.webp.asset.json";
-import media73 from "@/assets/reference/060f2329bdf99b9e.webp.asset.json";
 import media124 from "@/assets/reference/620315e8474e8376.webp.asset.json";
 import media125 from "@/assets/reference/54291b7ffe8cfb1c.webp.asset.json";
 import media126 from "@/assets/reference/dc3c411abf7291bf.webp.asset.json";
@@ -32,13 +10,6 @@ import media134 from "@/assets/reference/4f7829ae3e347b7c.webp.asset.json";
 import media135 from "@/assets/reference/b340b8f331a7f5fe.webp.asset.json";
 import media136 from "@/assets/reference/1df3221ff7ae4342.webp.asset.json";
 import media137 from "@/assets/reference/1b2e1491ad22042d.webp.asset.json";
-import media156 from "@/assets/reference/bd726aeee514d461.webp.asset.json";
-import media157 from "@/assets/reference/5e78d8e11068caa8.webp.asset.json";
-import media158 from "@/assets/reference/92b0732a4dc1e8f9.webp.asset.json";
-import media159 from "@/assets/reference/b651f7603991c4d2.webp.asset.json";
-import media160 from "@/assets/reference/63954400e224d848.webp.asset.json";
-import media163 from "@/assets/reference/e43059b5dc66f33a.webp.asset.json";
-import media201 from "@/assets/reference/63357038d7e875f4.webp.asset.json";
 import bicicletaReview01 from "@/assets/products/bicicleta/bicicleta-review-01.webp.asset.json";
 import bicicletaReview02 from "@/assets/products/bicicleta/bicicleta-review-02.webp.asset.json";
 import bicicletaReview03 from "@/assets/products/bicicleta/bicicleta-review-03.webp.asset.json";
@@ -72,6 +43,34 @@ import bicicletaCarrossel06 from "@/assets/products/bicicleta/bicicleta-carrosse
 import bicicletaCarrossel07 from "@/assets/products/bicicleta/bicicleta-carrossel-07.webp.asset.json";
 import bicicletaCarrossel08 from "@/assets/products/bicicleta/bicicleta-carrossel-08.webp.asset.json";
 import bicicletaCarrossel09 from "@/assets/products/bicicleta/bicicleta-carrossel-09.webp.asset.json";
+import caixaJblCarrossel01 from "@/assets/products/caixa-jbl/caixa-jbl-carrossel-01.webp.asset.json";
+import caixaJblCarrossel02 from "@/assets/products/caixa-jbl/caixa-jbl-carrossel-02.webp.asset.json";
+import caixaJblCarrossel03 from "@/assets/products/caixa-jbl/caixa-jbl-carrossel-03.webp.asset.json";
+import caixaJblCarrossel04 from "@/assets/products/caixa-jbl/caixa-jbl-carrossel-04.webp.asset.json";
+import caixaJblCarrossel05 from "@/assets/products/caixa-jbl/caixa-jbl-carrossel-05.webp.asset.json";
+import caixaJblCarrossel06 from "@/assets/products/caixa-jbl/caixa-jbl-carrossel-06.webp.asset.json";
+import caixaJblReview01 from "@/assets/products/caixa-jbl/caixa-jbl-review-01.webp.asset.json";
+import caixaJblReview02 from "@/assets/products/caixa-jbl/caixa-jbl-review-02.webp.asset.json";
+import caixaJblReview03 from "@/assets/products/caixa-jbl/caixa-jbl-review-03.webp.asset.json";
+import caixaJblReview04 from "@/assets/products/caixa-jbl/caixa-jbl-review-04.webp.asset.json";
+import caixaJblReview05 from "@/assets/products/caixa-jbl/caixa-jbl-review-05.webp.asset.json";
+import caixaJblReview06 from "@/assets/products/caixa-jbl/caixa-jbl-review-06.webp.asset.json";
+import caixaJblReview07 from "@/assets/products/caixa-jbl/caixa-jbl-review-07.webp.asset.json";
+import caixaJblReview08 from "@/assets/products/caixa-jbl/caixa-jbl-review-08.webp.asset.json";
+import caixaJblReview09 from "@/assets/products/caixa-jbl/caixa-jbl-review-09.webp.asset.json";
+import caixaJblReview10 from "@/assets/products/caixa-jbl/caixa-jbl-review-10.webp.asset.json";
+import caixaJblReview11 from "@/assets/products/caixa-jbl/caixa-jbl-review-11.webp.asset.json";
+import caixaJblReview12 from "@/assets/products/caixa-jbl/caixa-jbl-review-12.webp.asset.json";
+import caixaJblReview13 from "@/assets/products/caixa-jbl/caixa-jbl-review-13.webp.asset.json";
+import caixaJblReview14 from "@/assets/products/caixa-jbl/caixa-jbl-review-14.webp.asset.json";
+import caixaJblReview15 from "@/assets/products/caixa-jbl/caixa-jbl-review-15.webp.asset.json";
+import caixaJblReview16 from "@/assets/products/caixa-jbl/caixa-jbl-review-16.webp.asset.json";
+import caixaJblReview17 from "@/assets/products/caixa-jbl/caixa-jbl-review-17.webp.asset.json";
+import caixaJblReview18 from "@/assets/products/caixa-jbl/caixa-jbl-review-18.webp.asset.json";
+import caixaJblReview19 from "@/assets/products/caixa-jbl/caixa-jbl-review-19.webp.asset.json";
+import caixaJblReview20 from "@/assets/products/caixa-jbl/caixa-jbl-review-20.webp.asset.json";
+import caixaJblReview21 from "@/assets/products/caixa-jbl/caixa-jbl-review-21.webp.asset.json";
+import caixaJblReview22 from "@/assets/products/caixa-jbl/caixa-jbl-review-22.webp.asset.json";
 import type { Product } from "./products";
 
 export const referenceProductsPart2: Product[] = [
@@ -271,15 +270,15 @@ export const referenceProductsPart2: Product[] = [
   },
   {
     "id": "ref-20454",
-    "title": "Caixa De Som Bluetooth Partybox Stage 320 Jbl - Branca Branco",
+    "title": "Caixa De Som Bluetooth Partybox Stage 320 Jbl - Preto",
     "shortName": "Caixa JBL PartyBox Stage 320",
     "images": [
-      media156.url,
-      media157.url,
-      media158.url,
-      media159.url,
-      media160.url,
-      media163.url
+      caixaJblCarrossel01.url,
+      caixaJblCarrossel02.url,
+      caixaJblCarrossel03.url,
+      caixaJblCarrossel04.url,
+      caixaJblCarrossel05.url,
+      caixaJblCarrossel06.url
     ],
     "price": 77.9,
     "originalPrice": 3469.0,
@@ -294,16 +293,15 @@ export const referenceProductsPart2: Product[] = [
     "freeShipping": true,
     "variations": [
       {
-        "name": "Caixa De Som Bluetooth Partybox Stage 320 Jbl - Branca Branco",
-        "image": media201.url,
+        "name": "Caixa De Som Bluetooth Partybox Stage 320 Jbl - Preto",
+        "image": caixaJblCarrossel01.url,
         "images": [
-          media201.url,
-          media156.url,
-          media157.url,
-          media158.url,
-          media159.url,
-          media160.url,
-          media163.url
+          caixaJblCarrossel01.url,
+          caixaJblCarrossel02.url,
+          caixaJblCarrossel03.url,
+          caixaJblCarrossel04.url,
+          caixaJblCarrossel05.url,
+          caixaJblCarrossel06.url
         ]
       }
     ],
@@ -331,10 +329,10 @@ export const referenceProductsPart2: Product[] = [
         "avatar": media124.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media52.url,
-          media53.url,
-          media54.url,
-          media55.url
+          caixaJblReview01.url,
+          caixaJblReview02.url,
+          caixaJblReview03.url,
+          caixaJblReview04.url
         ]
       },
       {
@@ -345,10 +343,10 @@ export const referenceProductsPart2: Product[] = [
         "avatar": media125.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media56.url,
-          media57.url,
-          media58.url,
-          media59.url
+          caixaJblReview05.url,
+          caixaJblReview06.url,
+          caixaJblReview07.url,
+          caixaJblReview08.url
         ]
       },
       {
@@ -359,10 +357,10 @@ export const referenceProductsPart2: Product[] = [
         "avatar": media126.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media60.url,
-          media61.url,
-          media62.url,
-          media63.url
+          caixaJblReview09.url,
+          caixaJblReview10.url,
+          caixaJblReview11.url,
+          caixaJblReview12.url
         ]
       },
       {
@@ -373,9 +371,9 @@ export const referenceProductsPart2: Product[] = [
         "avatar": media127.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media64.url,
-          media65.url,
-          media66.url
+          caixaJblReview13.url,
+          caixaJblReview14.url,
+          caixaJblReview15.url
         ]
       },
       {
@@ -386,13 +384,13 @@ export const referenceProductsPart2: Product[] = [
         "avatar": media128.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media67.url,
-          media68.url,
-          media69.url,
-          media70.url,
-          media71.url,
-          media72.url,
-          media73.url
+          caixaJblReview16.url,
+          caixaJblReview17.url,
+          caixaJblReview18.url,
+          caixaJblReview19.url,
+          caixaJblReview20.url,
+          caixaJblReview21.url,
+          caixaJblReview22.url
         ]
       }
     ],
