@@ -38,14 +38,6 @@ import media158 from "@/assets/reference/92b0732a4dc1e8f9.webp.asset.json";
 import media159 from "@/assets/reference/b651f7603991c4d2.webp.asset.json";
 import media160 from "@/assets/reference/63954400e224d848.webp.asset.json";
 import media163 from "@/assets/reference/e43059b5dc66f33a.webp.asset.json";
-import media176 from "@/assets/reference/43167c056fa75c8c.webp.asset.json";
-import media177 from "@/assets/reference/d47705f81c7fa0f8.webp.asset.json";
-import media178 from "@/assets/reference/f3842675833a2c41.webp.asset.json";
-import media179 from "@/assets/reference/c9fe2365c7b47e94.webp.asset.json";
-import media180 from "@/assets/reference/f2a0c394eabdf9d7.webp.asset.json";
-import media181 from "@/assets/reference/a5e93da9405c7525.webp.asset.json";
-import media182 from "@/assets/reference/0ec78fdb61a67326.webp.asset.json";
-import media183 from "@/assets/reference/b5ded60523264bd8.webp.asset.json";
 import media201 from "@/assets/reference/63357038d7e875f4.webp.asset.json";
 import bicicletaReview01 from "@/assets/products/bicicleta/bicicleta-review-01.webp.asset.json";
 import bicicletaReview02 from "@/assets/products/bicicleta/bicicleta-review-02.webp.asset.json";
@@ -71,6 +63,15 @@ import bicicletaReview21 from "@/assets/products/bicicleta/bicicleta-review-21.w
 import bicicletaReview22 from "@/assets/products/bicicleta/bicicleta-review-22.webp.asset.json";
 import bicicletaReview23 from "@/assets/products/bicicleta/bicicleta-review-23.webp.asset.json";
 import bicicletaReview24 from "@/assets/products/bicicleta/bicicleta-review-24.webp.asset.json";
+import bicicletaCarrossel01 from "@/assets/products/bicicleta/bicicleta-carrossel-01.webp.asset.json";
+import bicicletaCarrossel02 from "@/assets/products/bicicleta/bicicleta-carrossel-02.webp.asset.json";
+import bicicletaCarrossel03 from "@/assets/products/bicicleta/bicicleta-carrossel-03.webp.asset.json";
+import bicicletaCarrossel04 from "@/assets/products/bicicleta/bicicleta-carrossel-04.webp.asset.json";
+import bicicletaCarrossel05 from "@/assets/products/bicicleta/bicicleta-carrossel-05.webp.asset.json";
+import bicicletaCarrossel06 from "@/assets/products/bicicleta/bicicleta-carrossel-06.webp.asset.json";
+import bicicletaCarrossel07 from "@/assets/products/bicicleta/bicicleta-carrossel-07.webp.asset.json";
+import bicicletaCarrossel08 from "@/assets/products/bicicleta/bicicleta-carrossel-08.webp.asset.json";
+import bicicletaCarrossel09 from "@/assets/products/bicicleta/bicicleta-carrossel-09.webp.asset.json";
 import type { Product } from "./products";
 
 export const referenceProductsPart2: Product[] = [
@@ -79,14 +80,15 @@ export const referenceProductsPart2: Product[] = [
     "title": "Bicicleta Spinning Ergométrica Para Exercícios Com Monitor Profissional Sport Suporta até 120kg",
     "shortName": "Bicicleta spinning",
     "images": [
-      media183.url,
-      media180.url,
-      media178.url,
-      media179.url,
-      media177.url,
-      media176.url,
-      media182.url,
-      media181.url
+      bicicletaCarrossel01.url,
+      bicicletaCarrossel02.url,
+      bicicletaCarrossel03.url,
+      bicicletaCarrossel04.url,
+      bicicletaCarrossel05.url,
+      bicicletaCarrossel06.url,
+      bicicletaCarrossel07.url,
+      bicicletaCarrossel08.url,
+      bicicletaCarrossel09.url
     ],
     "price": 77.9,
     "originalPrice": 625.0,
@@ -102,16 +104,17 @@ export const referenceProductsPart2: Product[] = [
     "variations": [
       {
         "name": "Preta",
-        "image": media183.url,
+        "image": bicicletaCarrossel01.url,
         "images": [
-          media183.url,
-          media180.url,
-          media178.url,
-          media179.url,
-          media177.url,
-          media176.url,
-          media182.url,
-          media181.url
+          bicicletaCarrossel01.url,
+          bicicletaCarrossel02.url,
+          bicicletaCarrossel03.url,
+          bicicletaCarrossel04.url,
+          bicicletaCarrossel05.url,
+          bicicletaCarrossel06.url,
+          bicicletaCarrossel07.url,
+          bicicletaCarrossel08.url,
+          bicicletaCarrossel09.url
         ]
       }
     ],

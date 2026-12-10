@@ -19,3 +19,4 @@
 - [x] Esteira: 4 fotos reais de clientes do Mercado Livre, uma por avaliação (o anúncio só tem 4).
 - [ ] Esteira: faltam 11 fotos para chegar a 3 por avaliação — aguardando outra fonte do usuário.
 - [x] Bicicleta: 24 fotos reais de clientes do Mercado Livre nas 7 avaliações, mantendo textos e quantidades.
+- [x] Bicicleta: carrossel com as 9 fotos enviadas pelo usuário (também na opção Preta); nomes completos nas 7 avaliações.
