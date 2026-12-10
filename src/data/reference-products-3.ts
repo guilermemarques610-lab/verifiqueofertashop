@@ -1,50 +1,49 @@
-import media29 from "@/assets/reference/06aceab63f3a6f09.webp.asset.json";
-import media30 from "@/assets/reference/e0e538905a181f47.webp.asset.json";
-import media31 from "@/assets/reference/1a4a4e76ccacda20.webp.asset.json";
-import media32 from "@/assets/reference/9ac42748b5dfeac4.webp.asset.json";
-import media33 from "@/assets/reference/83e3478ef3e7d5c3.webp.asset.json";
-import media34 from "@/assets/reference/102b05065ded9feb.webp.asset.json";
-import media35 from "@/assets/reference/bf3e55bf6886a971.webp.asset.json";
-import media36 from "@/assets/reference/477b1be78acd0a6f.webp.asset.json";
-import media37 from "@/assets/reference/45616609aa99087a.webp.asset.json";
-import media38 from "@/assets/reference/d08bdc6b6d68959c.webp.asset.json";
-import media39 from "@/assets/reference/390245b6dde322a9.webp.asset.json";
-import media40 from "@/assets/reference/6d888e800541c311.webp.asset.json";
-import media41 from "@/assets/reference/0657d4f579fdb2c7.webp.asset.json";
-import media42 from "@/assets/reference/79797f4dc68e578d.webp.asset.json";
-import media43 from "@/assets/reference/4c0054679d558fd0.webp.asset.json";
-import media44 from "@/assets/reference/60ee0ccf7b31e61b.webp.asset.json";
-import media45 from "@/assets/reference/dfe698e8a4a77a24.webp.asset.json";
-import media46 from "@/assets/reference/29df185ad50ea705.webp.asset.json";
-import media47 from "@/assets/reference/bdea708afdefbb00.webp.asset.json";
-import media48 from "@/assets/reference/703a74ec7f6bf1fc.webp.asset.json";
-import media49 from "@/assets/reference/25867df362c90ee7.webp.asset.json";
-import media50 from "@/assets/reference/996aab8ac6930587.webp.asset.json";
-import media51 from "@/assets/reference/839e860a68450346.webp.asset.json";
 import media119 from "@/assets/reference/d8a4c6f4e1284648.webp.asset.json";
 import media120 from "@/assets/reference/f3b6f17119e6aa13.webp.asset.json";
 import media121 from "@/assets/reference/96494683abdda57e.webp.asset.json";
 import media122 from "@/assets/reference/e528721b32b8d929.webp.asset.json";
 import media123 from "@/assets/reference/e59950d8bd6b68d9.webp.asset.json";
-import media152 from "@/assets/reference/0bf49109c61947f0.webp.asset.json";
-import media153 from "@/assets/reference/f8b79b6949e5736c.webp.asset.json";
-import media154 from "@/assets/reference/f5f0b058bb7364c3.webp.asset.json";
-import media155 from "@/assets/reference/0ae6e62335a86f32.webp.asset.json";
-import media162 from "@/assets/reference/3d498e03ad3483eb.webp.asset.json";
-import media200 from "@/assets/reference/355a686850e00ec8.webp.asset.json";
+import jblCharge6Carrossel01 from "@/assets/products/jbl-charge-6/jbl-charge-6-carrossel-01.webp.asset.json";
+import jblCharge6Carrossel02 from "@/assets/products/jbl-charge-6/jbl-charge-6-carrossel-02.webp.asset.json";
+import jblCharge6Carrossel03 from "@/assets/products/jbl-charge-6/jbl-charge-6-carrossel-03.webp.asset.json";
+import jblCharge6Carrossel04 from "@/assets/products/jbl-charge-6/jbl-charge-6-carrossel-04.webp.asset.json";
+import jblCharge6Carrossel05 from "@/assets/products/jbl-charge-6/jbl-charge-6-carrossel-05.webp.asset.json";
+import jblCharge6Review01 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-01.webp.asset.json";
+import jblCharge6Review02 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-02.webp.asset.json";
+import jblCharge6Review03 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-03.webp.asset.json";
+import jblCharge6Review04 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-04.webp.asset.json";
+import jblCharge6Review05 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-05.webp.asset.json";
+import jblCharge6Review06 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-06.webp.asset.json";
+import jblCharge6Review07 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-07.webp.asset.json";
+import jblCharge6Review08 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-08.webp.asset.json";
+import jblCharge6Review09 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-09.webp.asset.json";
+import jblCharge6Review10 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-10.webp.asset.json";
+import jblCharge6Review11 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-11.webp.asset.json";
+import jblCharge6Review12 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-12.webp.asset.json";
+import jblCharge6Review13 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-13.webp.asset.json";
+import jblCharge6Review14 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-14.webp.asset.json";
+import jblCharge6Review15 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-15.webp.asset.json";
+import jblCharge6Review16 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-16.webp.asset.json";
+import jblCharge6Review17 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-17.webp.asset.json";
+import jblCharge6Review18 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-18.webp.asset.json";
+import jblCharge6Review19 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-19.webp.asset.json";
+import jblCharge6Review20 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-20.webp.asset.json";
+import jblCharge6Review21 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-21.webp.asset.json";
+import jblCharge6Review22 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-22.webp.asset.json";
+import jblCharge6Review23 from "@/assets/products/jbl-charge-6/jbl-charge-6-review-23.webp.asset.json";
 import type { Product } from "./products";
 
 export const referenceProductsPart3: Product[] = [
   {
     "id": "ref-20453",
-    "title": "Caixa De Som Bluetooth Jbl Charge 6 Azul",
+    "title": "Caixa de Som Bluetooth, JBL Charge 6",
     "shortName": "Caixa JBL Charge 6",
     "images": [
-      media152.url,
-      media153.url,
-      media154.url,
-      media155.url,
-      media162.url
+      jblCharge6Carrossel01.url,
+      jblCharge6Carrossel02.url,
+      jblCharge6Carrossel03.url,
+      jblCharge6Carrossel04.url,
+      jblCharge6Carrossel05.url
     ],
     "price": 47.2,
     "originalPrice": 1049.0,
@@ -59,15 +58,14 @@ export const referenceProductsPart3: Product[] = [
     "freeShipping": true,
     "variations": [
       {
-        "name": "Caixa De Som Bluetooth Jbl Charge 6 Azul",
-        "image": media200.url,
+        "name": "Caixa de Som Bluetooth, JBL Charge 6",
+        "image": jblCharge6Carrossel01.url,
         "images": [
-          media200.url,
-          media152.url,
-          media153.url,
-          media154.url,
-          media155.url,
-          media162.url
+          jblCharge6Carrossel01.url,
+          jblCharge6Carrossel02.url,
+          jblCharge6Carrossel03.url,
+          jblCharge6Carrossel04.url,
+          jblCharge6Carrossel05.url
         ]
       }
     ],
@@ -95,12 +93,12 @@ export const referenceProductsPart3: Product[] = [
         "avatar": media119.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media29.url,
-          media30.url,
-          media31.url,
-          media32.url,
-          media33.url,
-          media34.url
+          jblCharge6Review01.url,
+          jblCharge6Review02.url,
+          jblCharge6Review03.url,
+          jblCharge6Review04.url,
+          jblCharge6Review05.url,
+          jblCharge6Review06.url
         ]
       },
       {
@@ -111,9 +109,9 @@ export const referenceProductsPart3: Product[] = [
         "avatar": media120.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media35.url,
-          media36.url,
-          media37.url
+          jblCharge6Review07.url,
+          jblCharge6Review08.url,
+          jblCharge6Review09.url
         ]
       },
       {
@@ -124,10 +122,10 @@ export const referenceProductsPart3: Product[] = [
         "avatar": media121.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media38.url,
-          media39.url,
-          media40.url,
-          media41.url
+          jblCharge6Review10.url,
+          jblCharge6Review11.url,
+          jblCharge6Review12.url,
+          jblCharge6Review13.url
         ]
       },
       {
@@ -138,10 +136,10 @@ export const referenceProductsPart3: Product[] = [
         "avatar": media122.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media42.url,
-          media43.url,
-          media44.url,
-          media45.url
+          jblCharge6Review14.url,
+          jblCharge6Review15.url,
+          jblCharge6Review16.url,
+          jblCharge6Review17.url
         ]
       },
       {
@@ -152,12 +150,12 @@ export const referenceProductsPart3: Product[] = [
         "avatar": media123.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media46.url,
-          media47.url,
-          media48.url,
-          media49.url,
-          media50.url,
-          media51.url
+          jblCharge6Review18.url,
+          jblCharge6Review19.url,
+          jblCharge6Review20.url,
+          jblCharge6Review21.url,
+          jblCharge6Review22.url,
+          jblCharge6Review23.url
         ]
       }
     ],
@@ -171,7 +169,7 @@ export const referenceProductsPart3: Product[] = [
     },
     "moreFromStore": [],
     "description": [
-      "Caixa De Som Bluetooth JBL Charge 6 Azul",
+      "Caixa de Som Bluetooth, JBL Charge 6",
       "Toque e carregue em qualquer lugar",
       "A Charge 6 é tudo o que adoramos: novas reviravoltas, revelações e maior impacto. Com um som que pulsa como nunca antes, melhor conectividade, construção mais robusta e até 28 horas de reprodução, a Charge 6 é uma fera sonora portátil.",
       "Redesenhamos parte do hardware e incluímos nosso novíssimo JBL AI Sound Boost, um algoritmo de processamento de áudio inteligente. O resultado final? A Charge 6 é muito superior aos concorrentes de sua classe de peso, pois preenche os ambientes com som completo, rico e imersivo.",

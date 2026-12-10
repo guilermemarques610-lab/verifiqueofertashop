@@ -24,7 +24,7 @@ export const Route = createFileRoute("/downsell")({
       title={<>Tudo bem! Que tal a <span className="text-brand">mini JBL</span> no seu treino? 🎶</>}
       pitch="Entendemos, a PartyBox é grande demais para alguns. A JBL Charge 6 cabe na mão, fica do lado da esteira e garante sua música em todo treino."
       productName="JBL Charge 6"
-      productSubtitle="Caixa De Som Bluetooth JBL Charge 6 Azul"
+      productSubtitle="Caixa de Som Bluetooth, JBL Charge 6"
       benefits={[
         "Compacta: cabe no suporte da esteira ou na mochila",
         "Resistente a água e suor",
