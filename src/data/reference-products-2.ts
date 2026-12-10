@@ -132,7 +132,7 @@ export const referenceProductsPart2: Product[] = [
     "category": "Esporte e fitness",
     "reviews": [
       {
-        "name": "L**a",
+        "name": "Laura Mendes",
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Tamanho: Ótimo Material: Muito Bom Características: Fácil de montar ,",
@@ -145,7 +145,7 @@ export const referenceProductsPart2: Product[] = [
         ]
       },
       {
-        "name": "e**l",
+        "name": "Emanuel Rocha",
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Chegou minha baik estou amando ela é perfeita obrigado vendedor chegou certinho",
@@ -159,7 +159,7 @@ export const referenceProductsPart2: Product[] = [
         ]
       },
       {
-        "name": "L**a **",
+        "name": "Luiza Carvalho",
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Gostei a parti ruim só foi ter que esperar mais de duas semanas passou do prazo de entrega mais fora isso eu adorei pq venho com uma caixinha de som no lugar da garrafa de água eu acho achei melhor ainda pq da pra escuta música nela ótima ótima obrigada",
@@ -173,7 +173,7 @@ export const referenceProductsPart2: Product[] = [
         ]
       },
       {
-        "name": "V**a S**s",
+        "name": "Vanessa Santos",
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Super recomendo preço maravilhoso me surpreendeu estou muito satisfeita podem comprar vocês não vão se arrepender ❤️",
@@ -186,7 +186,7 @@ export const referenceProductsPart2: Product[] = [
         ]
       },
       {
-        "name": "T**y A**s",
+        "name": "Tiffany Alves",
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Características: Muito linda Material: Bom Tamanho: Pequena, não parece cumprir com o que diz na descrição sobre a altura.",
@@ -201,7 +201,7 @@ export const referenceProductsPart2: Product[] = [
         ]
       },
       {
-        "name": "A**a V*",
+        "name": "Amanda Vieira",
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Veio certinho, gostei bastante",
@@ -214,7 +214,7 @@ export const referenceProductsPart2: Product[] = [
         ]
       },
       {
-        "name": "p**a n**a ** m**a f**s",
+        "name": "Paula Nogueira",
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Eu super recomendo muito bom mesmo não me arrependo de ter comprado agora estou feliz com minha bicicleta ergométrica",
