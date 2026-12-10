@@ -322,7 +322,7 @@ export const referenceProductsPart2: Product[] = [
     "category": "Áudio",
     "reviews": [
       {
-        "name": "João Silva",
+        "name": "Bruno Teixeira",
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Muito top, caixa com muita qualidade, jbl a melhor.",
@@ -336,7 +336,7 @@ export const referenceProductsPart2: Product[] = [
         ]
       },
       {
-        "name": "Pedro Santos",
+        "name": "Thiago Barbosa",
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Se você está com a vida tranquila e precisa arrumar um problema com os vizinhos pode comprar!!! em 4 hs de uso tive 3 problemas. Perfeita discórdia rsrsrs toca muitooooooo!!! porém precisa morar afastado de vizinhos.",
@@ -350,7 +350,7 @@ export const referenceProductsPart2: Product[] = [
         ]
       },
       {
-        "name": "Lucas Oliveira",
+        "name": "Felipe Araújo",
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Som limpo e extremamente potente, com 20 % do volume aumentado o som já é muito alto.",
@@ -364,7 +364,7 @@ export const referenceProductsPart2: Product[] = [
         ]
       },
       {
-        "name": "Gabriel Pereira",
+        "name": "André Moreira",
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "O produto é indescritível a excelência e capricho da jbl ao criar a caixa!",
