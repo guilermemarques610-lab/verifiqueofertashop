@@ -67,8 +67,8 @@ export const referenceProductsPart1: Product[] = [
     "discountPercent": 91,
     "couponText": "Cupom de frete grátis · Sem gasto mínimo",
     "bonusText": "Desconto exclusivo",
-    "rating": 4.9,
-    "ratingCount": 12,
+    "rating": 5.0,
+    "ratingCount": 2,
     "soldCount": 456,
     "deliveryDate": "em até 7 dias úteis",
     "shippingFee": 6.9,
@@ -125,99 +125,39 @@ export const referenceProductsPart1: Product[] = [
     "creatorVideos": [],
     "reviewsTotal": 214,
     "reviewsAverage": 4.7,
-    "reviewsWithMedia": "12",
+    "reviewsWithMedia": "2",
     "reviewsBreakdown": [],
     "reviewsOrigin": "Avaliações publicadas na loja de referência",
     "sourceUrl": "https://loja.achadinap.shop/landings/store/achadinhos-na-promo-6/produto.php?produto_id=20449",
     "category": "Esporte e fitness",
     "reviews": [
       {
-        "name": "Cliente verificado",
-        "date": "Há 9 meses",
+        "name": "Carlos Henrique",
+        "date": "2026-10-14 23:07:11",
         "stars": 5,
-        "text": "Utilizo para trabalhar e lazer a bateria dura bastante só carrego 1 vez na semana. Vim opinar após 1 mês de uso e não houve nenhuma falha comprem sem medo. Não passa de 25km em linha reta mas caso queira desbloquear elevai até 32km em linha reta sobe ladeira mas não são todas e a velocidade reduzida, aplicativo do patinete horrível não tem em português mas a assistência dar suporte pelo whatsapp perfeitamente.",
+        "text": "Comprei para ir ao trabalho e me surpreendi demais. A bicicleta é leve, dobra fácil e a bateria dura muito mais do que eu imaginava. Muito confortável pra andar na cidade",
         "avatar": "",
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           patineteReview01.url,
           patineteReview02.url,
-          patineteReview03.url
-        ]
-      },
-      {
-        "name": "Cliente verificado",
-        "date": "Há 3 semanas",
-        "stars": 5,
-        "text": "Muito bom o conector do caregador que nao presta.",
-        "avatar": "",
-        "avatarColor": "var(--muted-foreground)",
-        "photos": [
-          patineteReview04.url
-        ]
-      },
-      {
-        "name": "Cliente verificado",
-        "date": "Há 6 meses",
-        "stars": 5,
-        "text": "O patinete é ótimo, eu não utilizo na velocidade máxima pois a velocidade média já é o suficiente, eu uso para ir trabalhar todos os dia e como é só para trabalho carrego só a cada três dias, não recomendo passar por cima de buracos pois a roda as vezes não aguenta e como a roda que acelera é na roda da frente pode acontecer oq aconteceu comigo e cair mergulhando para frente, as luzes que o patinete tem na frente e atrás são fortes então não tem com oq se preocupar se estão conseguindo te ver, sobre o aplicativo ele é chinês e não consegui colocar para o português mesmo dizendo que dava e, não confiaria tanto na trava que o aplicativo oferece comprem cadeado de bicicleta que é a melhor opção e lembem se de depois que usarem/ escareanem o qr code retirem ele do patinete pois qualquer pessoa consegue escanear e ligar o patinete se não tiver corrente o prendendo.",
-        "avatar": "",
-        "avatarColor": "var(--muted-foreground)",
-        "photos": [
-          patineteReview05.url
-        ]
-      },
-      {
-        "name": "Cliente verificado",
-        "date": "Há 10 meses",
-        "stars": 5,
-        "text": "",
-        "avatar": "",
-        "avatarColor": "var(--muted-foreground)",
-        "photos": [
-          patineteReview06.url
-        ]
-      },
-      {
-        "name": "Cliente verificado",
-        "date": "Há 5 meses",
-        "stars": 5,
-        "text": "Top.",
-        "avatar": "",
-        "avatarColor": "var(--muted-foreground)",
-        "photos": [
+          patineteReview03.url,
+          patineteReview04.url,
+          patineteReview05.url,
+          patineteReview06.url,
           patineteReview07.url,
           patineteReview08.url,
           patineteReview09.url,
-          patineteReview10.url
-        ]
-      },
-      {
-        "name": "Cliente verificado",
-        "date": "Há 9 meses",
-        "stars": 5,
-        "text": "Valeu muito a pena o investimento. Muito prático de usar. Levo no porta malas do carro e quando estaciono, faço meus corres com ele.",
-        "avatar": "",
-        "avatarColor": "var(--muted-foreground)",
-        "photos": [
-          patineteReview11.url
-        ]
-      },
-      {
-        "name": "Cliente verificado",
-        "date": "Há 11 meses",
-        "stars": 5,
-        "text": "Diversão garantida, muito potente!.",
-        "avatar": "",
-        "avatarColor": "var(--muted-foreground)",
-        "photos": [
+          patineteReview10.url,
+          patineteReview11.url,
           patineteReview12.url
         ]
       },
       {
-        "name": "Cliente verificado",
-        "date": "Há 6 meses",
-        "stars": 4,
-        "text": "Produto veio bem embalado. Veio tudo , minha irmã está utilizando já. Até agora única coisa a reclamar seria o app pra configuração do patinete. Péssimo , em chinês e não consegui alterar.",
+        "name": "Mariana Souza",
+        "date": "2026-10-14 23:07:11",
+        "stars": 5,
+        "text": "Uso praticamente todos os dias para resolver coisas no centro e fazer compras. Muito prática, econômica e chama bastante atenção por onde passa.",
         "avatar": "",
         "avatarColor": "var(--muted-foreground)",
         "photos": [
@@ -225,81 +165,14 @@ export const referenceProductsPart1: Product[] = [
           patineteReview14.url,
           patineteReview15.url,
           patineteReview16.url,
-          patineteReview17.url
-        ]
-      },
-      {
-        "name": "Cliente verificado",
-        "date": "Há 9 meses",
-        "stars": 5,
-        "text": "Gostei muito,superou minhas expectativas!.",
-        "avatar": "",
-        "avatarColor": "var(--muted-foreground)",
-        "photos": [
-          patineteReview18.url
-        ]
-      },
-      {
-        "name": "Cliente verificado",
-        "date": "Há 7 meses",
-        "stars": 5,
-        "text": "Muito bom. Chegou em 3 dias fiz o pedido na quarta dia 15/04 , chegou no dia 17/04 qualidade excelente, vai me auxiliar bastante!.",
-        "avatar": "",
-        "avatarColor": "var(--muted-foreground)",
-        "photos": [
+          patineteReview17.url,
+          patineteReview18.url,
           patineteReview19.url,
-          patineteReview20.url
-        ]
-      },
-      {
-        "name": "Cliente verificado",
-        "date": "Há 7 meses",
-        "stars": 5,
-        "text": "O produto é exatamente igual ao anúncio, comprei como presente de aniversário para o meu marido, era algo que ele desejava muito. E ele amou.",
-        "avatar": "",
-        "avatarColor": "var(--muted-foreground)",
-        "photos": [
+          patineteReview20.url,
           patineteReview21.url,
-          patineteReview22.url
-        ]
-      },
-      {
-        "name": "Cliente verificado",
-        "date": "Há 9 meses",
-        "stars": 5,
-        "text": "",
-        "avatar": "",
-        "avatarColor": "var(--muted-foreground)",
-        "photos": [
+          patineteReview22.url,
           patineteReview23.url
         ]
-      },
-      {
-        "name": "Cliente verificado",
-        "date": "Há 9 meses",
-        "stars": 5,
-        "text": "Top.",
-        "avatar": "",
-        "avatarColor": "var(--muted-foreground)",
-        "photos": []
-      },
-      {
-        "name": "Cliente verificado",
-        "date": "Há 10 meses",
-        "stars": 5,
-        "text": "Muito bom mesmo recomendo demais.",
-        "avatar": "",
-        "avatarColor": "var(--muted-foreground)",
-        "photos": []
-      },
-      {
-        "name": "Cliente verificado",
-        "date": "Há 1 ano",
-        "stars": 5,
-        "text": "Comprem sem medo, superou minhas expectativas, produto bom mesmo.",
-        "avatar": "",
-        "avatarColor": "var(--muted-foreground)",
-        "photos": []
       }
     ],
     "store": {
