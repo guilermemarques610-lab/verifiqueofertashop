@@ -10,7 +10,7 @@ import { currency,  shippingOptions } from "@/data/products";
 
 
 
-import pixLogo from "@/assets/pix-logo/pix-logo.svg.asset.json";
+import pixLogo from "@/assets/pix-logo/pix-simbolo.png.asset.json";
 import { Button } from "@/components/ui/button";
 
 
