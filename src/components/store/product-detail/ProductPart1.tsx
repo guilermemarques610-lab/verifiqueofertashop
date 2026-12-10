@@ -14,7 +14,7 @@ import { currency } from "@/data/products";
 import truckTeal from "@/assets/truck-teal.png";
 import { OfficialTags } from "../OfficialTags";
 import { catalogSearch } from "@/lib/product-navigation";
-import referencePriceBand from "@/assets/reference-price-band-clean.png.asset.json";
+import referencePriceBand from "@/assets/price-band.jpg";
 import { Button } from "@/components/ui/button";
 import mainVideo from "@/assets/cooktop/video-principal.mp4.asset.json";
 import mainVideoCover from "@/assets/cooktop/video-principal-capa.jpg.asset.json";
@@ -116,7 +116,7 @@ export function ProductPart1({ model }: { model: Model }) {
         {/* Price banner */}
         <div className="reference-price-band relative aspect-[1774/308] w-full overflow-hidden">
           <img
-            src={referencePriceBand.url}
+            src={referencePriceBand}
             alt=""
             aria-hidden="true"
             className="absolute inset-0 h-full w-full"
