@@ -44,11 +44,18 @@ describe("projetor Cardio Beam", () => {
     assert.equal(product?.variations.find((v) => v.group === "3 projetores")?.originalPrice, 789);
   });
 
-  it("não exibe avaliações que a página original não tem", () => {
+  it("mostra cinco avaliações só com comentário, sem fotos", () => {
     const product = getProduct(id);
-    assert.equal(product?.reviews.length, 0);
-    assert.equal(product?.ratingCount, 0);
+    assert.equal(product?.reviews.length, 5);
+    assert.equal(product?.ratingCount, 5);
+    assert.equal(product?.reviewsWithMedia, "0");
+    assert.ok(product?.reviews.every((review) => review.photos.length === 0 && review.text.length > 0));
   });
+
+  it("mostra no carrossel as seis fotos da página original", () => {
+    assert.equal(new Set(getProduct(id)?.images).size, 6);
+  });
+
   it("resolve a cor de cada projetor para o kit e o preço certos, em qualquer ordem", () => {
     const variations = getProduct(id)?.variations ?? [];
     const colors = unitChoices(variations).map((choice) => choice.name);

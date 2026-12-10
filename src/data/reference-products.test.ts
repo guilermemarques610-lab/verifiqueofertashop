@@ -8,7 +8,7 @@ describe("catálogo completo da referência", () => {
   it("inclui os cinco produtos originais o frigobar e o projetor sem duplicar", () => {
     assert.equal(products.length, 7);
     assert.equal(new Set(products.map((item) => item.id)).size, 7);
-    assert.equal(products.reduce((total, item) => total + item.reviews.length, 0), 42);
+    assert.equal(products.reduce((total, item) => total + item.reviews.length, 0), 47);
   });
   for (const [id, price] of prices) {
     it(`mantém o preço da referência para ${id}`, () => {
