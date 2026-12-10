@@ -1,8 +1,10 @@
-import media138 from "@/assets/reference/b99575c24a56d2be.webp.asset.json";
-import media139 from "@/assets/reference/a4b40275d153b6c0.webp.asset.json";
-import media140 from "@/assets/reference/b89e0b577e06bc02.webp.asset.json";
+import perfilMulher04 from "@/assets/products/perfis/perfil-mulher-04.webp.asset.json";
+import perfilMulher01 from "@/assets/products/perfis/perfil-mulher-01.webp.asset.json";
+import perfilMulher03 from "@/assets/products/perfis/perfil-mulher-03.webp.asset.json";
+import perfilMulher07 from "@/assets/products/perfis/perfil-mulher-07.webp.asset.json";
+import perfilMulher06 from "@/assets/products/perfis/perfil-mulher-06.webp.asset.json";
+import perfilMulher02 from "@/assets/products/perfis/perfil-mulher-02.webp.asset.json";
 import media141 from "@/assets/reference/c844a6071ac4d79b.webp.asset.json";
-import media142 from "@/assets/reference/fbddec4fe0ad6830.webp.asset.json";
 import patineteReview01 from "@/assets/products/patinete/patinete-review-01.webp.asset.json";
 import patineteReview02 from "@/assets/products/patinete/patinete-review-02.webp.asset.json";
 import patineteReview03 from "@/assets/products/patinete/patinete-review-03.webp.asset.json";
@@ -136,7 +138,7 @@ export const referenceProductsPart1: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Uso praticamente todos os dias para resolver coisas no centro e fazer compras. Muito prática, econômica e chama bastante atenção por onde passa.",
-        "avatar": "",
+        "avatar": perfilMulher04.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           patineteReview13.url,
@@ -175,7 +177,7 @@ export const referenceProductsPart1: Product[] = [
         "date": "2026-09-18 20:31:47",
         "stars": 5,
         "text": "O produto é exatamente igual ao anúncio, comprei como presente de aniversário para o meu marido, era algo que ele desejava muito. E ele amou.",
-        "avatar": "",
+        "avatar": perfilMulher01.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           patineteReview21.url,
@@ -274,7 +276,7 @@ export const referenceProductsPart1: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Vale o preço ela e bem compacta facilmente de manusear, da pra guardar em baixo da cama. muito bom e recomendos",
-        "avatar": media138.url,
+        "avatar": perfilMulher03.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           esteiraReview01.url
@@ -285,7 +287,7 @@ export const referenceProductsPart1: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Ótimo produto, boa qualidade 👏🏼.\r\nChego dentro do prazo.",
-        "avatar": media139.url,
+        "avatar": perfilMulher07.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           esteiraReview02.url
@@ -296,7 +298,7 @@ export const referenceProductsPart1: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Meu marido amou, todo dia ele caminha quando acorda",
-        "avatar": media140.url,
+        "avatar": perfilMulher06.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           esteiraReview03.url
@@ -318,7 +320,7 @@ export const referenceProductsPart1: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Produto bom, fácil de montar e pratico.",
-        "avatar": media142.url,
+        "avatar": perfilMulher02.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": []
       }

@@ -1,13 +1,13 @@
+import perfilMulher10 from "@/assets/products/perfis/perfil-mulher-10.webp.asset.json";
+import perfilMulher09 from "@/assets/products/perfis/perfil-mulher-09.webp.asset.json";
+import perfilMulher08 from "@/assets/products/perfis/perfil-mulher-08.webp.asset.json";
+import perfilMulher05 from "@/assets/products/perfis/perfil-mulher-05.webp.asset.json";
 import media124 from "@/assets/reference/620315e8474e8376.webp.asset.json";
 import media125 from "@/assets/reference/54291b7ffe8cfb1c.webp.asset.json";
 import media126 from "@/assets/reference/dc3c411abf7291bf.webp.asset.json";
 import media127 from "@/assets/reference/e1e159638466fbd4.webp.asset.json";
 import media128 from "@/assets/reference/c7699d765e7f4cb5.webp.asset.json";
-import media131 from "@/assets/reference/e02145e5f5c30ba9.webp.asset.json";
 import media132 from "@/assets/reference/9be8add50153326d.webp.asset.json";
-import media133 from "@/assets/reference/ea24fc5b6ec7da17.webp.asset.json";
-import media134 from "@/assets/reference/4f7829ae3e347b7c.webp.asset.json";
-import media135 from "@/assets/reference/b340b8f331a7f5fe.webp.asset.json";
 import media136 from "@/assets/reference/1df3221ff7ae4342.webp.asset.json";
 import media137 from "@/assets/reference/1b2e1491ad22042d.webp.asset.json";
 import bicicletaReview01 from "@/assets/products/bicicleta/bicicleta-review-01.webp.asset.json";
@@ -138,7 +138,7 @@ export const referenceProductsPart2: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Tamanho: Ótimo Material: Muito Bom Características: Fácil de montar ,",
-        "avatar": media131.url,
+        "avatar": perfilMulher10.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           bicicletaReview01.url,
@@ -165,7 +165,7 @@ export const referenceProductsPart2: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Gostei a parti ruim só foi ter que esperar mais de duas semanas passou do prazo de entrega mais fora isso eu adorei pq venho com uma caixinha de som no lugar da garrafa de água eu acho achei melhor ainda pq da pra escuta música nela ótima ótima obrigada",
-        "avatar": media133.url,
+        "avatar": perfilMulher09.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           bicicletaReview08.url,
@@ -179,7 +179,7 @@ export const referenceProductsPart2: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Super recomendo preço maravilhoso me surpreendeu estou muito satisfeita podem comprar vocês não vão se arrepender ❤️",
-        "avatar": media134.url,
+        "avatar": perfilMulher08.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           bicicletaReview12.url,
@@ -192,7 +192,7 @@ export const referenceProductsPart2: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Características: Muito linda Material: Bom Tamanho: Pequena, não parece cumprir com o que diz na descrição sobre a altura.",
-        "avatar": media135.url,
+        "avatar": perfilMulher05.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           bicicletaReview15.url,
