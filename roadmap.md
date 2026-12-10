@@ -11,6 +11,6 @@
 - [ ] Verificar acesso administrativo da conta informada — aguardando cadastro e confirmação do e-mail.
 - [ ] Verificar pagamentos, e-mails, rastreio, notificações e agendamentos — aguardando credenciais e configuração externa.
 - [ ] Publicar e atualizar os destinos dos serviços — aguardando validação completa.
-- [x] Patinete: 2 avaliações originais (Carlos Henrique e Mariana Souza) restauradas a pedido do usuário, com as 23 fotos reais de clientes do Mercado Livre.
+- [x] Patinete: 5 avaliações (2 originais + 3 com textos reais do anúncio e nomes de exemplo), 3 fotos reais de clientes em cada.
 - [x] Patinete: carrossel com capa + 3 fotos grandes enviadas pelo usuário.
 - [ ] Patinete: 3 fotos enviadas em miniatura (70px: app, frente, 350W) e fotos das cores Rosa, azul e Branca — aguardando versões grandes do usuário.

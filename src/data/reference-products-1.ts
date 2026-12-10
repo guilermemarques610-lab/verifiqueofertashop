@@ -25,23 +25,15 @@ import media203 from "@/assets/reference/84de17cb744f20b5.webp.asset.json";
 import patineteReview01 from "@/assets/products/patinete/patinete-review-01.webp.asset.json";
 import patineteReview02 from "@/assets/products/patinete/patinete-review-02.webp.asset.json";
 import patineteReview03 from "@/assets/products/patinete/patinete-review-03.webp.asset.json";
-import patineteReview04 from "@/assets/products/patinete/patinete-review-04.webp.asset.json";
-import patineteReview05 from "@/assets/products/patinete/patinete-review-05.webp.asset.json";
-import patineteReview06 from "@/assets/products/patinete/patinete-review-06.webp.asset.json";
 import patineteReview07 from "@/assets/products/patinete/patinete-review-07.webp.asset.json";
 import patineteReview08 from "@/assets/products/patinete/patinete-review-08.webp.asset.json";
 import patineteReview09 from "@/assets/products/patinete/patinete-review-09.webp.asset.json";
-import patineteReview10 from "@/assets/products/patinete/patinete-review-10.webp.asset.json";
 import patineteReview11 from "@/assets/products/patinete/patinete-review-11.webp.asset.json";
 import patineteReview12 from "@/assets/products/patinete/patinete-review-12.webp.asset.json";
 import patineteReview13 from "@/assets/products/patinete/patinete-review-13.webp.asset.json";
 import patineteReview14 from "@/assets/products/patinete/patinete-review-14.webp.asset.json";
 import patineteReview15 from "@/assets/products/patinete/patinete-review-15.webp.asset.json";
-import patineteReview16 from "@/assets/products/patinete/patinete-review-16.webp.asset.json";
-import patineteReview17 from "@/assets/products/patinete/patinete-review-17.webp.asset.json";
 import patineteReview18 from "@/assets/products/patinete/patinete-review-18.webp.asset.json";
-import patineteReview19 from "@/assets/products/patinete/patinete-review-19.webp.asset.json";
-import patineteReview20 from "@/assets/products/patinete/patinete-review-20.webp.asset.json";
 import patineteReview21 from "@/assets/products/patinete/patinete-review-21.webp.asset.json";
 import patineteReview22 from "@/assets/products/patinete/patinete-review-22.webp.asset.json";
 import patineteReview23 from "@/assets/products/patinete/patinete-review-23.webp.asset.json";
@@ -68,7 +60,7 @@ export const referenceProductsPart1: Product[] = [
     "couponText": "Cupom de frete grátis · Sem gasto mínimo",
     "bonusText": "Desconto exclusivo",
     "rating": 5.0,
-    "ratingCount": 2,
+    "ratingCount": 5,
     "soldCount": 456,
     "deliveryDate": "em até 7 dias úteis",
     "shippingFee": 6.9,
@@ -125,7 +117,7 @@ export const referenceProductsPart1: Product[] = [
     "creatorVideos": [],
     "reviewsTotal": 214,
     "reviewsAverage": 4.7,
-    "reviewsWithMedia": "2",
+    "reviewsWithMedia": "5",
     "reviewsBreakdown": [],
     "reviewsOrigin": "Avaliações publicadas na loja de referência",
     "sourceUrl": "https://loja.achadinap.shop/landings/store/achadinhos-na-promo-6/produto.php?produto_id=20449",
@@ -139,18 +131,9 @@ export const referenceProductsPart1: Product[] = [
         "avatar": "",
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          patineteReview01.url,
-          patineteReview02.url,
-          patineteReview03.url,
-          patineteReview04.url,
-          patineteReview05.url,
-          patineteReview06.url,
           patineteReview07.url,
           patineteReview08.url,
-          patineteReview09.url,
-          patineteReview10.url,
-          patineteReview11.url,
-          patineteReview12.url
+          patineteReview09.url
         ]
       },
       {
@@ -163,12 +146,43 @@ export const referenceProductsPart1: Product[] = [
         "photos": [
           patineteReview13.url,
           patineteReview14.url,
-          patineteReview15.url,
-          patineteReview16.url,
-          patineteReview17.url,
-          patineteReview18.url,
-          patineteReview19.url,
-          patineteReview20.url,
+          patineteReview15.url
+        ]
+      },
+      {
+        "name": "Rafael Almeida",
+        "date": "2026-10-09 18:42:35",
+        "stars": 5,
+        "text": "Utilizo para trabalhar e lazer a bateria dura bastante só carrego 1 vez na semana. Vim opinar após 1 mês de uso e não houve nenhuma falha comprem sem medo. Não passa de 25km em linha reta mas caso queira desbloquear elevai até 32km em linha reta sobe ladeira mas não são todas e a velocidade reduzida, aplicativo do patinete horrível não tem em português mas a assistência dar suporte pelo whatsapp perfeitamente.",
+        "avatar": "",
+        "avatarColor": "var(--muted-foreground)",
+        "photos": [
+          patineteReview01.url,
+          patineteReview02.url,
+          patineteReview03.url
+        ]
+      },
+      {
+        "name": "Diego Martins",
+        "date": "2026-09-27 10:15:02",
+        "stars": 5,
+        "text": "Valeu muito a pena o investimento. Muito prático de usar. Levo no porta malas do carro e quando estaciono, faço meus corres com ele.",
+        "avatar": "",
+        "avatarColor": "var(--muted-foreground)",
+        "photos": [
+          patineteReview11.url,
+          patineteReview12.url,
+          patineteReview18.url
+        ]
+      },
+      {
+        "name": "Patrícia Lima",
+        "date": "2026-09-18 20:31:47",
+        "stars": 5,
+        "text": "O produto é exatamente igual ao anúncio, comprei como presente de aniversário para o meu marido, era algo que ele desejava muito. E ele amou.",
+        "avatar": "",
+        "avatarColor": "var(--muted-foreground)",
+        "photos": [
           patineteReview21.url,
           patineteReview22.url,
           patineteReview23.url
