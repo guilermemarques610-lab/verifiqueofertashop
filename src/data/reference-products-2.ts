@@ -1,3 +1,5 @@
+import perfilMulher11 from "@/assets/products/perfis/perfil-mulher-11.webp.asset.json";
+import perfilMulher12 from "@/assets/products/perfis/perfil-mulher-12.webp.asset.json";
 import perfilMulher10 from "@/assets/products/perfis/perfil-mulher-10.webp.asset.json";
 import perfilMulher09 from "@/assets/products/perfis/perfil-mulher-09.webp.asset.json";
 import perfilMulher08 from "@/assets/products/perfis/perfil-mulher-08.webp.asset.json";
@@ -8,8 +10,6 @@ import media126 from "@/assets/reference/dc3c411abf7291bf.webp.asset.json";
 import media127 from "@/assets/reference/e1e159638466fbd4.webp.asset.json";
 import media128 from "@/assets/reference/c7699d765e7f4cb5.webp.asset.json";
 import media132 from "@/assets/reference/9be8add50153326d.webp.asset.json";
-import media136 from "@/assets/reference/1df3221ff7ae4342.webp.asset.json";
-import media137 from "@/assets/reference/1b2e1491ad22042d.webp.asset.json";
 import bicicletaReview01 from "@/assets/products/bicicleta/bicicleta-review-01.webp.asset.json";
 import bicicletaReview02 from "@/assets/products/bicicleta/bicicleta-review-02.webp.asset.json";
 import bicicletaReview03 from "@/assets/products/bicicleta/bicicleta-review-03.webp.asset.json";
@@ -207,7 +207,7 @@ export const referenceProductsPart2: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Veio certinho, gostei bastante",
-        "avatar": media136.url,
+        "avatar": perfilMulher11.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           bicicletaReview20.url,
@@ -220,7 +220,7 @@ export const referenceProductsPart2: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Eu super recomendo muito bom mesmo não me arrependo de ter comprado agora estou feliz com minha bicicleta ergométrica",
-        "avatar": media137.url,
+        "avatar": perfilMulher12.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           bicicletaReview23.url,
