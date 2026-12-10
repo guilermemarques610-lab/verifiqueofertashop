@@ -1,5 +1,5 @@
 import { products as catalogProducts, type Product } from "@/data/products";
-import logoAsset from "@/assets/lar-achadinhos-logo-v2.png.asset.json";
+import logoAsset from "@/assets/achadinhos-da-thay-logo.png.asset.json";
 import bannerAsset from "@/assets/cartinha.png";
 
 export interface EditorBanner { id: string; title: string; imageUrl: string; link: string }
