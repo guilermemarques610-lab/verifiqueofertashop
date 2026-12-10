@@ -3,17 +3,6 @@ import media139 from "@/assets/reference/a4b40275d153b6c0.webp.asset.json";
 import media140 from "@/assets/reference/b89e0b577e06bc02.webp.asset.json";
 import media141 from "@/assets/reference/c844a6071ac4d79b.webp.asset.json";
 import media142 from "@/assets/reference/fbddec4fe0ad6830.webp.asset.json";
-import media185 from "@/assets/reference/8def0dc89afbbe51.webp.asset.json";
-import media186 from "@/assets/reference/4bc313006b4c6d45.webp.asset.json";
-import media187 from "@/assets/reference/cb0e62f0407b1239.webp.asset.json";
-import media188 from "@/assets/reference/9386feed554bfc25.webp.asset.json";
-import media189 from "@/assets/reference/d2387909abd20aeb.webp.asset.json";
-import media190 from "@/assets/reference/dcde67ac199e25d1.webp.asset.json";
-import media191 from "@/assets/reference/af6f98f26601b3a7.webp.asset.json";
-import media192 from "@/assets/reference/01795f57556dcb55.webp.asset.json";
-import media193 from "@/assets/reference/ca0df124acfc2fa7.webp.asset.json";
-import media202 from "@/assets/reference/92932c09d091ad5e.webp.asset.json";
-import media203 from "@/assets/reference/84de17cb744f20b5.webp.asset.json";
 import patineteReview01 from "@/assets/products/patinete/patinete-review-01.webp.asset.json";
 import patineteReview02 from "@/assets/products/patinete/patinete-review-02.webp.asset.json";
 import patineteReview03 from "@/assets/products/patinete/patinete-review-03.webp.asset.json";
@@ -40,6 +29,13 @@ import esteiraReview01 from "@/assets/products/esteira/esteira-review-01.webp.as
 import esteiraReview02 from "@/assets/products/esteira/esteira-review-02.webp.asset.json";
 import esteiraReview03 from "@/assets/products/esteira/esteira-review-03.webp.asset.json";
 import esteiraReview04 from "@/assets/products/esteira/esteira-review-04.webp.asset.json";
+import esteiraCarrossel01 from "@/assets/products/esteira/esteira-carrossel-01.webp.asset.json";
+import esteiraCarrossel02 from "@/assets/products/esteira/esteira-carrossel-02.webp.asset.json";
+import esteiraCarrossel03 from "@/assets/products/esteira/esteira-carrossel-03.webp.asset.json";
+import esteiraCarrossel04 from "@/assets/products/esteira/esteira-carrossel-04.webp.asset.json";
+import esteiraCarrossel05 from "@/assets/products/esteira/esteira-carrossel-05.webp.asset.json";
+import esteiraCarrossel06 from "@/assets/products/esteira/esteira-carrossel-06.webp.asset.json";
+import esteiraCarrossel07 from "@/assets/products/esteira/esteira-carrossel-07.webp.asset.json";
 import type { Product } from "./products";
 
 export const referenceProductsPart1: Product[] = [
@@ -210,15 +206,13 @@ export const referenceProductsPart1: Product[] = [
     "title": "Esteira Elétrica Ergométrica Ginástica Corrida Dobrável",
     "shortName": "Esteira elétrica",
     "images": [
-      media192.url,
-      media193.url,
-      media187.url,
-      media188.url,
-      media189.url,
-      media190.url,
-      media191.url,
-      media185.url,
-      media186.url
+      esteiraCarrossel01.url,
+      esteiraCarrossel02.url,
+      esteiraCarrossel03.url,
+      esteiraCarrossel04.url,
+      esteiraCarrossel05.url,
+      esteiraCarrossel06.url,
+      esteiraCarrossel07.url
     ],
     "price": 83.9,
     "originalPrice": 625.0,
@@ -234,34 +228,28 @@ export const referenceProductsPart1: Product[] = [
     "variations": [
       {
         "name": "120V",
-        "image": media202.url,
+        "image": esteiraCarrossel01.url,
         "images": [
-          media202.url,
-          media192.url,
-          media193.url,
-          media187.url,
-          media188.url,
-          media189.url,
-          media190.url,
-          media191.url,
-          media185.url,
-          media186.url
+          esteiraCarrossel01.url,
+          esteiraCarrossel02.url,
+          esteiraCarrossel03.url,
+          esteiraCarrossel04.url,
+          esteiraCarrossel05.url,
+          esteiraCarrossel06.url,
+          esteiraCarrossel07.url
         ]
       },
       {
         "name": "220V",
-        "image": media203.url,
+        "image": esteiraCarrossel01.url,
         "images": [
-          media203.url,
-          media192.url,
-          media193.url,
-          media187.url,
-          media188.url,
-          media189.url,
-          media190.url,
-          media191.url,
-          media185.url,
-          media186.url
+          esteiraCarrossel01.url,
+          esteiraCarrossel02.url,
+          esteiraCarrossel03.url,
+          esteiraCarrossel04.url,
+          esteiraCarrossel05.url,
+          esteiraCarrossel06.url,
+          esteiraCarrossel07.url
         ]
       }
     ],
