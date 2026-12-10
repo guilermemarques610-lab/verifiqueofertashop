@@ -1,3 +1,7 @@
+import perfilHomem12 from "@/assets/products/perfis/perfil-homem-12.webp.asset.json";
+import perfilHomem13 from "@/assets/products/perfis/perfil-homem-13.webp.asset.json";
+import perfilHomem14 from "@/assets/products/perfis/perfil-homem-14.webp.asset.json";
+import perfilHomem15 from "@/assets/products/perfis/perfil-homem-15.webp.asset.json";
 import perfilHomem10 from "@/assets/products/perfis/perfil-homem-10.webp.asset.json";
 import perfilHomem11 from "@/assets/products/perfis/perfil-homem-11.webp.asset.json";
 import perfilMulher11 from "@/assets/products/perfis/perfil-mulher-11.webp.asset.json";
@@ -322,7 +326,7 @@ export const referenceProductsPart2: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Muito top, caixa com muita qualidade, jbl a melhor.",
-        "avatar": "",
+        "avatar": perfilHomem12.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           caixaJblReview01.url,
@@ -336,7 +340,7 @@ export const referenceProductsPart2: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Se você está com a vida tranquila e precisa arrumar um problema com os vizinhos pode comprar!!! em 4 hs de uso tive 3 problemas. Perfeita discórdia rsrsrs toca muitooooooo!!! porém precisa morar afastado de vizinhos.",
-        "avatar": "",
+        "avatar": perfilHomem13.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           caixaJblReview05.url,
@@ -350,7 +354,7 @@ export const referenceProductsPart2: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Som limpo e extremamente potente, com 20 % do volume aumentado o som já é muito alto.",
-        "avatar": "",
+        "avatar": perfilHomem14.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           caixaJblReview09.url,
@@ -364,7 +368,7 @@ export const referenceProductsPart2: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "O produto é indescritível a excelência e capricho da jbl ao criar a caixa!",
-        "avatar": "",
+        "avatar": perfilHomem15.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           caixaJblReview13.url,
