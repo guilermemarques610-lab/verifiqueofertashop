@@ -1,3 +1,4 @@
+import { readText } from "@/lib/payment-response";
 import { it } from "vitest";
 import assert from "node:assert/strict";
 import { createPixCharge, SpeedpagRequestError, SpeedpagResponseError } from "./speedpag.server";
@@ -10,7 +11,7 @@ const iron = { token: "local", webhookUrl: null, mappings: { offers: { "ref-2045
 it("Speed Pag sends the payer document, all shipping cents and wrapped response dates", async () => {
   const original = globalThis.fetch;
   globalThis.fetch = async (_url, init) => {
-    const body = JSON.parse(String(init?.body));
+    const body = JSON.parse(readText(init?.body));
     assert.equal(body.amount, 9740);
     assert.equal(body.shipping.fee, 1750);
     assert.equal(body.items[0].unitPrice, 7990);
@@ -59,7 +60,7 @@ it("IronPay exposes a redirect status without following it or repeating the char
 it("IronPay returns its own Pix with the payer document", async () => {
   const original = globalThis.fetch;
   globalThis.fetch = async (_url, init) => {
-    const body = JSON.parse(String(init?.body));
+    const body = JSON.parse(readText(init?.body));
     assert.equal(body.customer.document, "52998224725");
     assert.equal(body.offer_hash, "local");
     assert.equal(body.amount, 9740);

@@ -1,6 +1,7 @@
+import { z } from "zod";
 import { useSyncExternalStore } from "react";
 import { products, type Product } from "@/data/products";
-import type { StoreContent } from "@/lib/store-editor-content";
+import { normalizeStoreContent, type StoreContent } from "@/lib/store-editor-content";
 
 /**
  * The private catalog editor renders the REAL storefront routes inside an iframe
@@ -108,8 +109,8 @@ body.editor-edit [data-editor-field]:hover{outline-color:var(--brand)}
 
   document.addEventListener("mouseover", (event) => {
     if (!editMode) return;
-    const el = (event.target as HTMLElement | null)?.closest?.("[data-editor-field]") as HTMLElement | null;
-    if (!el) return;
+    const el = event.target instanceof HTMLElement ? event.target.closest("[data-editor-field]") : null;
+    if (!(el instanceof HTMLElement)) return;
     hovered = el;
     const rect = el.getBoundingClientRect();
     pencil.style.display = "flex";
@@ -122,9 +123,11 @@ body.editor-edit [data-editor-field]:hover{outline-color:var(--brand)}
 
   window.addEventListener("message", (event) => {
     if (event.origin !== origin || event.source !== window.parent) return;
-    const data = event.data as { source?: string; type?: string; content?: StoreContent; to?: string; search?: Record<string, string>; editMode?: boolean };
+    const parsed = z.object({ source: z.string().optional(), type: z.string().optional(), content: z.unknown().optional(), to: z.string().optional(), search: z.record(z.string(), z.string()).optional(), editMode: z.boolean().optional() }).safeParse(event.data);
+    if (!parsed.success) return;
+    const data = parsed.data;
     if (data?.source !== EDITOR_MSG) return;
-    if (data.type === "content" && data.content) applyDraft(data.content);
+    if (data.type === "content" && data.content) applyDraft(normalizeStoreContent(data.content));
     if (data.type === "navigate" && data.to) navigate(data.to, data.search);
     if (data.type === "edit-mode") {
       editMode = !!data.editMode;

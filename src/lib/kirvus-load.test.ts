@@ -1,3 +1,5 @@
+import { readText } from "@/lib/payment-response";
+import { z } from "zod";
 import { describe, it } from "vitest";
 import assert from "node:assert/strict";
 import { createKirvusCharge } from "./kirvus.server";
@@ -15,8 +17,8 @@ describe("Kirvus Pix under peak traffic (simulated)", () => {
     const original = globalThis.fetch;
     const posts = new Map<string, number>();
     globalThis.fetch = async (_url, init) => {
-      const body = JSON.parse(String(init?.body));
-      const id = body.identifier as string;
+      const body = JSON.parse(readText(init?.body));
+      const id = z.string().parse(body.identifier);
       posts.set(id, (posts.get(id) ?? 0) + 1);
       await new Promise(r => setTimeout(r, 20 + Math.random() * 400));
       // Every third buyer first meets the account webhook limit.

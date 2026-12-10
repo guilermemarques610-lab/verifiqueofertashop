@@ -12,7 +12,7 @@ describe("Paradise payload", () => {
   it("sends the total in cents and skips product hash validation", () => {
     const p = paradisePayload(base);
     assert.equal(p.amount, 10980);
-    assert.equal((p as any).source, "api_externa");
+    assert.equal(("source" in p ? p.source : undefined), "api_externa");
     assert.equal(p.reference, "ped-1");
   });
   it("rejects a total that differs from the items", () => {
@@ -22,14 +22,14 @@ describe("Paradise payload", () => {
 
 describe("Paradise productHash", () => {
   it("sends the mapped product hash instead of api_externa", () => {
-    const body: any = paradisePayload({ ...base, externalRef: "r1" }, { [(base as any).items[0].id]: "prod_abc" });
-    assert.equal(body.productHash, "prod_abc");
-    assert.equal(body.source, undefined);
+    const body = paradisePayload({ ...base, externalRef: "r1" }, { [base.items[0]?.id ?? "missing-item"]: "prod_abc" });
+    assert.equal(("productHash" in body ? body.productHash : undefined), "prod_abc");
+    assert.equal(("source" in body ? body.source : undefined), undefined);
   });
   it("uses the shared configured hash for a product without its own code", () => {
-    const body: any = paradisePayload({ ...base, externalRef: "r2" }, { "ref-1": "prod_geral", "ref-2": "prod_geral", "ref-3": "prod_outro" });
-    assert.equal(body.productHash, "prod_geral");
-    assert.equal(body.source, undefined);
+    const body = paradisePayload({ ...base, externalRef: "r2" }, { "ref-1": "prod_geral", "ref-2": "prod_geral", "ref-3": "prod_outro" });
+    assert.equal(("productHash" in body ? body.productHash : undefined), "prod_geral");
+    assert.equal(("source" in body ? body.source : undefined), undefined);
   });
 });
 

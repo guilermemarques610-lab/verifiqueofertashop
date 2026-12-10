@@ -1,3 +1,4 @@
+import { z } from "zod";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { trackingEmailProviders, type TrackingEmailProvider } from "./tracking-email-providers";
@@ -19,7 +20,7 @@ export async function readTrackingSettings(context: Context, configured: Trackin
   await authorize(context);
   const { data, error } = await context.supabase.from("tracker_order_settings").select("active_provider").eq("id", "default").single();
   if (error || !trackingEmailProviders.some(p => p === data?.active_provider)) throw new Error("Não foi possível conferir a plataforma ativa.");
-  return { activeProvider: data.active_provider as TrackingEmailProvider, configured };
+  return { activeProvider: z.union([z.literal("trackr"),z.literal("trackerorders")]).parse(data.active_provider), configured };
 }
 export async function activateTrackingPlatform(context: Context, provider: TrackingEmailProvider, configured: TrackingAvailability) {
   await authorize(context);

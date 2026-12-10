@@ -1,3 +1,5 @@
+
+import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServerFn } from "@tanstack/react-start";
@@ -34,7 +36,7 @@ export const listClonedProducts = createServerFn({ method: "POST" })
     const { data, error } = await context.supabase.from("products")
       .select("id,title,price,images,created_at").order("created_at", { ascending: false }).limit(100);
     if (error) throw new Error(error.message);
-    return (data ?? []).map((p: any) => ({ id: p.id as string, title: p.title as string, price: Number(p.price), image: (p.images?.[0] ?? null) as string | null }));
+    return (data ?? []).map((p) => ({ id: z.string().parse(p.id), title: z.string().parse(p.title), price: p.price, image: z.array(z.string()).catch([]).parse(p.images)[0] ?? null }));
   });
 
 export const deleteClonedProduct = createServerFn({ method: "POST" })

@@ -1,10 +1,11 @@
+import { z } from "zod";
 /** Browser-safe: turns a stored order snapshot into the short product summary shown in admin lists. */
 import { product, products } from "@/data/products";
 
 const CATALOG = [...products, product];
 
 const asRecord = (v: unknown): Record<string, unknown> =>
-  v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : {};
+  v && typeof v === "object" && !Array.isArray(v) ? (z.record(z.string(),z.unknown()).parse(v)) : {};
 
 const normalize = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
 

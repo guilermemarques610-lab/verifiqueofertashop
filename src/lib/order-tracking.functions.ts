@@ -1,3 +1,4 @@
+import { readText } from "@/lib/payment-response";
 import type { Database } from "@/integrations/supabase/types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServerFn } from "@tanstack/react-start";
@@ -32,11 +33,12 @@ export const getCustomerTracking = createServerFn({ method: "POST" })
     const destination = findTrackingDestination(city, region);
     try { url = safeTrackingUrl(order.tracking_url ?? ""); } catch { /* legacy unsafe URL is not exposed */ }
     const { getCatalogItem } = await import("@/data/products");
-    const items = (Array.isArray(order.items) ? order.items : []).map((i: any) => {
-      const id = typeof i?.id === "string" ? i.id : "";
+    const items = (Array.isArray(order.items) ? order.items : []).map((value: unknown) => {
+      const i = z.record(z.string(), z.unknown()).parse(value);
+      const id = typeof i["id"] === "string" ? i["id"] : "";
       const canonical = id ? getCatalogItem(id) : undefined;
       const image = typeof canonical?.image === "string" && canonical.image ? canonical.image : null;
-      return { id, title: String(i?.title ?? "Produto"), quantity: Number(i?.quantity ?? 1), price: Number(i?.price ?? 0), image };
+      return { id, title: readText(i["title"] ?? "Produto"), quantity: Number(i["quantity"] ?? 1), price: Number(i["price"] ?? 0), image };
     });
     return { verified: true as const, order: { id: order.id, createdAt: order.created_at, paidAt: order.payment_verified_at ?? order.tracking_released_at, city, region, destination,
       items, amount: (order.amount), code: order.tracking_code, carrier: order.tracking_carrier, estimatedAt: order.tracking_estimated_at, url }, events: events ?? [] };

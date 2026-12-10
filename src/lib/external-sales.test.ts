@@ -1,3 +1,5 @@
+import { readText } from "@/lib/payment-response";
+import { z } from "zod";
 import { test } from "vitest";
 import assert from "node:assert/strict";
 import {
@@ -28,7 +30,7 @@ test("toda gateway confirmada envia POST autenticado com somente os três campos
     assert.equal(init?.method, "POST");
     assert.equal(init?.redirect, "manual");
     assert.deepEqual(init?.headers, { "Content-Type": "application/json", "x-sales-token": "test-token" });
-    assert.deepEqual(JSON.parse(String(init?.body)), {
+    assert.deepEqual(JSON.parse(readText(init?.body)), {
       charge_id: "charge-123",
       email: "cliente@example.com",
       name: "Cliente da Silva",
@@ -85,7 +87,7 @@ test("o histórico é enviado um por um, com pausa, e falhas não interrompem o 
     globalThis.fetch = async (_input, options) => {
       active.current += 1;
       active.maximum = Math.max(active.maximum, active.current);
-      const payload = JSON.parse(String(options?.body)) as { charge_id: string };
+      const payload = z.object({"charge_id":z.string()}).parse(JSON.parse(readText(options?.body)));
       delivered.push(payload.charge_id);
       await Promise.resolve();
       active.current -= 1;

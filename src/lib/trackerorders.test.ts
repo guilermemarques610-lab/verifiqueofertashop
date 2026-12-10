@@ -1,3 +1,6 @@
+import { readRecord, readText } from "@/lib/payment-response";
+import { testSupabaseClient } from "@/test/supabase-mock";
+import { z } from "zod";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { postTrackerOrder, trackerExternalId, trackerPayload, trackerPaymentAllowed, trackerResponse, type TrackerOrder } from "./trackerorders";
 import { deliverTrackerOrders } from "./trackerorders.server";
@@ -21,12 +24,12 @@ afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 describe("TrackerOrders contrato", () => {
   it("envia à API create-order com Bearer e webhook_key do projeto, sem chave na URL", async () => {
     const request = vi.fn<typeof fetch>().mockImplementation(async (input, options) => {
-      const endpoint = new URL(String(input));
+      const endpoint = new URL(readText(input));
       expect(endpoint.origin).toBe("https://api.trackerorders.online");
       expect(endpoint.pathname).toBe("/functions/v1/create-order");
       expect(endpoint.search).toBe("");
       expect(new Headers(options?.headers).get("Authorization")).toBe("Bearer test-only");
-      expect(JSON.parse(String(options?.body))).toEqual({ ...trackerPayload(fixture()), webhook_key: "test-wh" });
+      expect(JSON.parse(readText(options?.body))).toEqual({ ...trackerPayload(fixture()), webhook_key: "test-wh" });
       expect(options?.method).toBe("POST");
       expect(options?.redirect).toBe("manual");
       return Response.json({ tracking_code: "TESTCODE" });
@@ -48,7 +51,7 @@ describe("TrackerOrders contrato", () => {
     expect(trackerPayload(order).customer_email).toBe("buyer@example.test");
   });
   it("não duplica +55 em telefone que já tem país", () => {
-    const order = fixture(); order.customer = { ...(order.customer as object), telefone: "+55 (11) 99999-9999" };
+    const order = fixture(); order.customer = { ...readRecord(order.customer), telefone: "+55 (11) 99999-9999" };
     expect(trackerPayload(order).customer_phone).toBe("+5511999999999");
   });
   it.each(["gerado", "pendente", "expirado", "recusado"])("%s não autoriza envio mesmo com resposta do navegador", status => {
@@ -82,7 +85,7 @@ describe("TrackerOrders contrato", () => {
     const request = vi.fn<typeof fetch>().mockImplementation(async (_url, options) => {
       expect(options?.redirect).toBe("manual");
       expect(new Headers(options?.headers).has("Authorization")).toBe(true);
-      const body = JSON.parse(String(options?.body)) as Record<string, unknown>;
+      const body = z.record(z.string(),z.unknown()).parse(JSON.parse(readText(options?.body)));
       ids.push(String(body["external_order_id"]));
       if (ids.length === 1) throw new Error("simulated_network_failure");
       return Response.json({ duplicate: true, tracking_code: "TESTCODE" });
@@ -98,22 +101,20 @@ function fakeDatabase(order = fixture()) {
   let claimed = false;
   let attempts = 0;
   const saved: Record<string, unknown>[] = [];
-  const client = {
+  const client = testSupabaseClient({
     rpc: async () => {
       if (claimed) return { data: [], error: null };
       claimed = true; attempts++;
       return { data: [{ order_id: order.id, external_order_id: trackerExternalId(order), attempts }], error: null };
     },
     from: (table: string) => {
-      const chain = {
-        select: () => chain, eq: () => chain,
-        single: async () => ({ data: { ...order, tracking_email_provider: "trackerorders" }, error: null }),
-        update: (values: Record<string, unknown>) => { expect(table).toBe("tracker_order_deliveries"); saved.push(values); return chain; },
-        then: (resolve: (v: { error: null }) => void) => resolve({ error: null }),
-      };
+      const chain = Object.assign(Promise.resolve({ error: null }), { select: () => chain,
+eq: () => chain,
+single: async () => ({ data: { ...order, tracking_email_provider: "trackerorders" }, error: null }),
+update: (values: Record<string, unknown>) => { expect(table).toBe("tracker_order_deliveries"); saved.push(values); return chain; } });
       return chain;
     },
-  } as unknown as Parameters<typeof deliverTrackerOrders>[0];
+  });
   return { client, saved, unlock: () => { claimed = false; } };
 }
 describe("Fluxo completo simulado de entrega", () => {
@@ -152,7 +153,7 @@ describe("Fluxo completo simulado de entrega", () => {
   it("503 e resposta duplicada usam o mesmo ID e só a segunda marca enviado", async () => {
     const db = fakeDatabase(); const ids: unknown[] = [];
     const post = vi.fn<typeof fetch>().mockImplementation(async (_url, options) => {
-      ids.push((JSON.parse(String(options?.body)) as Record<string, unknown>)["external_order_id"]);
+      ids.push((z.record(z.string(),z.unknown()).parse(JSON.parse(readText(options?.body))))["external_order_id"]);
       return ids.length === 1 ? new Response("unavailable", { status: 503 }) : Response.json({ duplicate: true, tracking_code: "TESTCODE" });
     });
     vi.stubGlobal("fetch", post);

@@ -57,7 +57,7 @@ export const getStonePixAuditReport = createServerFn({ method: "POST" })
         .order("order_id")
         .range(offset, offset + 999);
       if (error) throw new Error("Não foi possível ler as conferências Stone.");
-      rows.push(...(page ?? []) as typeof rows);
+      rows.push(...z.array(z.object({"order_id":z.string(),"provider":z.string(),"order_status":z.string(),"order_amount_cents":z.number(),"stone_status":z.union([z.null(),z.string()]),"stone_amount_cents":z.union([z.null(),z.number()]),"outcome":z.union([z.literal("matched_paid"),z.literal("matched_unpaid"),z.literal("paid_missing_locally"),z.literal("paid_missing_stone"),z.literal("amount_mismatch"),z.literal("check_failed")]),"error_category":z.union([z.null(),z.string()]),"checked_at":z.string(),"pix_orders":z.object({"created_at":z.string()})})).parse((page ?? [])));
       if (!page || page.length < 1000) break;
     }
 

@@ -1,9 +1,10 @@
+import { importedProductFixture } from "@/test/imported-product-fixture";
 import assert from "node:assert/strict";
 import { describe, it } from "vitest";
 import { product as baseProduct } from "@/data/products";
-import { toImportedProduct, type ImportedProductRow } from "./imported-catalog";
+import { toImportedProduct } from "./imported-catalog";
 
-const row = {
+const row = importedProductFixture({
   id: "ref-20456",
   title: "Ar Condicionado LG",
   short_name: "Ar LG",
@@ -28,7 +29,7 @@ const row = {
   differentials: [],
   warranty: [],
   created_at: "2026-11-24T00:00:00Z",
-} as unknown as ImportedProductRow;
+});
 
 describe("catálogo importado", () => {
   it("não herda promoções, avaliações ou vídeos do produto usado como base visual", () => {

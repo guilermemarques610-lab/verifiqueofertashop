@@ -1,7 +1,8 @@
+import { importedProductFixture } from "@/test/imported-product-fixture";
 import assert from "node:assert/strict";
 import { it } from "vitest";
 import reviews from "@/data/christmas-tree-reviews.json";
-import { toImportedProduct, type ImportedProductRow } from "./imported-catalog";
+import { toImportedProduct } from "./imported-catalog";
 import { product as base } from "@/data/products";
 import { christmasTreeReviewReference } from "./christmas-tree-review-reference";
 
@@ -29,7 +30,7 @@ it("preserva os cinco depoimentos de cinco estrelas e suas mídias", () => {
     reviews.map((review) => review.avatar.startsWith("/__l5e/assets-v1/")),
     [true, true, true, true, true],
   );
-  const product = toImportedProduct({ id: "ref-20457", title: "Árvore de Natal", reviews, rating: 5, rating_count: 5 } as unknown as ImportedProductRow, base);
+  const product = toImportedProduct(importedProductFixture({ id: "ref-20457", title: "Árvore de Natal", reviews, rating: 5, rating_count: 5 }), base);
   assert.equal(product.reviews.length, 5);
   assert.equal(product.reviews[0]?.video, reviews[0]?.video);
   assert.equal(product.reviews[0]?.videoPoster, reviews[0]?.videoPoster);

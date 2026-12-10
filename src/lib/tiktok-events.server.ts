@@ -1,3 +1,5 @@
+import { readRecord, readText } from "@/lib/payment-response";
+import { z } from "zod";
 /**
  * Envio dos eventos de compra pelo servidor (TikTok Events API 2.0).
  * Roda somente no servidor: usa o token de acesso guardado nas configurações.
@@ -41,14 +43,14 @@ export async function sendPurchaseEvent(
   }
 
   const customer = order.customer ?? {};
-  const email = order.email ?? (customer["email"] as string | undefined) ?? "";
-  const phoneDigits = String(customer["telefone"] ?? "").replace(/\D/g, "");
+  const email = order.email ?? (typeof customer["email"] === "string" ? customer["email"] : "");
+  const phoneDigits = readText(customer["telefone"] ?? "").replace(/\D/g, "");
   const phone = phoneDigits ? `+55${phoneDigits.replace(/^55/, "")}` : "";
 
-  const list = Array.isArray(order.items) ? (order.items as Record<string, unknown>[]) : [];
+  const list = Array.isArray(order.items) ? order.items.map(readRecord) : [];
   const contents = list.map((item) => ({
-    content_id: String(item["id"] ?? item["title"] ?? "item"),
-    content_name: String(item["title"] ?? "item"),
+    content_id: readText(item["id"] ?? item["title"] ?? "item"),
+    content_name: readText(item["title"] ?? "item"),
     quantity: Number(item["quantity"] ?? 1),
     price: Number(item["price"] ?? 0),
   }));
@@ -65,8 +67,8 @@ export async function sendPurchaseEvent(
         user: {
           ...(email ? { email: hash(email) } : {}),
           ...(phone ? { phone: hash(phone) } : {}),
-          ...(customer["ttclid"] ? { ttclid: String(customer["ttclid"]) } : {}),
-          ...(customer["ttp"] ? { ttp: String(customer["ttp"]) } : {}),
+          ...(customer["ttclid"] ? { ttclid: readText(customer["ttclid"]) } : {}),
+          ...(customer["ttp"] ? { ttp: readText(customer["ttp"]) } : {}),
         },
         properties: {
           currency: "BRL",
@@ -75,7 +77,7 @@ export async function sendPurchaseEvent(
           contents,
         },
         page: {
-          url: String(customer["landing_url"] ?? "https://esteiratkbr.lovable.app/"),
+          url: readText(customer["landing_url"] ?? "https://esteiratkbr.lovable.app/"),
         },
       },
     ],
@@ -95,7 +97,7 @@ export async function sendPurchaseEvent(
     console.error(`TikTok Events API falhou [${response.status}]: ${text}`);
     return { sent: false, detail: `TikTok respondeu ${response.status}: ${text}` };
   }
-  const parsed = JSON.parse(text) as { code?: number; message?: string };
+  const parsed = z.object({ code: z.number().optional().catch(undefined), message: z.string().optional().catch(undefined) }).parse(readRecord(JSON.parse(text)));
   if (parsed.code !== 0) {
     console.error(`TikTok Events API recusou o evento: ${text}`);
     return { sent: false, detail: parsed.message ?? text };

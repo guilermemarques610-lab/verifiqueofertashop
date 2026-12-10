@@ -3,8 +3,8 @@
     "capability": "code",
     "source": "GitHub repository",
     "outcome": "import",
-    "status": "imported",
-    "next_action": "Original routes and design restored; resolve inherited lint issues without simplifying source"
+    "status": "verified",
+    "next_action": "None: lint, typecheck and 373 tests pass; storefront, product, cart, checkout and admin redirect checked at 390 and 1280 wide."
   },
   {
     "capability": "schema",
@@ -95,6 +95,6 @@
     "source": "Source tests and browser flows",
     "outcome": "verify",
     "status": "partial",
-    "next_action": "Store search, treadmill detail/cart, desktop/mobile and signed-out admin boundary verified; authenticated admin, full source lint and providers pending"
+    "next_action": "Code checks pass. Still unverified: media, imported records and users, admin sign-in, payment/email/tracking providers, schedules and cutover."
   }
 ]

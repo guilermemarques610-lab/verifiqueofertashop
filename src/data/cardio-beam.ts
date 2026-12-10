@@ -1,3 +1,4 @@
+import { z } from "zod";
 import type { Product, Variation } from "./products";
 import galeria1 from "@/assets/products/cardio-beam/cardio-beam-galeria-01.jpg.asset.json";
 import galeria2 from "@/assets/products/cardio-beam/cardio-beam-galeria-02.jpg.asset.json";
@@ -58,7 +59,7 @@ const variations: Variation[] = combos.map((combo) => {
     units: combo.map((key) => colors[key].name),
     image: images[0]!,
     images: [...images, ...gallery.filter((image) => !images.includes(image))],
-    price: cardioBeamPackPrices[combo.length as 1 | 2 | 3],
+    price: cardioBeamPackPrices[z.union([z.literal(1),z.literal(2),z.literal(3)]).parse(combo.length)],
     originalPrice: originalOf(combo.length),
   };
 });

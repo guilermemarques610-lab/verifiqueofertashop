@@ -47,6 +47,24 @@ const CartContext = createContext<CartContextValue | null>(null);
 const STORAGE_KEY = "store-cart-catalog-v2";
 const DIRECT_KEY = "store-direct-catalog-v2";
 
+function readStoredCart(storage: Storage, key: string): CartItem[] | null {
+  try {
+    const raw = storage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return null;
+    return parsed.flatMap((entry) => {
+      const canonical = getCatalogItem(entry?.id);
+      if (!canonical) return [];
+      return [{ id: canonical.id, title: canonical.title, image: canonical.image,
+        price: canonical.price, originalPrice: canonical.originalPrice,
+        quantity: normalizeQuantity(Number(entry.quantity)) }];
+    });
+  } catch {
+    return null;
+  }
+}
+
 export function CartProvider({ children }: { children: ReactNode }) {
   // Start empty on both server and client so hydration always matches;
   // the stored cart is loaded right after mount.
@@ -62,27 +80,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
         try { await fetchImportedProducts(defaultProduct); } catch { /* O catálogo fixo continua disponível. */ }
       }
       if (!alive) return;
-      const read = (storage: Storage, key: string) => {
-        try {
-          const raw = storage.getItem(key);
-          if (!raw) return null;
-          const parsed = JSON.parse(raw);
-          if (!Array.isArray(parsed)) return null;
-          return parsed.flatMap((entry) => {
-            const canonical = getCatalogItem(entry?.id);
-            if (!canonical) return [];
-            return [{ id: canonical.id, title: canonical.title, image: canonical.image,
-              price: canonical.price, originalPrice: canonical.originalPrice,
-              quantity: normalizeQuantity(Number(entry.quantity)) }];
-          });
-        } catch {
-          return null;
-        }
-      };
       let cart: CartItem[] | null = null;
       let dir: CartItem[] | null = null;
-      try { cart = read(window.localStorage, previewStorageKey(STORAGE_KEY)); } catch { /* Storage access itself may be blocked. */ }
-      try { dir = read(window.sessionStorage, previewStorageKey(DIRECT_KEY)); } catch { /* Keep purchase usable without storage. */ }
+      try { cart = readStoredCart(window.localStorage, previewStorageKey(STORAGE_KEY)); } catch { /* Storage access itself may be blocked. */ }
+      try { dir = readStoredCart(window.sessionStorage, previewStorageKey(DIRECT_KEY)); } catch { /* Keep purchase usable without storage. */ }
       if (cart) setItems(cart);
       if (dir) setDirect(dir);
       setLoaded(true);

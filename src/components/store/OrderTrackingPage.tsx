@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, Check, CheckCircle2, ChevronLeft,   CircleHelp, Copy,   ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getCustomerTracking } from "@/lib/order-tracking.functions";
-import {  } from "@/lib/order-tracking";
+
 import { trackingSimulation, visibleTrackingStages } from "@/lib/tracking-simulation";
 import { demoMapProgress, demoStart, demoDestination, type DemoStop } from "@/lib/tracking-demo-map";
 const TrackingDemoMap = lazy(() => import("./TrackingDemoMap"));
@@ -19,10 +19,10 @@ type TrackOrder = { id: string; createdAt: string; paidAt: string | null; city: 
 const DEMO_PRODUCT_ID = "ref-20455";
 const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
-const _MAJOR = new Set(["realizado", "pago", "enviado", "transito", "saiu_entrega", "entregue"]);
 
+
+const h = (hours: number) => new Date(Date.parse(demoStart) + (70 - hours) * 3_600_000).toISOString();
 function exampleData(): { order: TrackOrder; events: TrackEvent[] } {
-  const h = (hours: number) => new Date(Date.parse(demoStart) + (70 - hours) * 3_600_000).toISOString();
   const ev = (id: string, status: string, description: string, hours: number, city: string | null): TrackEvent => ({ id, status, description, occurred_at: h(hours), city, region: null, proof_url: null });
   return {
     order: { id: "exemplo-0000", createdAt: demoStart, paidAt: h(69), city: demoDestination.city, region: demoDestination.region, destination: demoDestination, code: "LA739104826BR", carrier: "Transportadora · Envio padrão", estimatedAt: null, url: null, items: [], amount: 0 },
@@ -37,6 +37,8 @@ function exampleData(): { order: TrackOrder; events: TrackEvent[] } {
   };
 }
 
+const day = (v: string) => new Date(v).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "short" });
+const time = (v: string) => new Date(v).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" });
 export function OrderTrackingPage({ confirmation = false }: { confirmation?: boolean }) {
   const [now, setNow] = useState(0);
   useEffect(() => { const tick = () => setNow(Date.now()); tick(); const timer = setInterval(tick, 1000); return () => clearInterval(timer); }, []);
@@ -74,8 +76,6 @@ export function OrderTrackingPage({ confirmation = false }: { confirmation?: boo
   const orderTotal = example ? orderItems.reduce((s, i) => s + i.price * i.quantity, 0) : (order?.amount ?? 0);
   const itemCount = orderItems.reduce((s, i) => s + i.quantity, 0);
   const trackingNow = example ? Date.parse(demoStart) : now;
-  const day = (v: string) => new Date(v).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "short" });
-  const time = (v: string) => new Date(v).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" });
   // This map's seven-day schedule ends at 168h.
   const simulated = order && trackingNow ? trackingSimulation(order.createdAt, null, trackingNow).map((e, i) => {
     const occurred_at = e.occurred_at;

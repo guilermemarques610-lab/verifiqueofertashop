@@ -28,7 +28,7 @@ export const askDeliveryAssistant = createServerFn({ method: "POST" })
       const answer = await answerDeliveryQuestion(data.context, data.history.slice(-8));
       return answer ? { answer, error: null } : { answer: null, error: "Não consegui responder agora. Tente de novo em instantes." };
     } catch (e) {
-      console.error("delivery assistant failed", (e as Error)?.message);
+      console.error("delivery assistant failed", e instanceof Error ? e.message : "unknown");
       return { answer: null, error: "Assistente indisponível no momento. Tente de novo em instantes." };
     }
   });

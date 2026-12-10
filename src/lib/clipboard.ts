@@ -4,7 +4,7 @@
 type CopyTextarea = {
   value: string;
   setAttribute: (name: string, value: string) => void;
-  style: Record<string, string>;
+  style: { position: string; top: string; left: string; opacity: string };
   select: () => void;
 };
 
@@ -42,7 +42,7 @@ function legacyCopy(text: string, doc: CopyDocument): boolean {
 
 export async function copyTextToClipboard(
   text: string,
-  doc: CopyDocument = document as unknown as CopyDocument,
+  doc?: CopyDocument,
 ): Promise<boolean> {
   if (!text) return false;
   const clipboard = globalThis.navigator?.clipboard;
@@ -54,5 +54,13 @@ export async function copyTextToClipboard(
       /* cai no fallback: iOS Safari bloqueia a API sem gesto do usuário */
     }
   }
-  return legacyCopy(text, doc);
+  const target: CopyDocument = doc ?? {
+    createElement: () => document.createElement("textarea"),
+    body: { appendChild: () => {}, removeChild: () => {} },
+    execCommand: command => document.execCommand(command),
+  };
+  if (!doc) {
+    target.createElement = () => { const area = document.createElement("textarea"); document.body.appendChild(area); target.body.removeChild = () => area.remove(); return area; };
+  }
+  return legacyCopy(text, target);
 }

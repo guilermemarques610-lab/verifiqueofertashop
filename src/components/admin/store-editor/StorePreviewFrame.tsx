@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { useEffect, useRef, useState } from "react";
 import { EDITOR_MSG, EDITOR_PREVIEW_NAME } from "@/lib/editor-preview";
 import type { StoreContent } from "@/lib/store-editor-content";
@@ -39,7 +40,9 @@ export function StorePreviewFrame({ content, tab, selectedProductId, editMode, d
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== frame.current?.contentWindow) return;
-      const data = event.data as { source?: string; type?: string; field?: string; productId?: string };
+      const message = z.object({"source":z.string().optional(),"type":z.string().optional(),"field":z.string().optional(),"productId":z.string().optional()}).safeParse(event.data);
+      if (!message.success) return;
+      const data = message.data;
       if (data?.source !== EDITOR_MSG) return;
       if (data.type === "ready") {
         setReady(true);
@@ -62,7 +65,7 @@ export function StorePreviewFrame({ content, tab, selectedProductId, editMode, d
   return (
     <div className="flex justify-center bg-muted/40 p-2">
       <iframe
-        sandbox="allow-scripts allow-same-origin allow-forms"
+        sandbox="allow-scripts allow-forms"
         ref={frame}
         name={EDITOR_PREVIEW_NAME}
         src="/loja"

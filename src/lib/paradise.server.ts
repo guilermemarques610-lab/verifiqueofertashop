@@ -1,3 +1,5 @@
+import { z } from "zod";
+import { readPaymentResponse, readRecord } from "./payment-response";
 import { requirePaymentCustomer } from "./payment-customer";
 import { providerBases } from "./payment-providers";
 import { PixProviderRequestError, PixProviderResponseError, type ProviderCategory } from "./freepay-hidefy.server";
@@ -30,9 +32,9 @@ export function paradiseCredentialsFromRow(row: {
   provider?: string | null; secret_key: string | null; webhook_url: string | null; provider_config?: unknown;
 } | null): ParadiseCredentials | null {
   if (!row || row.provider !== "paradise" || !row.secret_key?.trim()) return null;
-  const products = (row.provider_config as any)?.products;
+  const products = readRecord(row.provider_config)["products"];
   return { secretKey: row.secret_key.trim(), webhookUrl: row.webhook_url || null,
-    productHashes: products && typeof products === "object" ? products : {} };
+    productHashes: z.record(z.string(), z.string()).catch({}).parse(products ?? {}) };
 }
 
 export async function getParadiseCredentials(client: AdminClient) {
@@ -46,7 +48,7 @@ export async function getParadiseCredentials(client: AdminClient) {
 function rejectionCategory(body: unknown, status: number): ProviderCategory {
   if (status === 429) return "rate_limited";
   if (status === 502 || status === 503) return "acquirer_unavailable";
-  const raw = body && typeof body === "object" ? (body as any).message ?? (body as any).error : "";
+  const raw = body && typeof body === "object" ? readRecord(body)["message"] ?? readRecord(body)["error"] : "";
   const message = typeof raw === "string" ? raw.toLowerCase().slice(0, 500) : "";
   if (/(document|cpf|cnpj)/.test(message)) return "invalid_document";
   if (/email|e-mail/.test(message)) return "invalid_email";
@@ -135,10 +137,10 @@ export function paradisePayload(input: ParadiseInput, hashes: Record<string, str
 
 export async function createParadiseCharge(creds: ParadiseCredentials, input: ParadiseInput) {
   const body = paradisePayload(input, creds.productHashes);
-  const raw: any = await request(creds, "/api/v1/transaction", { method: "POST", body });
+  const raw = readPaymentResponse(await request(creds, "/api/v1/transaction", { method: "POST", body }));
   const id = raw?.transaction_id != null ? String(raw.transaction_id).trim() : "";
   const code = typeof raw?.qr_code === "string" ? raw.qr_code.trim() : "";
-  if (raw?.status && String(raw.status).toLowerCase() !== "success") throw new PixProviderRequestError(422, "provider_failure");
+  if (raw?.status && (raw.status).toLowerCase() !== "success") throw new PixProviderRequestError(422, "provider_failure");
   if (!/^[a-zA-Z0-9_-]{1,160}$/.test(id) || !code) throw new PixProviderResponseError("missing_pix");
   if (raw?.amount != null && Math.round(Number(raw.amount)) !== cents(input.amount)) throw new PixProviderResponseError("invalid_response");
   return {
@@ -160,9 +162,9 @@ export async function paradiseReferenceHasNoCharge(creds: ParadiseCredentials, r
 }
 
 export async function findParadiseCharge(creds: ParadiseCredentials, id: string) {
-  const raw: any = await request(creds, `/api/v1/query?action=get_transaction&id=${encodeURIComponent(id)}`, { method: "GET" });
+  const raw = readPaymentResponse(await request(creds, `/api/v1/query?action=get_transaction&id=${encodeURIComponent(id)}`, { method: "GET" }));
   if (!raw || typeof raw !== "object" || raw.status == null) throw new PixProviderResponseError("invalid_response");
-  const status = String(raw.status).toLowerCase();
+  const status = (raw.status).toLowerCase();
   // amount vem em centavos; o restante do sistema compara em reais.
   return { status, paid: status === "approved", amount: Number(raw.amount ?? 0) / 100 };
 }

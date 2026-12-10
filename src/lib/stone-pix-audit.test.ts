@@ -1,3 +1,4 @@
+import { readText } from "@/lib/payment-response";
 import { it } from "vitest";
 import assert from "node:assert/strict";
 import { classifyStoneAudit, extractStoneLocationId, STONE_DISCOVERY_URL, stoneAmountToCents, summarizeStoneAudits } from "./stone-pix-audit";
@@ -75,7 +76,7 @@ async function signedStoneResponse(payload: unknown) {
 it("aceita somente resposta JWS assinada pela chave pública da Stone", async () => {
   const { jwk, jws } = await signedStoneResponse({ status: "CONCLUIDA", txid: "tx1", valor: { original: "99.90" }, devedor: { nome: "não retornar" } });
   const originalFetch = globalThis.fetch;
-  globalThis.fetch = async input => String(input) === STONE_DISCOVERY_URL
+  globalThis.fetch = async input => readText(input) === STONE_DISCOVERY_URL
     ? Response.json({ keys: [jwk] })
     : new Response(jws, { headers: { "content-type": "application/jose" } });
   try {
@@ -92,7 +93,7 @@ it("rejeita payload adulterado mesmo com formato JWS válido", async () => {
   const [header, , signature] = jws.split(".");
   const tamperedPayload = base64Url(JSON.stringify({ status: "CONCLUIDA", valor: { original: "99.90" } }));
   const originalFetch = globalThis.fetch;
-  globalThis.fetch = async input => String(input) === STONE_DISCOVERY_URL
+  globalThis.fetch = async input => readText(input) === STONE_DISCOVERY_URL
     ? Response.json({ keys: [jwk] })
     : new Response(`${header}.${tamperedPayload}.${signature}`, { headers: { "content-type": "application/jose" } });
   try {

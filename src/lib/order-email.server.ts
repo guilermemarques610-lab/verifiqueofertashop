@@ -1,4 +1,4 @@
-import { orderEmailProps, selectOrderEmailModel, type OrderEmailModel } from "./order-email-model";
+import { orderEmailProps, selectOrderEmailModel } from "./order-email-model";
 import { emailTrackingToken } from "./email-tracking-access.server";
 import { sendTemplateEmail } from "./email-templates/send-email";
 import { emailClickUrl, emailOpenPixelUrl, finishEmailLog, openEmailLog, type EmailLogEntry } from "./order-email-log.server";
@@ -44,7 +44,7 @@ export async function sendPaidOrderEmail(
   const fields = {
     nome: typeof customer["nome"] === "string" ? customer["nome"] : "cliente",
     pedido: order.id.slice(0, 8).toUpperCase(),
-    valor: Number(order.amount).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
+    valor: (order.amount).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
     itens: items.map(item => `${item.title} x${item.quantity}`).join(", "),
     rastreio: order.tracking_code || "em preparação",
     link_rastreio: privateTrackingLink(siteOrigin(), order.id, token),

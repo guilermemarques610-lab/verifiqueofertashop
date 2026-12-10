@@ -173,15 +173,15 @@ export function createDefaultStoreContent(): StoreContent {
 }
 
 function normalizeProduct(value: unknown, base?: StoreEditorProduct): StoreEditorProduct {
-  const input = (isRecord(value) ? value : {}) as any;
+  const input = (isRecord(value) ? value : {});
   const fallback = base ?? {
-    id: text(input.id, `draft-${Date.now()}`), title: "Novo produto", images: [], description: "", price: 0,
+    id: text(input["id"], `draft-${Date.now()}`), title: "Novo produto", images: [], description: "", price: 0,
     originalPrice: 0, discountPercent: 0, tags: [], category: "Outros", features: [], specs: [], rating: 5,
     reviewsTotal: 0, reviewHighlights: [], visible: false, purchaseReady: false, isDraft: true, variations: [], recommendations: [],
   };
-  const originalPrice = Math.max(0, money(number(input.originalPrice, fallback.originalPrice)));
-  const price = Math.max(0, money(number(input.price, fallback.price)));
-  const variations = Array.isArray(input.variations) ? input.variations.flatMap((item: any) => {
+  const originalPrice = Math.max(0, money(number(input["originalPrice"], fallback.originalPrice)));
+  const price = Math.max(0, money(number(input["price"], fallback.price)));
+  const variations = Array.isArray(input["variations"]) ? input["variations"].flatMap((item: unknown) => {
     if (!isRecord(item)) return [];
     const price = number(item["price"], 0);
     const originalPrice = number(item["originalPrice"], 0);
@@ -195,24 +195,24 @@ function normalizeProduct(value: unknown, base?: StoreEditorProduct): StoreEdito
   }) : fallback.variations.map((item) => ({ ...item, images: [...item.images] }));
   return {
     id: fallback.id,
-    title: text(input.title, fallback.title),
-    images: strings(input.images, fallback.images),
-    description: text(input.description, fallback.description),
+    title: text(input["title"], fallback.title),
+    images: strings(input["images"], fallback.images),
+    description: text(input["description"], fallback.description),
     price,
     originalPrice,
-    discountPercent: Math.round(clamp(number(input.discountPercent, fallback.discountPercent), 0, 99)),
-    tags: strings(input.tags, fallback.tags),
-    category: text(input.category, fallback.category),
-    features: strings(input.features, fallback.features),
-    specs: Array.isArray(input.specs) ? input.specs.flatMap((item: any) => isRecord(item) ? [{ label: text(item["label"]), value: text(item["value"]) }] : []) : fallback.specs.map((item) => ({ ...item })),
-    rating: clamp(number(input.rating, fallback.rating), 0, 5),
-    reviewsTotal: Math.max(0, Math.round(number(input.reviewsTotal, fallback.reviewsTotal))),
-    reviewHighlights: strings(input.reviewHighlights, fallback.reviewHighlights),
-    visible: bool(input.visible, fallback.visible),
+    discountPercent: Math.round(clamp(number(input["discountPercent"], fallback.discountPercent), 0, 99)),
+    tags: strings(input["tags"], fallback.tags),
+    category: text(input["category"], fallback.category),
+    features: strings(input["features"], fallback.features),
+    specs: Array.isArray(input["specs"]) ? input["specs"].flatMap((item: unknown) => isRecord(item) ? [{ label: text(item["label"]), value: text(item["value"]) }] : []) : fallback.specs.map((item) => ({ ...item })),
+    rating: clamp(number(input["rating"], fallback.rating), 0, 5),
+    reviewsTotal: Math.max(0, Math.round(number(input["reviewsTotal"], fallback.reviewsTotal))),
+    reviewHighlights: strings(input["reviewHighlights"], fallback.reviewHighlights),
+    visible: bool(input["visible"], fallback.visible),
     purchaseReady: fallback.isDraft ? false : true,
     isDraft: fallback.isDraft,
     variations,
-    recommendations: strings(input.recommendations, fallback.recommendations),
+    recommendations: strings(input["recommendations"], fallback.recommendations),
   };
 }
 
@@ -220,12 +220,12 @@ function normalizeProduct(value: unknown, base?: StoreEditorProduct): StoreEdito
 export function normalizeStoreContent(value: unknown): StoreContent {
   const defaults = createDefaultStoreContent();
   if (!isRecord(value)) return defaults;
-  const legacy = value as any;
-  const store = (isRecord(value["store"]) ? value["store"] : {}) as any;
-  const productPage = (isRecord(value["productPage"]) ? value["productPage"] : {}) as any;
-  const cart = (isRecord(value["cart"]) ? value["cart"] : {}) as any;
-  const checkout = (isRecord(value["checkout"]) ? value["checkout"] : {}) as any;
-  const storedProducts: any[] = Array.isArray(value["products"]) ? value["products"] : [];
+  const legacy = value;
+  const store = (isRecord(value["store"]) ? value["store"] : {});
+  const productPage = (isRecord(value["productPage"]) ? value["productPage"] : {});
+  const cart = (isRecord(value["cart"]) ? value["cart"] : {});
+  const checkout = (isRecord(value["checkout"]) ? value["checkout"] : {});
+  const storedProducts: unknown[] = Array.isArray(value["products"]) ? value["products"] : [];
   const used = new Set<string>();
   const products = defaults.products.map((base) => {
     const index = storedProducts.findIndex((item, i) => !used.has(String(i)) && isRecord(item) && item["id"] === base.id);
@@ -237,61 +237,61 @@ export function normalizeStoreContent(value: unknown): StoreContent {
     if (used.has(String(index)) || !isRecord(item) || !text(item["id"]).startsWith("draft-")) return;
     products.push(normalizeProduct(item));
   });
-  const banners = Array.isArray(store.banners) ? store.banners.flatMap((item: any, index: number) => isRecord(item) ? [{
+  const banners = Array.isArray(store["banners"]) ? store["banners"].flatMap((item: unknown, index: number) => isRecord(item) ? [{
     id: text(item["id"], `banner-${index}`), title: text(item["title"]), imageUrl: text(item["imageUrl"]), link: text(item["link"]),
   }] : []) : defaults.store.banners;
-  const coupons = Array.isArray(store.coupons) ? store.coupons.flatMap((item: any, index: number) => isRecord(item) ? [{
+  const coupons = Array.isArray(store["coupons"]) ? store["coupons"].flatMap((item: unknown, index: number) => isRecord(item) ? [{
     id: text(item["id"], `coupon-${index}`), title: text(item["title"]), description: text(item["description"]), value: text(item["value"]),
   }] : []) : defaults.store.coupons;
   return {
     schemaVersion: 1,
     store: {
-      name: text(store.name, text(legacy.storeName, defaults.store.name)),
-      logoUrl: text(store.logoUrl, defaults.store.logoUrl),
-      coverUrl: text(store.coverUrl, defaults.store.coverUrl),
-      topNotice: text(store.topNotice, text(legacy.topNotice, defaults.store.topNotice)),
-      institutionalText: text(store.institutionalText, defaults.store.institutionalText),
-      primaryColor: text(store.primaryColor, defaults.store.primaryColor),
-      promoText: text(store.promoText, defaults.store.promoText),
-      headerLabel: text(store.headerLabel, defaults.store.headerLabel),
-      navigation: strings(store.navigation, defaults.store.navigation).slice(0, 3),
+      name: text(store["name"], text(legacy["storeName"], defaults.store.name)),
+      logoUrl: text(store["logoUrl"], defaults.store.logoUrl),
+      coverUrl: text(store["coverUrl"], defaults.store.coverUrl),
+      topNotice: text(store["topNotice"], text(legacy["topNotice"], defaults.store.topNotice)),
+      institutionalText: text(store["institutionalText"], defaults.store.institutionalText),
+      primaryColor: text(store["primaryColor"], defaults.store.primaryColor),
+      promoText: text(store["promoText"], defaults.store.promoText),
+      headerLabel: text(store["headerLabel"], defaults.store.headerLabel),
+      navigation: strings(store["navigation"], defaults.store.navigation).slice(0, 3),
       banners,
       coupons,
     },
     products,
     productPage: {
-      accentColor: text(productPage.accentColor, defaults.productPage.accentColor),
-      buyButtonText: text(productPage.buyButtonText, defaults.productPage.buyButtonText),
-      cartButtonText: text(productPage.cartButtonText, defaults.productPage.cartButtonText),
-      showReviews: bool(productPage.showReviews, defaults.productPage.showReviews),
-      showRecommendations: bool(productPage.showRecommendations, defaults.productPage.showRecommendations),
-      layout: productPage.layout === "details-first" ? "details-first" : "gallery-first",
+      accentColor: text(productPage["accentColor"], defaults.productPage.accentColor),
+      buyButtonText: text(productPage["buyButtonText"], defaults.productPage.buyButtonText),
+      cartButtonText: text(productPage["cartButtonText"], defaults.productPage.cartButtonText),
+      showReviews: bool(productPage["showReviews"], defaults.productPage.showReviews),
+      showRecommendations: bool(productPage["showRecommendations"], defaults.productPage.showRecommendations),
+      layout: productPage["layout"] === "details-first" ? "details-first" : "gallery-first",
     },
     cart: {
-      title: text(cart.title, defaults.cart.title),
-      freeShippingText: text(cart.freeShippingText, defaults.cart.freeShippingText),
-      emptyText: text(cart.emptyText, defaults.cart.emptyText),
-      emptyButtonText: text(cart.emptyButtonText, defaults.cart.emptyButtonText),
-      checkoutButtonText: text(cart.checkoutButtonText, defaults.cart.checkoutButtonText),
-      couponLabel: text(cart.couponLabel, defaults.cart.couponLabel),
-      subtotalLabel: text(cart.subtotalLabel, defaults.cart.subtotalLabel),
-      accentColor: text(cart.accentColor, defaults.cart.accentColor),
-      showSummary: bool(cart.showSummary, defaults.cart.showSummary),
-      itemLayout: cart.itemLayout === "compact" ? "compact" : "comfortable",
+      title: text(cart["title"], defaults.cart.title),
+      freeShippingText: text(cart["freeShippingText"], defaults.cart.freeShippingText),
+      emptyText: text(cart["emptyText"], defaults.cart.emptyText),
+      emptyButtonText: text(cart["emptyButtonText"], defaults.cart.emptyButtonText),
+      checkoutButtonText: text(cart["checkoutButtonText"], defaults.cart.checkoutButtonText),
+      couponLabel: text(cart["couponLabel"], defaults.cart.couponLabel),
+      subtotalLabel: text(cart["subtotalLabel"], defaults.cart.subtotalLabel),
+      accentColor: text(cart["accentColor"], defaults.cart.accentColor),
+      showSummary: bool(cart["showSummary"], defaults.cart.showSummary),
+      itemLayout: cart["itemLayout"] === "compact" ? "compact" : "comfortable",
     },
     checkout: {
-      logoUrl: text(checkout.logoUrl, defaults.checkout.logoUrl),
-      title: text(checkout.title, defaults.checkout.title),
-      subtitle: text(checkout.subtitle, defaults.checkout.subtitle),
-      bannerUrl: text(checkout.bannerUrl, defaults.checkout.bannerUrl),
-      accentColor: text(checkout.accentColor, defaults.checkout.accentColor),
-      buttonText: text(checkout.buttonText, defaults.checkout.buttonText),
-      summaryTitle: text(checkout.summaryTitle, defaults.checkout.summaryTitle),
-      helpText: text(checkout.helpText, defaults.checkout.helpText),
-      addressStyle: checkout.addressStyle === "flat" ? "flat" : "card",
-      paymentTitle: text(checkout.paymentTitle, defaults.checkout.paymentTitle),
-      showProductImage: bool(checkout.showProductImage, defaults.checkout.showProductImage),
-      layout: checkout.layout === "summary-first" ? "summary-first" : "address-first",
+      logoUrl: text(checkout["logoUrl"], defaults.checkout.logoUrl),
+      title: text(checkout["title"], defaults.checkout.title),
+      subtitle: text(checkout["subtitle"], defaults.checkout.subtitle),
+      bannerUrl: text(checkout["bannerUrl"], defaults.checkout.bannerUrl),
+      accentColor: text(checkout["accentColor"], defaults.checkout.accentColor),
+      buttonText: text(checkout["buttonText"], defaults.checkout.buttonText),
+      summaryTitle: text(checkout["summaryTitle"], defaults.checkout.summaryTitle),
+      helpText: text(checkout["helpText"], defaults.checkout.helpText),
+      addressStyle: checkout["addressStyle"] === "flat" ? "flat" : "card",
+      paymentTitle: text(checkout["paymentTitle"], defaults.checkout.paymentTitle),
+      showProductImage: bool(checkout["showProductImage"], defaults.checkout.showProductImage),
+      layout: checkout["layout"] === "summary-first" ? "summary-first" : "address-first",
     },
   };
 }

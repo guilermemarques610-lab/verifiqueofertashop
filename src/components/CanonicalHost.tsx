@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { useEffect, useState } from "react";
 
 /**
@@ -16,7 +17,7 @@ import { useEffect, useState } from "react";
  */
 
 export const CANONICAL_URL =
-  (import.meta.env['VITE_CANONICAL_URL'] as string | undefined) ??
+  (z.union([z.undefined(),z.string()]).parse(import.meta.env['VITE_CANONICAL_URL'])) ??
   "https://esteiratkbr.lovable.app";
 
 /** Domínios próprios da loja (nunca redirecionar a partir deles). */

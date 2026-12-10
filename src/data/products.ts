@@ -267,7 +267,7 @@ export const getProduct = (id?: string): Product | undefined =>
   id ? [...products, product].find((item) => item.id === id) : product;
 
 /** Suggestions share the live storefront catalog, never legacy or unrelated offers. */
-export function getStoreSuggestions(_currentId: string) {
+export function getStoreSuggestions() {
   const catalog = [...products, ...registeredImportedProducts().filter((imported) => !products.some((item) => item.id === imported.id))];
   const recommendations: StoreProduct[] = catalog.map((item) => ({
     id: item.id,

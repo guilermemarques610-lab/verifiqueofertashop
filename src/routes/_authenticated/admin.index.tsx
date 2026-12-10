@@ -1,18 +1,19 @@
+import { z } from "zod";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { getAdminAnalytics, type AdminAnalyticsReport } from "@/lib/admin-analytics.functions";
-import { analyticsStart, analyticsEnd,  trafficSource,  type AnalyticsPeriod } from "@/lib/analytics-rules";
-import {  } from "@/components/ui/button";
+
+
 import { Activity, Banknote, Bot, CheckCircle2, Clock3, Eye, Globe, ReceiptText, ShoppingBag, Users } from "lucide-react";
-import {  } from "@/integrations/supabase/client";
+
 import { currency } from "@/data/products";
 import { GatewaySwitcher } from "@/components/admin/GatewaySwitcher";
 import { PaymentReceiptLink } from "@/components/admin/PaymentReceiptLink";
-import {  } from "@/lib/presell-journey";
-import {   } from "@/lib/admin-journey-panels";
-import {  } from "@/lib/admin-product-sales";
+
+
+
 
 export const Route = createFileRoute("/_authenticated/admin/")({
   head: () => ({ meta: [
@@ -26,54 +27,16 @@ export const Route = createFileRoute("/_authenticated/admin/")({
   component: AdminOverview,
 });
 
-type PresenceRow = { session_id: string; stage: string; path: string | null; last_seen: string };
-type OrderRow = {
-  id: string;
-  session_id: string | null;
-  has_pix: boolean;
-  payment_creation_state: string;
-  payment_verified_at: string | null;
-  status: string;
-  amount: number;
-  created_at: string;
-  paid_at: string | null;
-  items: unknown;
-  customer: Record<string, unknown> | null;
-};
-type SessionRow = {
-  session_id: string;
-  visitor_id: string | null;
-  browser: string | null;
-  attribution: Record<string,string>;
-  created_at: string;
-  last_seen: string;
-  entry_path: string | null;
-  referrer: string | null;
-  utm_source: string | null;
-  utm_campaign: string | null;
-  utm_content: string | null;
-  ttclid: string | null;
-  device: string | null;
-  max_stage: string;
-  stage_rank: number;
-  max_scroll: number;
-  seconds: number;
-  country: string | null;
-  region: string | null;
-  city: string | null;
-  is_bot: boolean | null;
-};
+
+
+
 
 /** Nome amigável da fonte de tráfego da visita. */
-function fonteDaVisita(v: SessionRow): string { return trafficSource(v); }
+
 
 /** "Cidade - UF (País)" da visita, quando já identificado. */
-function localDaVisita(v: SessionRow): string {
-  const base = [v.city, v.region].filter(Boolean).join(" - ");
-  if (base && v.country) return `${base} (${v.country})`;
-  return base || v.country || "Identificando…";
-}
-type EventRow = { name: string; session_id: string; created_at: string; path: string | null; order_id: string | null; source: string };
+
+
 
 const STAGES: { id: string; label: string; hint: string }[] = [
   { id: "produto", label: "Na página do produto", hint: "Olhando o kit" },
@@ -125,11 +88,11 @@ function AdminOverview() {
     queryKey: ["admin", "analytics", period], staleTime: 5_000, refetchInterval: 30_000,
     queryFn: async () => {
       const raw = await fetchAnalytics({ data: { period: period } });
-      return JSON.parse(raw) as AdminAnalyticsReport;
+      return z.custom<AdminAnalyticsReport>((value) => typeof value === "object" && value !== null && "overview" in value).parse(JSON.parse(raw));
     },
   });
-  const since = report.data?.since ?? analyticsStart(period).toISOString();
-  const until = report.data?.until ?? analyticsEnd(period).toISOString();
+  
+  
   const admin = { isLoading: report.isLoading, data: !report.error };
   const presence = { data: report.data?.presence };
 
@@ -563,9 +526,9 @@ function AdminOverview() {
                   <tr key={order.id} className="border-t border-border">
                     <td className="px-3 py-2 tabular-nums">{hora(order.created_at)}</td>
                     <td className="px-3 py-2">
-                      {(order.customer?.["nome"] as string | undefined) ?? "Visitante"}
+                      {typeof order.customer?.["nome"] === "string" ? order.customer["nome"] : "Visitante"}
                     </td>
-                    <td className="px-3 py-2 tabular-nums">{currency(Number(order.amount || 0))}</td>
+                    <td className="px-3 py-2 tabular-nums">{currency((order.amount || 0))}</td>
                     <td className="px-3 py-2">
                       <span
                         className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${

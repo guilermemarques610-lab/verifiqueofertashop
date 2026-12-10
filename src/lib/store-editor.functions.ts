@@ -1,8 +1,10 @@
+import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { getPublicationIssues, normalizeStoreContent, type StoreContent } from "./store-editor-content";
+const storeJson = z.record(z.string(), z.json());
 
 export type { StoreContent } from "./store-editor-content";
 
@@ -45,7 +47,7 @@ export const saveStoreDraft = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await assertAdmin(context);
     const { error } = await context.supabase.from("store_config")
-      .update({ content: data.content as never, updated_at: new Date().toISOString(), updated_by: context.userId })
+      .update({ content: storeJson.parse(data.content), updated_at: new Date().toISOString(), updated_by: context.userId })
       .eq("id", "draft");
     if (error) throw error;
     return { ok: true };
@@ -66,10 +68,10 @@ export const publishStoreDraft = createServerFn({ method: "POST" })
     if (issues.length) throw new Error(`Publicação bloqueada: ${issues.join(" ")}`);
     const next = (published?.version ?? 0) + 1;
     const { error: versionError } = await sb.from("store_config_versions")
-      .insert({ version: next, content: content as never, note: "Publicação", created_by: context.userId });
+      .insert({ version: next, content: storeJson.parse(content), note: "Publicação", created_by: context.userId });
     if (versionError) throw versionError;
     const { error: publishError } = await sb.from("store_config")
-      .update({ content: content as never, version: next, updated_at: new Date().toISOString(), updated_by: context.userId })
+      .update({ content: storeJson.parse(content), version: next, updated_at: new Date().toISOString(), updated_by: context.userId })
       .eq("id", "published");
     if (publishError) throw publishError;
     return { version: next };
@@ -88,7 +90,7 @@ export const restoreStoreVersion = createServerFn({ method: "POST" })
     if (error) throw error;
     if (!version) throw new Error("Versão não encontrada.");
     const { error: updateError } = await context.supabase.from("store_config")
-      .update({ content: normalizeStoreContent(version.content) as never, updated_at: new Date().toISOString(), updated_by: context.userId }).eq("id", "draft");
+      .update({ content: storeJson.parse(normalizeStoreContent(version.content)), updated_at: new Date().toISOString(), updated_by: context.userId }).eq("id", "draft");
     if (updateError) throw updateError;
     return { ok: true };
   });

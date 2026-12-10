@@ -34,7 +34,7 @@ export function TikTokPixelCard() {
 
   const serverSide = useQuery({
     queryKey: ["tracking-settings", "server"],
-    queryFn: () => tokenStatusFn({ data: undefined as never }),
+    queryFn: () => tokenStatusFn(),
   });
 
   useEffect(() => {
@@ -137,7 +137,7 @@ export function TikTokPixelCard() {
         </label>
         <fieldset className="sm:col-span-2 rounded-xl border border-border bg-muted/30 p-3">
           <legend className="px-1 text-[13px] font-bold">O que enviar para o TikTok</legend>
-          <label className="flex cursor-pointer items-start gap-2 rounded-lg p-2 hover:bg-muted/40">
+          <label aria-label="Configurar eventos do TikTok" className="flex cursor-pointer items-start gap-2 rounded-lg p-2 hover:bg-muted/40">
             <input
               type="radio"
               name="tiktok-scope"
@@ -153,7 +153,7 @@ export function TikTokPixelCard() {
               </span>
             </span>
           </label>
-          <label className="flex cursor-pointer items-start gap-2 rounded-lg p-2 hover:bg-muted/40">
+          <label aria-label="Configurar eventos do TikTok" className="flex cursor-pointer items-start gap-2 rounded-lg p-2 hover:bg-muted/40">
             <input
               type="radio"
               name="tiktok-scope"

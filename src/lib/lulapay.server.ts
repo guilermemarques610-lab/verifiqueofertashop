@@ -1,3 +1,5 @@
+import { readText } from "./payment-response";
+import { readPaymentResponse, readRecord } from "./payment-response";
 import { requirePaymentCustomer } from "./payment-customer";
 import { providerBases } from "./payment-providers";
 import { PixProviderRequestError, PixProviderResponseError, type ProviderCategory } from "./freepay-hidefy.server";
@@ -45,8 +47,8 @@ function rejectionCategory(body: unknown, status: number): ProviderCategory {
   if (status === 429) return "rate_limited";
   if (status === 502 || status === 503) return "acquirer_unavailable";
   if (status === 409) return "amount_mismatch";
-  const message = body && typeof body === "object" && typeof (body as any).error === "string"
-    ? (body as any).error.toLowerCase().slice(0, 500) : "";
+  const message = body && typeof body === "object" && typeof readRecord(body)["error"] === "string"
+    ? readText(readRecord(body)["error"]).toLowerCase().slice(0, 500) : "";
   if (/(document|cpf|cnpj)/.test(message)) return "invalid_document";
   if (/email|e-mail/.test(message)) return "invalid_email";
   if (/phone|telefone/.test(message)) return "invalid_phone";
@@ -116,11 +118,11 @@ export function lulapayPayload(input: LulapayInput) {
 
 export async function createLulapayCharge(creds: LulapayCredentials, input: LulapayInput) {
   const body = lulapayPayload(input);
-  const raw: any = await request(creds, "/api/v1/cobranca.php", { method: "POST", body });
+  const raw = readPaymentResponse(await request(creds, "/api/v1/cobranca.php", { method: "POST", body }));
   const charge = raw?.data ?? raw;
   const id = typeof charge?.id === "string" ? charge.id.trim() : "";
   const code = typeof charge?.pix_code === "string" ? charge.pix_code.trim() : "";
-  const status = String(charge?.status ?? "pending").toLowerCase();
+  const status = (charge?.status ?? "pending").toLowerCase();
   if (["canceled", "refunded", "failed", "rejected"].includes(status)) {
     throw new PixProviderRequestError(422, "provider_failure");
   }
@@ -135,11 +137,11 @@ export async function createLulapayCharge(creds: LulapayCredentials, input: Lula
 }
 
 export async function findLulapayCharge(creds: LulapayCredentials, id: string) {
-  const raw: any = await request(creds, `/api/v1/cobranca.php?id=${encodeURIComponent(id)}`, { method: "GET" });
+  const raw = readPaymentResponse(await request(creds, `/api/v1/cobranca.php?id=${encodeURIComponent(id)}`, { method: "GET" }));
   const charge = raw?.data ?? raw;
   if (!charge || charge.id !== id) throw new PixProviderResponseError("invalid_response");
-  const status = String(charge.status ?? "").toLowerCase();
-  const currency = String(charge.currency ?? "BRL").toUpperCase();
+  const status = (charge.status ?? "").toLowerCase();
+  const currency = (charge.currency ?? "BRL").toUpperCase();
   return { status, paid: status === "paid" && currency === "BRL", amount: Number(charge.amount ?? 0) };
 }
 

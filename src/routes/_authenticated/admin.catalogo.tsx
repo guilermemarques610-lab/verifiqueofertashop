@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Monitor, Pencil, Smartphone } from "lucide-react";
@@ -46,13 +46,13 @@ function Editor() {
   const [editMode, setEditMode] = useState(true);
   const [mobileView, setMobileView] = useState<"editor" | "preview">("editor");
 
-  const refresh = async () => {
+  const refresh = useCallback(async () => {
     const next = await load();
     setState(next);
     setDraft(next.draft);
     setSelectedProductId((current) => next.draft.products.some((item) => item.id === current) ? current : next.draft.products[0]?.id ?? "");
-  };
-  useEffect(() => { refresh().catch((reason) => setMsg(reason instanceof Error ? reason.message : String(reason))); }, []);
+  }, [load]);
+  useEffect(() => { refresh().catch((reason) => setMsg(reason instanceof Error ? reason.message : String(reason))); }, [refresh]);
 
   const dirty = useMemo(() => !!state && JSON.stringify(draft) !== JSON.stringify(state.draft), [draft, state]);
   const unpublished = useMemo(() => !!state && JSON.stringify(state.draft) !== JSON.stringify(state.published), [state]);
@@ -98,7 +98,7 @@ function Editor() {
             onClick={() => run("save", () => save({ data: { content: draft } }), "Rascunho salvo. A loja publicada não foi alterada.")}>
             {busy === "save" ? "Salvando…" : "Salvar rascunho"}
           </button>
-          <button type="button" disabled={!!dirty || !unpublished || !!busy} className="rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground disabled:opacity-50"
+          <button type="button" disabled={dirty || !unpublished || !!busy} className="rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground disabled:opacity-50"
             onClick={() => confirm("Publicar o rascunho na loja no ar?") && run("pub", () => publish(), "Rascunho publicado.")}>
             {busy === "pub" ? "Publicando…" : "Publicar alterações"}
           </button>

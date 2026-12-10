@@ -62,6 +62,7 @@ function tempo(segundos: number) {
   return `${m}min ${r.toString().padStart(2, "0")}s`;
 }
 
+const texto = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : "");
 export function computeAdminOverview(input: { visitas: SessionRow[]; acoes: EventRow[]; list: OrderRow[]; since: string; until: string; excluded: number }) {
   const { visitas, acoes, list, since, until } = input;
   const visitorIds = new Map(visitas.map(v => [v.session_id, v.visitor_id ?? v.session_id]));
@@ -90,10 +91,10 @@ export function computeAdminOverview(input: { visitas: SessionRow[]; acoes: Even
 
   // ── Funil de etapas alcançadas por visitante ──────────────────────
   const total = distinct(visitas);
-  const _sessionsComCarrinho = new Set(acoes.filter(a => a.name === "AddToCart").map(a => a.session_id));
-  const _chegouCarrinho = reached(["AddToCart"]).size;
+  
+  
   const chegouCheckout = reached(["Etapa:checkout_aberto"]).size;
-  const _chegouPix = reached(["AddPaymentInfo"]).size;
+  
   const generatedVisitors = new Set(pedidosPeriodo.filter(o => o.session_id && visitorIds.has(o.session_id)).map(o => visitorKey(o.session_id ?? "")));
   const paidVisitors = new Set(pagosCoorte.filter(o => o.session_id && visitorIds.has(o.session_id)).map(o => visitorKey(o.session_id ?? "")));
   const presell = presellJourney(visitas, acoes, Date.parse(until));
@@ -324,7 +325,6 @@ export function computeAdminOverview(input: { visitas: SessionRow[]; acoes: Even
   >();
   for (const order of pedidosPeriodo) {
     const c = order.customer ?? {};
-    const texto = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : "");
     const temTtclid = Boolean(texto(c["ttclid"]));
     const fonte = trafficSource({ utm_source: texto(c["utm_source"]), ttclid: texto(c["ttclid"]), attribution: { utm_medium: texto(c["utm_medium"]) } });
     const campanha = texto(c["utm_campaign"]) || (temTtclid ? "TikTok (sem nome de campanha)" : "Sem campanha");

@@ -13,19 +13,18 @@ import { OfficialTags } from "./OfficialTags";
 import { useCart } from "@/lib/cart";
 import { useEditorPreviewVersion } from "@/lib/editor-preview";
 import ticketImg from "@/assets/ticket.png";
-import cartPink from "@/assets/cart-pink.png";
 import tagEstrela from "@/assets/tag-loja.png";
 import cartinha from "@/assets/cartinha.png";
 
 const PRODUCT_PATH = "/produto";
 
+const p = (n: number) => String(n).padStart(2, "0");
 function useDayCountdown() {
   const [left, setLeft] = useState(24 * 60 * 60 - 1);
   useEffect(() => {
     const id = setInterval(() => setLeft((v) => (v > 0 ? v - 1 : 0)), 1000);
     return () => clearInterval(id);
   }, []);
-  const p = (n: number) => String(n).padStart(2, "0");
   return `${p(Math.floor(left / 3600))}:${p(Math.floor((left % 3600) / 60))}:${p(left % 60)}`;
 }
 
@@ -224,15 +223,14 @@ export function Storefront() {
         <div
           className="fixed inset-0 z-[99999] flex items-center justify-center"
           style={{ background: "rgba(0, 0, 0, 0.45)", backdropFilter: "blur(1.5px)" }}
-          onClick={() => setPopup(false)}
         >
+          <button type="button" tabIndex={-1} aria-label="Fechar ao tocar fora" className="absolute inset-0 h-full w-full cursor-default" onClick={() => setPopup(false)} />
           <div
             role="dialog"
             aria-modal="true"
             aria-label="Oferta do Lar"
             className="relative flex flex-col items-center"
             style={{ width: "min(92vw, 400px)", padding: "56px 0 26px 0", borderRadius: 22, overflow: "hidden", background: "transparent" }}
-            onClick={(e) => e.stopPropagation()}
           >
             <img src={cartinha} alt="Cartinha de Desconto" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "fill", display: "block" }} />
             <span

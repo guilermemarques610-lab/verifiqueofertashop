@@ -34,6 +34,8 @@ const textValue = (value: unknown, max = 300) => typeof value === "string" ? val
 const list = <T,>(value: unknown): T[] => Array.isArray(value) ? value : [];
 const imageList = (value: unknown) => [...new Set(list<unknown>(value).filter((item): item is string => typeof item === "string" && (item.startsWith('https://') || item.startsWith("/__l5e/"))))].slice(0, 15);
 
+const distinctImages = (values: { image?: string }[]) => new Set(values.map((item) => item.image)).size;
+const label = (name: string) => !name || /^option$/i.test(name) ? "Opção" : name;
 /** Splits "Grupo: valor" into a photo variation and optional text-only groups. */
 function groupVariations(list: ImportedVariation[], images: string[]) {
   if (!list.length) return { variations: images.length ? [{ name: "Padrão", image: images[0]!, images }] : [] };
@@ -56,10 +58,8 @@ function groupVariations(list: ImportedVariation[], images: string[]) {
     });
   }
   const entries = [...groups.entries()];
-  const distinctImages = (values: { image?: string }[]) => new Set(values.map((item) => item.image)).size;
   entries.sort((a, b) => distinctImages(b[1]) - distinctImages(a[1]));
   const [mainName = "", mainValues = []] = entries[0] ?? [];
-  const label = (name: string) => !name || /^option$/i.test(name) ? "Opção" : name;
   return {
     variations: mainValues.map((item) => ({
       name: item.name,

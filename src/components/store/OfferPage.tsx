@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { currency, getUpsellOffer } from "@/data/products";
 import { useCart } from "@/lib/cart";
@@ -36,7 +36,7 @@ function useCountdown(seconds: number) {
 }
 
 export function OfferPage(props: OfferPageProps) {
-  const _navigate = useNavigate();
+  
   const { startDirectPurchase, loaded } = useCart();
   const timer = useCountdown(props.minutes * 60);
   const item = getUpsellOffer(props.offerId);

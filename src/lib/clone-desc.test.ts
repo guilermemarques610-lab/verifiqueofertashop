@@ -1,10 +1,12 @@
+import { runInNewContext } from "node:vm";
 // @vitest-environment jsdom
 import { test, expect } from "vitest";
 import fs from "fs";
 Object.defineProperty(HTMLElement.prototype, "innerText", { configurable: true, get() { return this.textContent; } });
 test("desc", () => {
   document.body.innerHTML = `<script>${JSON.stringify({a:{product_base:{title:"X",desc_detail:JSON.stringify([{type:"text",text:"Linha um da descrição"},{type:"image",image:{url_list:["https://x"]}},{type:"text",text:"Linha dois"}])}, sku:1, filler:"x".repeat(300)}})}</script><div><h3>Descrição</h3><div>Texto da tela bem longo para teste aqui ok ok ok</div></div>`;
-  const fn = new Function(fs.readFileSync("/dev-server/extension/extract.js","utf8")+";return clonadorExtract;")();
+  const fn = runInNewContext(fs.readFileSync("/tmp/esteiratkbr-source/extension/extract.js","utf8")+";clonadorExtract;", { document, window, location, URL });
+  if (typeof fn !== "function") throw new Error("Missing extractor");
   expect(fn().description).toBe("Linha um da descrição\nLinha dois");
   document.body.innerHTML = `<div><h3>Descrição</h3><div>Texto da tela bem longo para teste aqui ok ok ok</div></div>`;
   expect(fn().description).toContain("Texto da tela");

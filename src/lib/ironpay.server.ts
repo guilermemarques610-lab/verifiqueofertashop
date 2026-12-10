@@ -1,4 +1,6 @@
-import { ironpayPayload, ironpayStatus, type IronpayInput, type IronpayMappings } from "./ironpay-payload";
+import { readPaymentResponse } from "./payment-response";
+import { z } from "zod";
+import { ironpayPayload, ironpayStatus, type IronpayInput } from "./ironpay-payload";
 import { providerBases } from "./payment-providers";
 type AdminClient = Awaited<typeof import("@/integrations/supabase/client.server")>["supabaseAdmin"];
 export class IronpayRequestError extends Error {
@@ -7,13 +9,15 @@ export class IronpayRequestError extends Error {
 export class IronpayResponseError extends Error {
   constructor(public readonly category: "transport" | "invalid_response" | "missing_pix") { super("IronPay não confirmou um código Pix utilizável."); }
 }
+const mappingCodes = z.record(z.string(), z.string()).catch({});
+const ironpayMappingsSchema = z.object({ offers: mappingCodes, products: mappingCodes }).catch({ offers: {}, products: {} });
 export function ironpayCredentialsFromRow(data: {
   secret_key: string | null; provider_config: unknown; webhook_url: string | null; provider?: string;
 } | null, onlyEnabled = true) {
   if (data?.provider && data.provider !== "ironpay") return null;
   const token = data?.secret_key?.trim() || process.env['IRONPAY_API_TOKEN']?.trim();
   if (!token || (onlyEnabled && !data)) return null;
-  return { token, mappings: (data?.provider_config ?? { offers: {}, products: {} }) as IronpayMappings, webhookUrl: data?.webhook_url ?? null };
+  return { token, mappings: ironpayMappingsSchema.parse(data?.provider_config ?? {}), webhookUrl: data?.webhook_url ?? null };
 }
 export async function getIronpayCredentials(client: AdminClient, onlyEnabled = true) {
   let query = client.from("payment_apis").select("provider,secret_key,provider_config,webhook_url").eq("provider", "ironpay");
@@ -38,10 +42,10 @@ async function request(creds: Credentials, path: string, body?: unknown) {
   try { return JSON.parse(text); } catch { throw new IronpayResponseError("invalid_response"); }
 }
 export async function createIronpayCharge(creds: Credentials, input: IronpayInput) {
-  const payload: any = await request(creds, "/transactions", ironpayPayload(input, creds.mappings));
+  const payload = readPaymentResponse(await request(creds, "/transactions", ironpayPayload(input, creds.mappings)));
   const data = payload?.data ?? payload;
   if (typeof data?.hash !== "string" || !data.hash.trim() || typeof data?.pix?.pix_qr_code !== "string" || !data.pix.pix_qr_code.trim()) throw new IronpayResponseError("missing_pix");
-  return { chargeId: String(data.hash), qrcode: String(data.pix.pix_qr_code), expiresAt: null };
+  return { chargeId: (data.hash), qrcode: (data.pix.pix_qr_code), expiresAt: null };
 }
 export async function findIronpayCharge(creds: Credentials, hash: string) {
   return ironpayStatus(await request(creds, `/transactions/${encodeURIComponent(hash)}`));

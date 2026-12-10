@@ -1,3 +1,5 @@
+import { readText } from "@/lib/payment-response";
+import { testSupabaseClient } from "@/test/supabase-mock";
 import { test } from "vitest";
 import assert from "node:assert/strict";
 import { findKirvusCharge, shouldCheckKirvusNotification } from "./kirvus.server";
@@ -17,26 +19,26 @@ function fixture(verified = true, failReversal = false, deliver = false) {
     from(table: string) {
       const query = {
         error: null,
-        select: (_fields: string) => query,
-        eq: (_key: string, _value: unknown) => query,
+        select: () => query,
+        eq: () => query,
         maybeSingle: async () => ({ data: table === "pix_orders" ? { vantra_enabled: true, payment_verified_at: verified ? "2026-11-28T18:00:00Z" : null } : paid, error: null }),
         upsert: async (row: Record<string, unknown>, options: { ignoreDuplicates: boolean }) => {
           if (table === "vantra_deliveries") {
             if (failReversal) return { error: new Error("database unavailable") };
             assert.equal(options.ignoreDuplicates, true);
-            const key = String(row["order_id"]) + ":" + String(row["status"]);
+            const key = readText(row["order_id"]) + ":" + readText(row["status"]);
             if (!reversals.has(key)) reversals.set(key, row);
           }
           return { error: null };
         },
-        update: (_row: Record<string, unknown>) => query,
+        update: () => query,
         neq: async () => ({ error: null }),
       };
       return query;
     },
     rpc: async () => ({ data: deliver ? [...reversals.values()].map(row => ({ id: "reversal-123", attempts: 1, payload: row["payload"] })) : [], error: null }),
   };
-  return { client: client as unknown as Parameters<typeof observePayment>[0], reversals };
+  return { client: testSupabaseClient(client), reversals };
 }
 
 test("confirmed MED reversal enters Vantra outbox once with the exact charge and full amount", async () => {
@@ -75,14 +77,14 @@ test("Korvex verified CHARGED_BACK travels through observation and delivery to V
   try {
     process.env["VANTRA_WEBHOOK_URL"] = "https://vantratrack.com/isolated-test";
     globalThis.fetch = async (input, options) => {
-      const url = String(input);
+      const url = readText(input);
       if (url.startsWith("https://api.korvexgateway.com/v1/gateway/transactions?")) {
         assert.equal(options?.method, "GET");
         return Response.json({ data: [{ id: "exact_KORVEX-123", status: "CHARGED_BACK", chargeAmount: 109.8, currency: "BRL" }] });
       }
       assert.equal(url, "https://vantratrack.com/isolated-test");
       assert.equal(options?.method, "POST");
-      sent.push(JSON.parse(String(options?.body)));
+      sent.push(JSON.parse(readText(options?.body)));
       return new Response(null, { status: 204 });
     };
     assert.equal(shouldCheckKirvusNotification("pago", "TRANSACTION_CHARGED_BACK"), true);

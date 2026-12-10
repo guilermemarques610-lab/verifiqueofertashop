@@ -1,3 +1,4 @@
+import { readPaymentResponse, readRecord, readText } from "./payment-response";
 import { requirePaymentCustomer } from "./payment-customer";
 import { providerBases } from "./payment-providers";
 import { GATEWAY_ITEM_NAME } from "./gateway-identity";
@@ -68,8 +69,8 @@ async function call(url: string, init: { method: "GET" | "POST"; headers: Record
   try { const t = await response.text(); return t ? JSON.parse(t) : null; } catch { throw new PixProviderResponseError("invalid_response"); }
 }
 
-function pickString(obj: any, keys: string[]): string | null {
-  for (const k of keys) { const v = obj?.[k]; if (typeof v === "string" && v.trim()) return v.trim(); }
+function pickString(obj: unknown, keys: string[]): string | null {
+  for (const k of keys) { const v = readRecord(obj)[k]; if (typeof v === "string" && v.trim()) return v.trim(); }
   return null;
 }
 export function randomToken() {
@@ -109,9 +110,9 @@ export function freepayPayload(input: PixInput) {
 export async function createFreepayCharge(creds: FreepayCredentials, input: PixInput) {
   const token = randomToken();
   const postbackUrl = input.postbackUrl ? `${input.postbackUrl}${input.postbackUrl.includes("?") ? "&" : "?"}t=${token}` : null;
-  const raw: any = await call(`${providerBases.freepay}/payment-transaction/create`, { method: "POST", headers: freepayAuth(creds), body: freepayPayload({ ...input, postbackUrl }) });
+  const raw = readPaymentResponse(await call(`${providerBases.freepay}/payment-transaction/create`, { method: "POST", headers: freepayAuth(creds), body: freepayPayload({ ...input, postbackUrl }) }));
   const tx = raw?.data ?? raw;
-  const status = String(tx?.status ?? "").toUpperCase();
+  const status = (tx?.status ?? "").toUpperCase();
   if (["REFUSED", "ERROR", "FAILED"].includes(status)) throw new PixProviderRequestError(422, "provider_failure");
   const id = tx?.id != null ? String(tx.id) : "";
   const pix = tx?.pix ?? {};
@@ -120,10 +121,10 @@ export async function createFreepayCharge(creds: FreepayCredentials, input: PixI
   return { chargeId: id, qrcode: code, expiresAt: pickString(pix, ["expiration_date", "expires_at", "expirationDate", "expiresAt"]), webhookToken: token };
 }
 export async function findFreepayCharge(creds: FreepayCredentials, id: string) {
-  const raw: any = await call(`${providerBases.freepay}/payment-transaction/info/${encodeURIComponent(id)}`, { method: "GET", headers: freepayAuth(creds) });
+  const raw = readPaymentResponse(await call(`${providerBases.freepay}/payment-transaction/info/${encodeURIComponent(id)}`, { method: "GET", headers: freepayAuth(creds) }));
   const tx = raw?.data ?? raw;
   if (!tx || String(tx.id ?? id) !== id) throw new PixProviderResponseError("invalid_response");
-  const status = String(tx.status ?? "").toUpperCase();
+  const status = (tx.status ?? "").toUpperCase();
   // A consulta /info devolve o valor em reais (ex.: 99.9), diferente da criação, que recebe centavos.
   return { status, paid: status === "PAID", amount: Number(tx.amount ?? 0) };
 }
@@ -137,7 +138,7 @@ export async function testFreepayConnection(creds: FreepayCredentials) {
 export type HidefyCredentials = { secretKey: string; webhookSecret: string; webhookUrl: string | null };
 export function hidefyCredentialsFromRow(row: { provider?: string | null; secret_key: string | null; webhook_url: string | null; provider_config?: unknown } | null): HidefyCredentials | null {
   if (!row || row.provider !== "hidefy" || !row.secret_key?.trim()) return null;
-  const webhookSecret = String((row.provider_config as any)?.webhook_secret ?? "").trim();
+  const webhookSecret = readText(readRecord(row.provider_config)["webhook_secret"]).trim();
   if (!webhookSecret) return null;
   return { secretKey: row.secret_key.trim(), webhookSecret, webhookUrl: row.webhook_url || null };
 }
@@ -167,9 +168,9 @@ export async function createHidefyCharge(creds: HidefyCredentials, input: PixInp
   const body = hidefyPayload(input);
   const { total } = totals(input);
   const mode = creds.secretKey.startsWith("sk_live_") ? "live" : "test";
-  const raw: any = await call(`${providerBases.hidefy}/charges`, {
+  const raw = readPaymentResponse(await call(`${providerBases.hidefy}/charges`, {
     method: "POST", headers: { ...hidefyAuth(creds), "Idempotency-Key": `${mode}-pedido-${input.externalRef}-${total}` }, body,
-  });
+  }));
   if (raw?.status === "failed") throw new PixProviderRequestError(422, "acquirer_unavailable");
   const id = typeof raw?.id === "string" ? raw.id : "";
   const code = pickString(raw?.pix, ["code"]);
@@ -178,10 +179,10 @@ export async function createHidefyCharge(creds: HidefyCredentials, input: PixInp
   return { chargeId: id, qrcode: code, expiresAt: typeof raw?.expires_at === "string" ? raw.expires_at : null, webhookToken: null };
 }
 export async function findHidefyCharge(creds: HidefyCredentials, id: string) {
-  const raw: any = await call(`${providerBases.hidefy}/charges/${encodeURIComponent(id)}`, { method: "GET", headers: hidefyAuth(creds) });
+  const raw = readPaymentResponse(await call(`${providerBases.hidefy}/charges/${encodeURIComponent(id)}`, { method: "GET", headers: hidefyAuth(creds) }));
   if (!raw || raw.id !== id) throw new PixProviderResponseError("invalid_response");
-  const status = String(raw.status ?? "").toLowerCase();
-  return { status, paid: status === "paid" && String(raw.currency ?? "BRL").toUpperCase() === "BRL", amount: Number(raw.amount_cents ?? 0) / 100 };
+  const status = (raw.status ?? "").toLowerCase();
+  return { status, paid: status === "paid" && (raw.currency ?? "BRL").toUpperCase() === "BRL", amount: Number(raw.amount_cents ?? 0) / 100 };
 }
 export async function testHidefyConnection(creds: HidefyCredentials) {
   await call(`${providerBases.hidefy}/charges?limit=1`, { method: "GET", headers: hidefyAuth(creds) });

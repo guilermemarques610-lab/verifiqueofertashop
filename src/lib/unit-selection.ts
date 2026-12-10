@@ -1,3 +1,4 @@
+import { z } from "zod";
 /**
  * Kits com cor por unidade (ex.: 2 projetores, cada um com a sua cor).
  * A escolha por unidade é resolvida para a variação plana do catálogo que tem a mesma
@@ -24,6 +25,6 @@ export function emptyUnitPicks(variation: UnitVariation | undefined): (string | 
 /** Índice da variação do kit com exatamente as cores escolhidas; -1 enquanto faltar alguma. */
 export function resolveUnitVariation(variations: readonly UnitVariation[], group: string | undefined, picks: readonly (string | null)[]): number {
   if (!picks.length || picks.some((pick) => !pick)) return -1;
-  const wanted = key(picks as string[]);
+  const wanted = key(z.array(z.string()).parse(picks));
   return variations.findIndex((v) => v.group === group && v.units?.length === picks.length && key(v.units) === wanted);
 }

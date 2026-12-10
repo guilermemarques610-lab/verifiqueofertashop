@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { visitDay } from "./visit-session";
 /**
  * Pixel do TikTok Ads.
@@ -6,19 +7,39 @@ import { visitDay } from "./visit-session";
  * tracking_settings. Nada aqui pode quebrar a loja: toda chamada é protegida.
  */
 
-type TtqFn = {
-  (...args: unknown[]): void;
+type TtqInstance = {
   page: (...args: unknown[]) => void;
   track: (event: string, params?: Record<string, unknown>, options?: Record<string, unknown>) => void;
   identify: (params: Record<string, unknown>) => void;
-  instance: (id: string) => TtqFn;
+};
+type TtqFn = TtqInstance & {
+  instance: (id: string) => TtqInstance;
   load: (id: string, options?: Record<string, unknown>) => void;
   _i?: Record<string, unknown[]>;
   _t?: Record<string, number>;
   _o?: Record<string, unknown>;
   methods?: string[];
-  setAndDefer?: (target: unknown, method: string) => void;
+  setAndDefer?: (target: unknown[], method: string) => void;
 };
+
+const TTQ_METHODS = [
+  "page", "track", "identify", "instances", "debug", "on", "off", "once",
+  "ready", "alias", "group", "enableCookie", "disableCookie", "holdConsent",
+  "revokeConsent", "grantConsent",
+];
+
+/** Official snippet behaviour: every method pushes [method, ...args] onto the queue array. */
+function setAndDefer(target: unknown[], method: string) {
+  Reflect.set(target, method, (...args: unknown[]) => { target.push([method, ...args]); });
+}
+function deferredQueue(target: unknown[]): unknown[] & TtqInstance {
+  for (const method of TTQ_METHODS) setAndDefer(target, method);
+  return Object.assign(target, {
+    page: (...args: unknown[]) => { target.push(["page", ...args]); },
+    track: (...args: [event: string, params?: Record<string, unknown>, options?: Record<string, unknown>]) => { target.push(["track", ...args]); },
+    identify: (...args: [params: Record<string, unknown>]) => { target.push(["identify", ...args]); },
+  });
+}
 
 declare global {
   interface Window {
@@ -132,7 +153,7 @@ export function readClickIds(): ClickIds {
     const raw = window.sessionStorage.getItem(CLICK_ID_KEY);
     if (raw) window.sessionStorage.setItem(`${CLICK_ID_KEY}:seen`, String(Date.now()));
     const parsed = raw ? JSON.parse(raw) : {};
-    return parsed && typeof parsed === "object" ? (parsed as ClickIds) : {};
+    return parsed && typeof parsed === "object" ? (z.record(z.string(),z.string()).parse(parsed)) : {};
   } catch {
     return Date.now() - memoryClickSeen < 30 * 60_000 ? { ...memoryClickIds } : {};
   }
@@ -152,41 +173,32 @@ function bootstrapTtq() {
   // Snippet oficial do TikTok: ttq é um ARRAY (fila). Os métodos empilham
   // [método, ...args] nele e o events.js processa a fila ao carregar.
   window.TiktokAnalyticsObject = "ttq";
-  const ttq = [] as unknown as TtqFn & unknown[];
-  const methods = [
-    "page", "track", "identify", "instances", "debug", "on", "off", "once",
-    "ready", "alias", "group", "enableCookie", "disableCookie", "holdConsent",
-    "revokeConsent", "grantConsent",
-  ];
-  ttq.methods = methods;
-  ttq.setAndDefer = function (target: unknown, method: string) {
-    (target as Record<string, unknown>)[method] = function (...args: unknown[]) {
-      (target as unknown[]).push([method, ...args]);
-    };
-  };
-  for (const method of methods) ttq.setAndDefer(ttq, method);
-  ttq.instance = function (id: string) {
-    const instance = (ttq._i?.[id] ?? []) as unknown as TtqFn;
-    for (const method of methods) ttq.setAndDefer?.(instance, method);
-    return instance;
-  };
-  ttq.load = function (id: string, options?: Record<string, unknown>) {
-    const url = "https://analytics.tiktok.com/i18n/pixel/events.js";
-    ttq._i = ttq._i ?? {};
-    ttq._i[id] = [];
-    (ttq._i[id] as unknown as { _u: string })._u = url;
-    ttq._t = ttq._t ?? {};
-    ttq._t[id] = Date.now();
-    ttq._o = ttq._o ?? {};
-    ttq._o[id] = options ?? {};
-    const script = document.createElement("script");
-    script.type = "text/javascript";
-    script.async = true;
-    script.src = `${url}?sdkid=${id}&lib=ttq`;
-    const first = document.getElementsByTagName("script")[0];
-    if (first?.parentNode) first.parentNode.insertBefore(script, first);
-    else document.head.appendChild(script);
-  };
+  const instances: Record<string, unknown[]> = {};
+  const loadedAt: Record<string, number> = {};
+  const loadOptions: Record<string, unknown> = {};
+  const ttq = Object.assign(deferredQueue([]), {
+    methods: TTQ_METHODS,
+    setAndDefer,
+    _i: instances,
+    _t: loadedAt,
+    _o: loadOptions,
+    instance(id: string) {
+      return deferredQueue(instances[id] ?? []);
+    },
+    load(id: string, options?: Record<string, unknown>) {
+      const url = "https://analytics.tiktok.com/i18n/pixel/events.js";
+      instances[id] = Object.assign([], { _u: url });
+      loadedAt[id] = Date.now();
+      loadOptions[id] = options ?? {};
+      const script = document.createElement("script");
+      script.type = "text/javascript";
+      script.async = true;
+      script.src = `${url}?sdkid=${id}&lib=ttq`;
+      const first = document.getElementsByTagName("script")[0];
+      if (first?.parentNode) first.parentNode.insertBefore(script, first);
+      else document.head.appendChild(script);
+    },
+  });
   window.ttq = ttq;
 }
 
@@ -234,7 +246,7 @@ function readPersistedQueue(): QueuedEvent[] {
   try {
     const raw = window.sessionStorage.getItem(EVENT_QUEUE_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? (parsed as QueuedEvent[]) : [];
+    return Array.isArray(parsed) ? (z.array(z.object({"event":z.union([z.literal("AddToCart"),z.literal("InitiateCheckout"),z.literal("PlaceAnOrder"),z.literal("ViewContent"),z.literal("ClickButton"),z.literal("AddPaymentInfo"),z.literal("CompletePayment"),z.literal("Search"),z.literal("AddToWishlist"),z.literal("Contact"),z.literal("SubmitForm"),z.literal("CompleteRegistration"),z.literal("Download"),z.literal("Subscribe")]),"params":z.record(z.string(),z.unknown()),"customId":z.union([z.undefined(),z.string()]).optional()})).parse(parsed)) : [];
   } catch {
     return [];
   }
@@ -285,12 +297,13 @@ export async function trackTikTok(
   if (typeof window === "undefined") return;
   if (PURCHASE_EVENTS.has(event)) return;
   // Registra a ação no analytics da loja mesmo quando o pixel está desligado.
-  const analyticsWrite = import("@/lib/analytics")
-    .then(async (m) => {
+  const analyticsWrite = (async () => {
+    try {
+      const m = await import("@/lib/analytics");
       const value = typeof params["value"] === "number" ? (params["value"]) : undefined;
       if (event !== "PlaceAnOrder" && event !== "CompletePayment") await m.logStoreEvent(event, value);
-    })
-    .catch(() => {});
+    } catch { /* o registro interno nunca bloqueia o pixel */ }
+  })();
   if (!allowed(event)) {
     await analyticsWrite;
     return;
@@ -381,7 +394,7 @@ function total(products: TrackedProduct[]) {
 }
 
 export function trackViewContent(p: TrackedProduct) {
-  trackTikTok("ViewContent", {
+  void trackTikTok("ViewContent", {
     contents: contents([p]),
     content_type: "product",
     content_id: p.id,
@@ -391,7 +404,7 @@ export function trackViewContent(p: TrackedProduct) {
 }
 
 export function trackAddToCart(p: TrackedProduct) {
-  trackTikTok("AddToCart", {
+  void trackTikTok("AddToCart", {
     contents: contents([p]),
     content_type: "product",
     content_id: p.id,
@@ -410,7 +423,7 @@ export function trackInitiateCheckout(products: TrackedProduct[], value?: number
 }
 
 export function trackAddPaymentInfo(products: TrackedProduct[], value: number, method = "Pix") {
-  trackTikTok("AddPaymentInfo", {
+  void trackTikTok("AddPaymentInfo", {
     contents: contents(products),
     content_type: "product",
     value,
@@ -419,7 +432,7 @@ export function trackAddPaymentInfo(products: TrackedProduct[], value: number, m
 }
 
 export function trackPlaceAnOrder(products: TrackedProduct[], value: number) {
-  trackTikTok("PlaceAnOrder", {
+  void trackTikTok("PlaceAnOrder", {
     contents: contents(products),
     content_type: "product",
     value,
@@ -431,7 +444,7 @@ export function trackCompletePayment(
   value: number,
   orderId?: string | null,
 ) {
-  trackTikTok(
+  void trackTikTok(
     "CompletePayment",
     {
       contents: contents(products),
@@ -443,5 +456,5 @@ export function trackCompletePayment(
 }
 
 export function trackClickButton(name: string) {
-  trackTikTok("ClickButton", { description: name });
+  void trackTikTok("ClickButton", { description: name });
 }

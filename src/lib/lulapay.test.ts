@@ -1,3 +1,4 @@
+import { readText } from "@/lib/payment-response";
 import { it } from "vitest";
 import assert from "node:assert/strict";
 import { acknowledgeLulapayWebhook, createLulapayCharge, findLulapayCharge, lulapayPayload, verifyLulapaySignature } from "./lulapay.server";
@@ -39,7 +40,7 @@ it("LulaPay sends reais, all mandatory payer fields and the exact canonical tota
 
 it("LulaPay creates a Pix with Bearer auth and never follows redirects", async () => {
   await withFetch(async (url, init) => {
-    assert.equal(String(url), "https://lulapay.onrender.com/api/v1/cobranca.php");
+    assert.equal(readText(url), "https://lulapay.onrender.com/api/v1/cobranca.php");
     assert.equal(init?.method, "POST");
     assert.equal(init?.redirect, "manual");
     assert.equal(new Headers(init?.headers).get("Authorization"), "Bearer gwk_local_test");
@@ -52,7 +53,7 @@ it("LulaPay creates a Pix with Bearer auth and never follows redirects", async (
 
 it("LulaPay lookup confirms only the documented paid status and BRL amount", async () => {
   await withFetch(async (url) => {
-    assert.equal(String(url), "https://lulapay.onrender.com/api/v1/cobranca.php?id=ord_local1");
+    assert.equal(readText(url), "https://lulapay.onrender.com/api/v1/cobranca.php?id=ord_local1");
     return Response.json({ id: "ord_local1", status: "paid", currency: "BRL", amount: 97.4 });
   }, async () => {
     assert.deepEqual(await findLulapayCharge(creds, "ord_local1"), { status: "paid", paid: true, amount: 97.4 });
@@ -66,12 +67,14 @@ it("LulaPay acknowledges immediately with a request lifetime extension and other
   let finish!: (response: Response) => void;
   const confirmation = new Promise<Response>(resolve => { finish = resolve; });
   const scheduled: Promise<unknown>[] = [];
-  const request = { waitUntil: (task: Promise<unknown>) => { scheduled.push(task); } } as unknown as Request;
+  const request = Object.assign(new Request("https://loja.example"), { waitUntil: (task: Promise<unknown>) => { scheduled.push(task); } });
   const response = await acknowledgeLulapayWebhook(request, confirmation);
   assert.equal(response.status, 200);
   assert.equal(scheduled.length, 1);
   finish(new Response("confirmed", { status: 202 }));
-  assert.equal(((await scheduled[0]) as Response).status, 202);
+  const completed = await scheduled[0];
+  assert.ok(completed instanceof Response);
+  assert.equal(completed.status, 202);
   const direct = await acknowledgeLulapayWebhook(new Request("https://loja.example"), Promise.resolve(new Response("done", { status: 202 })));
   assert.equal(direct.status, 202);
 });

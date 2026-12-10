@@ -1,3 +1,5 @@
+import { readText } from "@/lib/payment-response";
+import { testSupabaseClient } from "@/test/supabase-mock";
 import { it } from "vitest";
 import assert from "node:assert/strict";
 import { createPantherpayCharge, findPantherpayCharge, getPantherpayCredentials, pantherpayCredentialsFromRow, pantherpayPayload, testPantherpayConnection } from "./pantherpay.server";
@@ -19,10 +21,10 @@ it("PantherPay creates one Pix with Basic auth, cents, WALKON and tokenized call
   let calls = 0;
   await withFetch(async (url, init) => {
     calls++;
-    assert.equal(String(url), "https://api.pantherpay.sbs/v1/transactions");
+    assert.equal(readText(url), "https://api.pantherpay.sbs/v1/transactions");
     assert.equal(new Headers(init?.headers).get("Authorization"), `Basic ${btoa("fixture-public:fixture-secret")}`);
     assert.equal(init?.method, "POST"); assert.equal(init?.redirect, "manual");
-    const payload = JSON.parse(String(init?.body));
+    const payload = JSON.parse(readText(init?.body));
     assert.equal(payload.amount, 7790); assert.equal(payload.items[0].unitPrice, 7790);
     assert.equal(payload.items[0].title, "WALKON"); assert.equal(JSON.parse(payload.metadata).provider_name, "WALKON");
     assert.equal(payload.shipping.fee, 0); assert.equal(payload.shipping.address.streetNumber, "1");
@@ -90,7 +92,7 @@ it("PantherPay refuses missing Pix or mismatched creation response without rotat
 });
 it("PantherPay connection test is read-only and checks actual Pix permission", async () => {
   await withFetch(async (url, init) => {
-    assert.equal(String(url), "https://api.pantherpay.sbs/v1/company"); assert.equal(init?.method, "GET");
+    assert.equal(readText(url), "https://api.pantherpay.sbs/v1/company"); assert.equal(init?.method, "GET");
     return Response.json({ blocked: false, apiBlocked: false, permissions: { isPixAvailable: true } });
   }, async () => { assert.equal((await testPantherpayConnection(creds)).ok, true); });
   await withFetch(async () => Response.json({ blocked: true, apiBlocked: false, permissions: { isPixAvailable: true } }), async () => { assert.equal((await testPantherpayConnection(creds)).ok, false); });
@@ -103,11 +105,11 @@ it("PantherPay uses only its own credentials and preserves historical provider s
   let reads = 0;
   const row = { provider: "pantherpay", public_key: "pk", secret_key: "sk", webhook_url: null };
   const chain = { select: () => chain, eq: () => chain, order: () => chain, limit: () => chain, maybeSingle: async () => ({ data: row, error: null }) };
-  const client = { from: () => { reads++; return chain; } } as unknown as Parameters<typeof getPaymentGateway>[0];
+  const client = testSupabaseClient({ from: () => { reads++; return chain; } });
   const gateway = await getPaymentGateway(client); assert.equal(gateway?.provider, "pantherpay"); assert.equal(reads, 1);
   gateway?.validate(input);
   const brokenChain = { select: () => brokenChain, eq: () => brokenChain, order: () => brokenChain, limit: () => brokenChain, maybeSingle: async () => ({ data: null, error: "unavailable" }) };
-  const broken = { from: () => brokenChain } as unknown as Parameters<typeof getPaymentGateway>[0];
+  const broken = testSupabaseClient({ from: () => brokenChain });
   await assert.rejects(getPantherpayCredentials(broken));
 });
 it("PantherPay accepts the actual approved company response without claiming Pix permission", async () => {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "@tanstack/react-router";
+
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { currency, getUpsellOffer } from "@/data/products";
 import { useCart } from "@/lib/cart";
@@ -29,7 +29,7 @@ function useCountdown(seconds: number) {
 
 /** Pop-up de última chance: uma chamada, uma foto, um preço, um botão. */
 export function OfferModal(props: { open: boolean; onOpenChange: (open: boolean) => void; spec: OfferModalSpec; onDecline: () => void }) {
-  const _navigate = useNavigate();
+  
   const { startDirectPurchase, loaded } = useCart();
   const timer = useCountdown(props.spec.minutes * 60);
   const item = getUpsellOffer(props.spec.offerId);

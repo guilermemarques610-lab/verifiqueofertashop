@@ -1,3 +1,4 @@
+import { z } from "zod";
 const EXTERNAL_SALE_URL = "https://walkon1.lovable.app/api/public/external-sale";
 const EXTERNAL_SALE_TIMEOUT_MS = 8_000;
 export const EXTERNAL_SALE_BACKFILL_PAUSE_MS = 150;
@@ -20,7 +21,7 @@ function text(value: unknown) {
 
 export function externalSalePayload(order: ExternalSaleOrder): ExternalSalePayload | null {
   const customer = order.customer && typeof order.customer === "object" && !Array.isArray(order.customer)
-    ? order.customer as Record<string, unknown>
+    ? z.record(z.string(),z.unknown()).parse(order.customer)
     : {};
   const chargeId = text(order.charge_id);
   const email = text(order.email) ?? text(customer["email"]);

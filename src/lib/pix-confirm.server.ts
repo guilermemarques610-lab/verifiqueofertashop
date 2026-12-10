@@ -1,3 +1,4 @@
+import { z } from "zod";
 /** Confirmação do provedor: envia confirmação individual gerenciada e compra ao TikTok. */
 
 type AdminClient = Awaited<
@@ -54,7 +55,7 @@ export async function confirmOrderPaid(supabaseAdmin: AdminClient, orderId: stri
       id: order.id,
       amount: (order.amount),
       items: order.items,
-      customer: order.customer as Record<string, unknown> | null,
+      customer: z.union([z.null(),z.record(z.string(),z.unknown())]).parse(order.customer),
       email: order.email ?? null,
       paid_at: order.paid_at,
       created_at: order.created_at,
@@ -76,7 +77,7 @@ export async function confirmOrderPaid(supabaseAdmin: AdminClient, orderId: stri
         id: order.id,
         amount: (order.amount),
         items: order.items,
-        customer: order.customer as Record<string, unknown> | null,
+        customer: z.union([z.null(),z.record(z.string(),z.unknown())]).parse(order.customer),
         email: order.email ?? null,
       },
       settings,

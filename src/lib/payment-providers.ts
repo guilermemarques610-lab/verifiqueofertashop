@@ -1,3 +1,4 @@
+import { z } from "zod";
 export const paymentProviders = ["speedpag", "ironpay", "kirvus", "freepay", "hidefy", "lulapay", "paradise", "korvex", "pantherpay"] as const;
 export type PaymentProvider = typeof paymentProviders[number];
 export const providerNames = { speedpag: "Speed Pag", ironpay: "IronPay", kirvus: "Kirvus Pay", freepay: "FreePay", hidefy: "HideFy", lulapay: "LulaPay", paradise: "Paradise Pags", korvex: "Korvex", pantherpay: "PantherPay" };
@@ -15,7 +16,7 @@ export const providerBases = {
 /** Plataformas que usam par de chaves (pública + secreta). */
 export const providersWithPublicKey: readonly PaymentProvider[] = ["speedpag", "kirvus", "freepay", "korvex", "pantherpay"];
 export function parseProvider(value: unknown): PaymentProvider {
-  if (typeof value === "string" && (paymentProviders as readonly string[]).includes(value)) return value as PaymentProvider;
+  if (typeof value === "string" && (paymentProviders as readonly string[]).includes(value)) return z.union([z.literal("speedpag"),z.literal("ironpay"),z.literal("kirvus"),z.literal("freepay"),z.literal("hidefy"),z.literal("lulapay"),z.literal("paradise"),z.literal("korvex"),z.literal("pantherpay")]).parse(value);
   throw new Error("Plataforma de pagamento inválida.");
 }
 export function providerForOrder(value: unknown): PaymentProvider {

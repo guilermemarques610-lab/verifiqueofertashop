@@ -152,7 +152,7 @@ export const ativarSpeedpag = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await assertAdmin(context);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.rpc("select_payment_provider", { _provider: data.ativa ? "speedpag" : null as unknown as string });
+    const { error } = await supabaseAdmin.rpc("select_payment_provider", { _provider: data.ativa ? "speedpag" : "" });
     if (error) throw error;
     return { ok: true };
   });

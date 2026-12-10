@@ -1,3 +1,4 @@
+import { testSupabaseClient } from "@/test/supabase-mock";
 import { it } from "vitest";
 import assert from "node:assert/strict";
 import { selectOrderEmailModel, orderEmailProps, ownTestRecipient, type OrderEmailModel } from "./order-email-model";
@@ -33,14 +34,16 @@ it("manual tests are restricted to the signed-in account email", () => {
   assert.throws(() => ownTestRecipient(null, "admin@example.invalid"), /sua conta conectada/);
 });
 it("admin test uses only the authorized recipient and public /rastreio without buyer access", async () => {
-  const admin = { from: () => {
-    const chain = {
-      select: () => chain, eq: () => chain, maybeSingle: async () => ({ data: model, error: null }),
-      insert: () => chain, single: async () => ({ data: { id: "test-log", open_token: "c".repeat(64) }, error: null }),
-      update: () => chain, in: () => chain, then: (resolve: (value: unknown) => void) => resolve({ error: null }),
-    };
+  const admin = testSupabaseClient({ from: () => {
+    const chain = Object.assign(Promise.resolve({ error: null }), { select: () => chain,
+eq: () => chain,
+maybeSingle: async () => ({ data: model, error: null }),
+insert: () => chain,
+single: async () => ({ data: { id: "test-log", open_token: "c".repeat(64) }, error: null }),
+update: () => chain,
+in: () => chain });
     return chain;
-  } } as unknown as Parameters<typeof sendPanelEmailTest>[0];
+  } });
   let sends = 0;
   await sendPanelEmailTest(admin, "model", "test-event", "admin@example.invalid", async (template, to, options) => {
     sends++;
@@ -66,7 +69,7 @@ function fakeAdmin(status: string, verified: string | null, emailStatus: string 
     assert.ok(["pix_orders", "email_templates", "order_email_sends"].includes(table));
     return chain;
   } };
-  return admin as unknown as Parameters<typeof sendPaidOrderEmail>[0];
+  return testSupabaseClient(admin);
 }
 it("pending or manually marked unverified payments never send email", async () => {
   let sends = 0;
@@ -79,7 +82,7 @@ it("verified payment sends to that buyer with the same idempotency key on retry"
   const previous = process.env["LOVABLE_API_KEY"];
   process.env["LOVABLE_API_KEY"] = "synthetic-test-secret";
   try {
-    const calls: { to: string; key: string | undefined; props: Record<string, any> | undefined }[] = [];
+    const calls: { to: string; key: string | undefined; props: Record<string, unknown> | undefined }[] = [];
     const sender: Parameters<typeof sendPaidOrderEmail>[2] = async (_template, to, options) => {
       calls.push({ to, key: options?.idempotencyKey, props: options?.templateData });
       return { sent: true };
@@ -163,17 +166,17 @@ it("logs the paid-order send and routes the button through the opening counter",
   const order = { id: "11111111-1111-4111-8111-111111111111", status: "pago", payment_verified_at: "2026-11-06T13:17:00Z",
     tracking_access_hash: "a".repeat(64), customer: { nome: "Teste" }, email: "test@example.invalid", amount: 79.9,
     items: [{ id: "front", title: "Esteira", quantity: 1 }], tracking_code: null };
-  const admin = { from: (table: string) => {
+  const admin = testSupabaseClient({ from: (table: string) => {
     const chain: Record<string, unknown> = {};
-    Object.assign(chain, {
-      select: () => chain, eq: () => chain, in: () => chain, upsert: async () => ({ error: null }),
-      update: (patch: Record<string, unknown>) => { updates.push(patch); return chain; },
-      order: async () => ({ data: [model], error: null }),
-      maybeSingle: async () => ({ data: table === "order_email_sends" ? { id: "log", open_token: token } : order, error: null }),
-      then: (resolve: (v: unknown) => void) => resolve({ error: null }),
-    });
+    void Object.assign(chain, Object.assign(Promise.resolve({ error: null }), { select: () => chain,
+eq: () => chain,
+in: () => chain,
+upsert: async () => ({ error: null }),
+update: (patch: Record<string, unknown>) => { updates.push(patch); return chain; },
+order: async () => ({ data: [model], error: null }),
+maybeSingle: async () => ({ data: table === "order_email_sends" ? { id: "log", open_token: token } : order, error: null }) }));
     return chain;
-  } } as unknown as Parameters<typeof sendPaidOrderEmail>[0];
+  } });
   try {
     let props: Record<string, unknown> | undefined;
     await sendPaidOrderEmail(admin, order.id, async (_t, _to, options) => { props = options?.templateData; return { sent: true }; });

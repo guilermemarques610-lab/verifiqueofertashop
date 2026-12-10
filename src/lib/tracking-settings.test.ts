@@ -1,3 +1,5 @@
+import { testSupabaseClient } from "@/test/supabase-mock";
+import { z } from "zod";
 import { describe, it, expect, vi } from "vitest";
 import { activateTrackingPlatform, readTrackingSettings } from "./tracking-settings.server";
 import { trackingEmailAction, type TrackingEmailProvider } from "./tracking-email-providers";
@@ -8,7 +10,7 @@ function context(admin = true) {
   const rpc = vi.fn(async (name: string, input: Record<string, unknown>) => {
     if (name === "has_role") return { data: admin, error: null };
     if (name === "select_tracking_email_provider") {
-      active = input["_provider"] as TrackingEmailProvider;
+      active = z.union([z.literal("trackr"),z.literal("trackerorders")]).parse(input["_provider"]);
       return { data: null, error: null };
     }
     throw new Error("Unexpected RPC");
@@ -17,7 +19,7 @@ function context(admin = true) {
     rpc,
     from: () => { const chain = { select: () => chain, eq: () => chain, single: async () => ({ data: { active_provider: active }, error: null }) }; return chain; },
   };
-  return { ctx: { supabase: client, userId: "synthetic-admin" } as unknown as Parameters<typeof readTrackingSettings>[0], rpc };
+  return { ctx: { supabase: testSupabaseClient(client), userId: "synthetic-admin" }, rpc };
 }
 describe("Seleção de plataforma de rastreio", () => {
   it("troca a plataforma com uma única operação atômica e lê a seleção de volta", async () => {

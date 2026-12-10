@@ -1,3 +1,4 @@
+import { readRecord, readText } from "./payment-response";
 import type { Database } from "@/integrations/supabase/types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServerFn } from "@tanstack/react-start";
@@ -23,8 +24,8 @@ export const getPaymentSettings = createServerFn({ method: "POST" }).middleware(
     const protectedKeys = getProtectedConfig(data.provider);
     return { configured: Boolean(row || protectedKeys), activeProvider: active?.provider ?? null, enabled: Boolean(row?.enabled),
       publicKey: providersWithPublicKey.includes(data.provider) ? row?.public_key ?? "" : "",
-      hasWebhookSecret: Boolean((row?.provider_config as any)?.webhook_secret || protectedKeys?.provider_config.webhook_secret),
-      hasSecret: Boolean(protectedKeys || row?.secret_key || (data.provider === "ironpay" && process.env['IRONPAY_API_TOKEN']) || (data.provider === "kirvus" && process.env['KIRVUS_SECRET_KEY'])), mappings: (({ webhook_secret: _w, ...rest }) => rest)((row?.provider_config ?? {}) as any) as { offers?: Record<string,string>; products?: Record<string,string> },
+      hasWebhookSecret: Boolean(readRecord(row?.provider_config)["webhook_secret"] || protectedKeys?.provider_config.webhook_secret),
+      hasSecret: Boolean(protectedKeys || row?.secret_key || (data.provider === "ironpay" && process.env['IRONPAY_API_TOKEN']) || (data.provider === "kirvus" && process.env['KIRVUS_SECRET_KEY'])), mappings: z.object({"offers":z.record(z.string(),z.string()).optional().catch(undefined),"products":z.record(z.string(),z.string()).optional().catch(undefined)}).parse((({ webhook_secret: _w, ...rest }) => rest)(readRecord(row?.provider_config))),
       webhookUrl: row?.webhook_url ?? "", notes: row?.notes ?? "" };
   });
 export const savePaymentSettings = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
@@ -40,7 +41,7 @@ export const savePaymentSettings = createServerFn({ method: "POST" }).middleware
     const secret = data.secret.trim() || existing?.secret_key || (data.provider === "ironpay" ? process.env['IRONPAY_API_TOKEN'] : data.provider === "kirvus" ? process.env['KIRVUS_SECRET_KEY'] : data.provider === "lulapay" ? process.env['LULAPAY_SECRET_KEY'] : data.provider === "paradise" ? process.env['PARADISE_SECRET_KEY'] : undefined);
     if (!secret) throw new Error(data.provider === "ironpay" ? "Informe o token da IronPay." : `Informe a chave secreta da ${providerNames[data.provider]}.`);
     if (providersWithPublicKey.includes(data.provider) && !data.publicKey.trim()) throw new Error(`Informe a chave pública da ${providerNames[data.provider]}.`);
-    const webhookSecret = data.webhookSecret?.trim() || String((existing?.provider_config as any)?.webhook_secret ?? "");
+    const webhookSecret = data.webhookSecret?.trim() || readText(readRecord(existing?.provider_config)["webhook_secret"]);
     if (data.provider === "hidefy" && !webhookSecret) throw new Error("Informe o segredo do webhook da HideFy (começa com whsec_).");
     const row = { provider: data.provider, name: providerNames[data.provider], api_url: providerBases[data.provider],
       public_key: providersWithPublicKey.includes(data.provider) ? data.publicKey.trim() : null, secret_key: secret,
@@ -60,11 +61,11 @@ export const selectPaymentProvider = createServerFn({ method: "POST" }).middlewa
     if (data.enabled && data.provider === "ironpay") {
       const { data: row } = await supabaseAdmin.from("payment_apis").select("provider_config").eq("provider", "ironpay")
         .order("created_at", { ascending: false }).limit(1).maybeSingle();
-      const mappings = row?.provider_config as { offers?: Record<string,string>; products?: Record<string,string> } | undefined;
+      const mappings = z.union([z.undefined(),z.object({"offers":z.record(z.string(),z.string()).optional().catch(undefined),"products":z.record(z.string(),z.string()).optional().catch(undefined)})]).parse(row?.provider_config ?? undefined);
       const { products } = await import("@/data/products");
       if (products.some(p => !mappings?.offers?.[p.id] || !mappings?.products?.[p.id])) throw new Error("Preencha os códigos de oferta e produto dos sete produtos antes de ativar a IronPay.");
     }
-    const { error } = await supabaseAdmin.rpc("select_payment_provider", { _provider: data.enabled ? data.provider : null as unknown as string });
+    const { error } = await supabaseAdmin.rpc("select_payment_provider", { _provider: data.enabled ? data.provider : "" });
     if (error) throw new Error("Não foi possível trocar a plataforma. Confira as credenciais salvas.");
     return { ok: true };
   });

@@ -1,3 +1,4 @@
+import { z } from "zod";
 import {
   classifyStoneAudit,
   extractStoneLocationId,
@@ -63,7 +64,7 @@ function base64UrlJson(value: string): Record<string, unknown> {
   try {
     const parsed: unknown = JSON.parse(new TextDecoder().decode(bytesFromBase64Url(value)));
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("object expected");
-    return parsed as Record<string, unknown>;
+    return z.record(z.string(),z.unknown()).parse(parsed);
   } catch {
     throw new StoneLookupError("invalid_response");
   }
@@ -97,18 +98,18 @@ export function createStoneClient(fetchImplementation: typeof fetch = fetch) {
       const text = await responseText(response, 256_000);
       let body: unknown;
       try { body = JSON.parse(text); } catch { throw new StoneLookupError("invalid_response"); }
-      const keys = (body as { keys?: unknown })?.keys;
+      const keys = (z.object({"keys":z.unknown().optional()}).parse(body))?.keys;
       if (!Array.isArray(keys)) throw new StoneLookupError("invalid_response");
       const result = new Map<string, CryptoKey>();
       for (const candidate of keys) {
         if (!candidate || typeof candidate !== "object") continue;
-        const jwk = candidate as JsonWebKey & { kid?: string };
+        const jwk = z.object({"alg":z.string().optional(),"crv":z.string().optional(),"d":z.string().optional(),"dp":z.string().optional(),"dq":z.string().optional(),"e":z.string().optional(),"ext":z.boolean().optional(),"k":z.string().optional(),"key_ops":z.array(z.string()).optional(),"kty":z.string().optional(),"n":z.string().optional(),"oth":z.array(z.object({"d":z.string().optional(),"r":z.string().optional(),"t":z.string().optional()})).optional(),"p":z.string().optional(),"q":z.string().optional(),"qi":z.string().optional(),"use":z.string().optional(),"x":z.string().optional(),"y":z.string().optional(),"kid":z.string().optional()}).parse(candidate);
         if (jwk.kty !== "RSA" || typeof jwk.kid !== "string" || !jwk.n || !jwk.e) continue;
         if (jwk.use && jwk.use !== "sig") continue;
         if (jwk.alg && jwk.alg !== "RS256") continue;
         const key = await crypto.subtle.importKey(
           "jwk",
-          jwk,
+          { kty: "RSA", n: jwk.n, e: jwk.e },
           { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
           false,
           ["verify"],
@@ -136,7 +137,8 @@ export function createStoneClient(fetchImplementation: typeof fetch = fetch) {
       const compactJws = (await responseText(response, 128_000)).trim();
       const parts = compactJws.split(".");
       if (parts.length !== 3) throw new StoneLookupError("invalid_response");
-      const [encodedHeader, encodedPayload, encodedSignature] = parts as [string, string, string];
+      const [encodedHeader, encodedPayload, encodedSignature] = parts;
+      if (!encodedHeader || !encodedPayload || !encodedSignature) throw new StoneLookupError("invalid_response");
       const header = base64UrlJson(encodedHeader);
       if (header["alg"] !== "RS256" || header["jku"] !== STONE_DISCOVERY_URL || typeof header["kid"] !== "string") {
         throw new StoneLookupError("invalid_signature");
@@ -154,7 +156,7 @@ export function createStoneClient(fetchImplementation: typeof fetch = fetch) {
       const status = typeof payload["status"] === "string" ? payload["status"].trim().toUpperCase() : "";
       const value = payload["valor"];
       const original = value && typeof value === "object" && !Array.isArray(value)
-        ? (value as Record<string, unknown>)["original"]
+        ? (z.record(z.string(),z.unknown()).parse(value))["original"]
         : null;
       const amountCents = stoneAmountToCents(original);
       if (!status || amountCents === null) throw new StoneLookupError("invalid_response");

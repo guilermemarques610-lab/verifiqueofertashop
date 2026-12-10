@@ -1,3 +1,5 @@
+import { z } from "zod";
+import { readRecord } from "./payment-response";
 /**
  * Converts what the TikTok extension captures (or a full product JSON pasted by the
  * admin) into one row of the public `products` table. Pure: shared by the admin
@@ -74,7 +76,7 @@ const num = (v: unknown): number => {
 
 export function toProductRow(input: unknown): ProductRow {
   if (!input || typeof input !== "object") throw new Error("Conteúdo inválido: envie o JSON do produto.");
-  const o = input as Record<string, unknown>;
+  const o = z.record(z.string(),z.unknown()).parse(input);
   const title = str(o["title"], 200);
   if (title.length < 3) throw new Error("O produto precisa de um título.");
 
@@ -98,7 +100,7 @@ export function toProductRow(input: unknown): ProductRow {
   const discount = originalPrice ? Math.round((1 - price / originalPrice) * 100) : 0;
 
   const variations = Array.isArray(o["variations"])
-    ? (o["variations"] as Record<string, unknown>[]).slice(0, 20).map((v, i) => {
+    ? o["variations"].slice(0, 20).map(readRecord).map((v, i) => {
         const vImages = cleanImages(v?.["images"]);
         const img = cleanImages([v?.["image"]])[0] ?? vImages[0] ?? images[0]!;
         const variationPrice = num(v?.["price"]);
@@ -116,7 +118,7 @@ export function toProductRow(input: unknown): ProductRow {
   const reviewSource = Array.isArray(o["reviews"]) ? o["reviews"] : [];
   const reviews = (reviewSource as unknown[]).slice(0, 30).map((r) => {
     if (!r || typeof r !== "object") return null;
-    const rr = (r ?? {}) as Record<string, unknown>;
+    const rr = z.record(z.string(),z.unknown()).parse((r ?? {}));
     const stars = num(rr["stars"] ?? rr["rating"]);
     if (!(stars >= 1 && stars <= 5)) return null;
     const photos = cleanImages(rr["photos"]);
@@ -147,7 +149,7 @@ export function toProductRow(input: unknown): ProductRow {
     category: str(o["category"], 60) || "Geral",
     description: cleanDescription(str(o["description"], 5000)),
     specs: Array.isArray(o["specs"])
-      ? (o["specs"] as Record<string, unknown>[]).slice(0, 30).map((x) => ({ label: str(x?.["label"], 60), value: str(x?.["value"], 200) })).filter((x) => x.label && x.value)
+      ? o["specs"].slice(0, 30).map(readRecord).map((x) => ({ label: str(x?.["label"], 60), value: str(x?.["value"], 200) })).filter((x) => x.label && x.value)
       : [],
     store_name: str(o["storeName"] ?? o["store_name"], 80) || null,
     differentials: Array.isArray(o["differentials"]) ? o["differentials"].slice(0, 20).map((item) => str(item, 500)).filter(Boolean) : [],

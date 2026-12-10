@@ -9,7 +9,7 @@ function fakeDoc(copied: string[], execOk = true) {
       const node = {
         value: "",
         setAttribute: () => undefined,
-        style: {} as Record<string, string>,
+        style: { position: "", top: "", left: "", opacity: "" },
         select: () => copied.push(node.value),
       };
       return node;

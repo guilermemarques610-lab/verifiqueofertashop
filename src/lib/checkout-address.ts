@@ -1,3 +1,4 @@
+import { z } from "zod";
 export const addressFields = ["nome", "telefone", "email", "cep", "estado", "cidade", "bairro", "endereco", "numero", "complemento", "cpf"] as const;
 export type AddressField = typeof addressFields[number];
 export type CheckoutAddress = Record<AddressField, string>;
@@ -11,7 +12,7 @@ export function parseCheckoutAddress(raw: string | null): CheckoutAddress | null
   try {
     const value = JSON.parse(raw);
     if (!value || typeof value !== "object" || !addressFields.every(field => typeof value[field] === "string")) return null;
-    return Object.fromEntries(addressFields.map(field => [field, value[field]])) as CheckoutAddress;
+    return z.object({ nome: z.string(), telefone: z.string(), email: z.string(), cep: z.string(), estado: z.string(), cidade: z.string(), bairro: z.string(), endereco: z.string(), numero: z.string(), complemento: z.string(), cpf: z.string() }).parse(value);
   } catch { return null; }
 }
 

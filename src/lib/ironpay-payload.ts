@@ -1,3 +1,6 @@
+import { readText } from "@/lib/payment-response";
+import { readRecord } from "./payment-response";
+
 import { requirePaymentCustomer } from "./payment-customer";
 import { ironpayProductHash } from "./payment-providers";
 export type IronpayMappings = { offers: Record<string, string>; products: Record<string, string> };
@@ -25,8 +28,9 @@ export function ironpayPayload(input: IronpayInput, mappings: IronpayMappings) {
     ...(input.postbackUrl ? { postback_url: input.postbackUrl } : {}),
   };
 }
-export function ironpayStatus(payload: any) {
-  const data = payload?.data ?? payload;
-  const status = String(data?.payment_status ?? data?.status ?? "unknown");
-  return { status, paid: status === "paid", amount: Number(data?.amount_total ?? data?.amount ?? 0) / 100 };
+export function ironpayStatus(payload: unknown) {
+  const raw = readRecord(payload);
+  const data = readRecord(raw["data"] ?? payload);
+  const status = readText(data["payment_status"] ?? data["status"] ?? "unknown");
+  return { status, paid: status === "paid", amount: Number(data["amount_total"] ?? data["amount"] ?? 0) / 100 };
 }

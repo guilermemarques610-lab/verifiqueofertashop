@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { inAnalyticsWindow } from "./analytics-rules";
 import { shortItemName } from "./order-item-summary";
 
@@ -19,7 +20,7 @@ export function productSales(orders: SalesOrder[], since: string, until: string)
     const names = new Set<string>();
     for (const raw of Array.isArray(order.items) ? order.items : []) {
       if (!raw || typeof raw !== "object" || Array.isArray(raw)) continue;
-      const item = raw as Record<string, unknown>;
+      const item = z.record(z.string(),z.unknown()).parse(raw);
       const name = shortItemName(item);
       const key = name.toLocaleLowerCase("pt-BR").replace(/\s+/g, " ").trim();
       const quantity = Number(item["quantity"]);

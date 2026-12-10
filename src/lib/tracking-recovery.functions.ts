@@ -29,7 +29,7 @@ function recoveredItems(value: unknown) {
   if (!Array.isArray(value)) return [];
   return value.flatMap(item => {
     if (!item || typeof item !== "object" || Array.isArray(item)) return [];
-    const row = item as Record<string, unknown>;
+    const row = z.record(z.string(),z.unknown()).parse(item);
     const quantity = Number(row["quantity"] ?? 1);
     const price = Number(row["price"] ?? 0);
     if (typeof row["id"] !== "string" || typeof row["title"] !== "string" || !Number.isInteger(quantity) || quantity <= 0 || !Number.isFinite(price) || price < 0) return [];

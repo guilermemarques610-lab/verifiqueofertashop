@@ -1,3 +1,4 @@
+import { readText } from "@/lib/payment-response";
 import { it } from "vitest";
 import assert from "node:assert/strict";
 import { createFreepayCharge, findFreepayCharge, createHidefyCharge, findHidefyCharge, verifyHidefySignature } from "./freepay-hidefy.server";
@@ -8,12 +9,12 @@ async function withFetch(fn: typeof fetch, run: () => Promise<void>) { const o =
 
 it("FreePay sends cents with shipping as an item, Basic auth and a per-order postback token", async () => {
   await withFetch(async (url, init) => {
-    assert.equal(String(url), "https://api.freepaybrasil.com/v1/payment-transaction/create");
-    assert.equal((init?.headers as any).authorization, "Basic " + btoa("pk:sk"));
-    const b = JSON.parse(String(init?.body));
+    assert.equal(readText(url), "https://api.freepaybrasil.com/v1/payment-transaction/create");
+    assert.equal(new Headers(init?.headers).get("authorization"), "Basic " + btoa("pk:sk"));
+    const b = JSON.parse(readText(init?.body));
     assert.equal(b.amount, 9740);
     assert.equal(b.metadata.provider_name, "WALKON");
-    assert.equal(b.items.reduce((a: number, i: any) => a + i.unit_price * i.quantity, 0), 9740);
+    assert.equal(b.items.reduce((a: number, i: { unit_price: number; quantity: number }) => a + i.unit_price * i.quantity, 0), 9740);
     assert.deepEqual(b.customer.document, { type: "cpf", number: "52998224725" });
     assert.match(b.postback_url, /\?t=[a-f0-9]{48}$/);
     return Response.json({ data: { id: "tx1", status: "PENDING", pix: { qr_code: "000201pix" } } });
@@ -31,11 +32,11 @@ it("FreePay lookup reports PAID amount in reais", async () => {
 
 it("HideFy derives total from items, sends idempotency key and reads pix.code", async () => {
   await withFetch(async (url, init) => {
-    assert.equal(String(url), "https://app.hidefypagamentos.com/api/v1/charges");
-    const h = init?.headers as any;
-    assert.equal(h.Authorization, "Bearer sk_live_x");
-    assert.equal(h["Idempotency-Key"], "live-pedido-order-1-9740");
-    const b = JSON.parse(String(init?.body));
+    assert.equal(readText(url), "https://app.hidefypagamentos.com/api/v1/charges");
+    const h = new Headers(init?.headers);
+    assert.equal(h.get("Authorization"), "Bearer sk_live_x");
+    assert.equal(h.get("Idempotency-Key"), "live-pedido-order-1-9740");
+    const b = JSON.parse(readText(init?.body));
     assert.equal(b.amount_cents, undefined);
     assert.equal(b.items[0].unit_price_cents, 7990); assert.equal(b.shipping_fee_cents, 1750);
     assert.equal(b.external_id, "order-1");

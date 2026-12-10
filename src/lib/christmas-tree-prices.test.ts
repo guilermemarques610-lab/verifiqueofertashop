@@ -1,15 +1,16 @@
+import { importedProductFixture } from "@/test/imported-product-fixture";
 import assert from "node:assert/strict";
 import { describe, it } from "vitest";
 import draft from "@/data/christmas-tree-draft.json";
 import { product as baseProduct } from "@/data/products";
-import { toImportedProduct, type ImportedProductRow } from "./imported-catalog";
+import { toImportedProduct } from "./imported-catalog";
 import { validatePaymentItems } from "./payment-validation";
 
 /**
  * Espelha a linha do catálogo da loja: uma única árvore com três alturas,
  * cada uma com preço de venda e referência próprios.
  */
-const row = {
+const row = importedProductFixture({
   id: "ref-20457",
   title: "Árvore de Natal Pinheiro Verde — 1,80 m, 2,10 m ou 2,40 m",
   short_name: "Árvore de Natal",
@@ -39,7 +40,7 @@ const row = {
   differentials: [],
   warranty: [],
   created_at: "2026-11-27T00:00:00Z",
-} as unknown as ImportedProductRow;
+});
 
 describe("preços da árvore de Natal", () => {
   it("usa R$ 79,90 na de 1,80 m, R$ 89,90 na de 2,10 m e R$ 99,90 na de 2,40 m", () => {

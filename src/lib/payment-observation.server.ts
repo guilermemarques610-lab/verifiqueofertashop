@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { terminalPaymentStatus } from "./analytics-rules";
 type AdminClient = Awaited<typeof import("@/integrations/supabase/client.server")>["supabaseAdmin"];
 export async function observePayment(client: AdminClient, orderId: string, provider: string, source: string, outcome: string) {
@@ -12,7 +13,7 @@ export async function observePayment(client: AdminClient, orderId: string, provi
       const { data: paid, error: paidError } = await client.from("vantra_deliveries").select("transaction_id,payload").eq("order_id",orderId).eq("status","paid").maybeSingle();
       if (paidError) throw paidError;
       if (paid) {
-        const { error: reversalError } = await client.from("vantra_deliveries").upsert({ order_id:orderId,transaction_id:paid.transaction_id,status:"refunded",payload:{...(paid.payload as Record<string,unknown>),event_id:`${orderId}:refunded`,status:"refunded"} },{onConflict:"order_id,status",ignoreDuplicates:true});
+        const { error: reversalError } = await client.from("vantra_deliveries").upsert({ order_id:orderId,transaction_id:paid.transaction_id,status:"refunded",payload:{...(z.record(z.string(),z.unknown()).parse(paid.payload)),event_id:`${orderId}:refunded`,status:"refunded"} },{onConflict:"order_id,status",ignoreDuplicates:true});
         if (reversalError) throw reversalError;
       }
     }

@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -50,7 +51,7 @@ function Editor({ orderId, initial, onSave }: { orderId: string; initial: { trac
     <h3 className="mb-3 mt-6 text-sm font-semibold">Registrar movimentação real</h3>
     {!initial.payment_verified_at && <p className="mb-3 text-xs text-muted-foreground">Disponível após confirmação do pagamento pela plataforma.</p>}
     <form onSubmit={e => { e.preventDefault(); adding.mutate(); }} className="grid gap-3 sm:grid-cols-2">
-      <label className="text-xs">Status<select className={cls} value={event.status} onChange={e => setEvent(p => ({ ...p, status: e.target.value as typeof event.status }))}>{shipmentStatuses.map(status => <option key={status} value={status}>{shipmentLabels[status]}</option>)}</select></label>
+      <label className="text-xs">Status<select className={cls} value={event.status} onChange={e => setEvent(p => ({ ...p, status: z.union([z.literal("preparacao"),z.literal("enviado"),z.literal("recebido_transportadora"),z.literal("transito"),z.literal("distribuicao"),z.literal("saiu_entrega"),z.literal("entregue")]).parse(e.target.value) }))}>{shipmentStatuses.map(status => <option key={status} value={status}>{shipmentLabels[status]}</option>)}</select></label>
       <label className="text-xs">Data e hora da movimentação<input type="datetime-local" className={cls} required value={event.occurredAt} onChange={e => setEvent(p => ({ ...p, occurredAt: e.target.value }))} /></label>
       <label className="text-xs sm:col-span-2">Descrição<textarea className={cls} required maxLength={1000} value={event.description} onChange={e => setEvent(p => ({ ...p, description: e.target.value }))} /></label>
       <label className="text-xs">Cidade<input className={cls} maxLength={120} value={event.city} onChange={e => setEvent(p => ({ ...p, city: e.target.value }))} /></label>

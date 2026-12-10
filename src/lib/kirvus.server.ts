@@ -1,3 +1,5 @@
+import { readRecord, readPaymentResponse, paymentTransactionSchema } from "./payment-response";
+import { z } from "zod";
 import { requirePaymentCustomer } from "./payment-customer";
 import { providerBases } from "./payment-providers";
 import { GATEWAY_ITEM_NAME } from "./gateway-identity";
@@ -18,7 +20,7 @@ type KirvusRejection = "provider_failure" | "invalid_document" | "invalid_email"
 /** Inspect in memory only: never retain provider text, which may echo private input. */
 export function kirvusRejection(body: unknown): KirvusRejection {
   if (!body || typeof body !== "object") return "provider_failure";
-  const value = body as Record<string, unknown>;
+  const value = readRecord(body);
   const fields = value['errors'];
   if (fields && typeof fields === "object" && !Array.isArray(fields)) {
     const keys = Object.keys(fields);
@@ -36,14 +38,14 @@ export function kirvusRejection(body: unknown): KirvusRejection {
   if (/(conta|account).*(bloquead|blocked|suspend|inativ|inactive)/.test(message)) return "account_unavailable";
   return "provider_failure";
 }
+const mask = (s: unknown) => typeof s === "string" ? s.replace(/\S+@\S+/g, "[email]").replace(/\d/g, "#").slice(0, 200) : "";
 /** Redacted rejection summary: field names and message with emails/digits masked, never input values. */
 export function kirvusRejectionDiagnostic(body: unknown) {
   if (!body || typeof body !== "object") return { keys: [], message: "" };
-  const value = body as Record<string, unknown>;
-  const mask = (s: unknown) => typeof s === "string" ? s.replace(/\S+@\S+/g, "[email]").replace(/\d/g, "#").slice(0, 200) : "";
+  const value = readRecord(body);
   const errors = value['errors'];
   const fields = errors && typeof errors === "object"
-    ? Array.isArray(errors) ? errors.map((e: any) => mask(e?.field ?? e?.path ?? e?.message)) : Object.entries(errors).map(([k, v]) => `${k}: ${mask(Array.isArray(v) ? v[0] : v)}`)
+    ? Array.isArray(errors) ? errors.map((e: unknown) => { const row = readRecord(e); return mask(row["field"] ?? row["path"] ?? row["message"]); }) : Object.entries(errors).map(([k, v]) => `${k}: ${mask(Array.isArray(v) ? v[0] : v)}`)
     : [];
   return { keys: Object.keys(value).slice(0, 10), message: mask(value['message'] ?? value['error']), fields: fields.slice(0, 10) };
 }
@@ -146,7 +148,7 @@ export function shouldCheckKirvusNotification(orderStatus: string, event: string
 }
 
 export async function createKirvusCharge(creds: KirvusCredentials, input: KirvusInput) {
-  let payload: any;
+  let payload: unknown;
   try {
     payload = await request(creds, "/gateway/pix/receive", { method: "POST", body: kirvusPayload(input) });
   } catch (error) {
@@ -154,28 +156,30 @@ export async function createKirvusCharge(creds: KirvusCredentials, input: Kirvus
     if (!(error instanceof KirvusRequestError && error.category === "webhook_limit" && input.postbackUrl)) throw error;
     payload = await request(creds, "/gateway/pix/receive", { method: "POST", body: kirvusPayload({ ...input, postbackUrl: null }) });
   }
-  const id = payload?.transactionId;
-  const code = payload?.pix?.code;
-  if (FAILED.has(String(payload?.status ?? "").toUpperCase())) throw new KirvusResponseError("missing_pix");
+  const parsed = readPaymentResponse(payload);
+  const id = parsed.transactionId;
+  const code = parsed.pix?.code;
+  if (FAILED.has((parsed.status ?? "").toUpperCase())) throw new KirvusResponseError("missing_pix");
   if (typeof id !== "string" || !id.trim() || typeof code !== "string" || !code.trim()) throw new KirvusResponseError("missing_pix");
   return {
     chargeId: id, qrcode: code,
-    expiresAt: typeof payload?.pix?.expiresAt === "string" ? payload.pix.expiresAt : null,
-    webhookToken: typeof payload?.webhookToken === "string" && payload.webhookToken ? payload.webhookToken : null,
+    expiresAt: typeof parsed.pix?.expiresAt === "string" ? parsed.pix.expiresAt : null,
+    webhookToken: typeof parsed.webhookToken === "string" && parsed.webhookToken ? parsed.webhookToken : null,
   };
 }
 
 /** Uma consulta pontual (reconciliação). Não use em laço: a Kirvus bloqueia polling. */
 export async function findKirvusCharge(creds: KirvusCredentials, transactionId: string) {
-  const raw: any = await request(creds, `/gateway/transactions?id=${encodeURIComponent(transactionId)}`, { method: "GET" });
-  const list = Array.isArray(raw) ? raw : Array.isArray(raw?.data) ? raw.data : [raw?.data ?? raw];
-  const tx = list.find((t: any) => t?.id === transactionId) ?? null;
+  const raw: unknown = await request(creds, `/gateway/transactions?id=${encodeURIComponent(transactionId)}`, { method: "GET" });
+  const data = readRecord(raw)["data"];
+  const list = z.array(paymentTransactionSchema).parse(Array.isArray(raw) ? raw : Array.isArray(data) ? data : [data ?? raw]);
+  const tx = list.find(t => t.id === transactionId) ?? null;
   if (!tx) throw new KirvusResponseError("invalid_response");
-  const status = String(tx.status ?? "").toUpperCase();
-  const currency = String(tx.currency ?? "BRL").toUpperCase();
+  const status = (tx.status ?? "").toUpperCase();
+  const currency = (tx.currency ?? "BRL").toUpperCase();
   return {
     status, paid: status === "COMPLETED" && currency === "BRL",
-    amount: Number(tx.chargeAmount ?? tx.amount ?? 0),
+    amount: Number(tx["chargeAmount"] ?? tx.amount ?? 0),
   };
 }
 

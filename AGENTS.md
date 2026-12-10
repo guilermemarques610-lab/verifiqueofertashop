@@ -51,3 +51,6 @@ Common findings:
 - Keep the target TanStack runtime bootstrap and generated Cloud clients when importing source so authentication and deployment bindings remain valid.
 - Preserve source storefront, cart, checkout, admin and public callback routes; fix incompatibilities in place instead of replacing the application with simplified screens.
 - Keep migration capability status in the migration ledger so inaccessible media, missing records and unverified providers are never reported as complete.
+- Large screens are split into a model hook, a thin view and numbered part components under `src/components/checkout/` and `src/components/store/product-detail/`; the route or page file only wires them, which keeps every file under the lint size limit without changing markup.
+- Read provider, storage and message payloads through `src/lib/payment-response.ts` helpers or tolerant Zod schemas (`.catch`/`safeParse`), never strict parses: real provider data varies and a rejected payload must not block a payment or a page.
+- Disable the active payment provider by passing an empty provider name to `select_payment_provider`; the function treats it as none, so no null cast is needed.

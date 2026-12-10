@@ -1,3 +1,4 @@
+import { readText } from "@/lib/payment-response";
 import { useRef, useState, type ChangeEvent, type ReactNode } from "react";
 import { ArrowDown, ArrowUp, Copy, Eye, EyeOff, ImagePlus, Plus, RotateCcw, Trash2 } from "lucide-react";
 import {
@@ -26,14 +27,14 @@ async function imageFileToDataUrl(file: File): Promise<string> {
   if (file.size > 8 * 1024 * 1024) throw new Error("A imagem deve ter no máximo 8 MB.");
   const source = await new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result));
-    reader.onerror = () => reject(new Error("Não foi possível ler a imagem."));
+    reader.addEventListener("load", () => resolve(readText(reader.result)), { once: true });
+    reader.addEventListener("error", () => reject(new Error("Não foi possível ler a imagem.")), { once: true });
     reader.readAsDataURL(file);
   });
   const image = await new Promise<HTMLImageElement>((resolve, reject) => {
     const element = new Image();
-    element.onload = () => resolve(element);
-    element.onerror = () => reject(new Error("Formato de imagem não suportado."));
+    element.addEventListener("load", () => resolve(element), { once: true });
+    element.addEventListener("error", () => reject(new Error("Formato de imagem não suportado.")), { once: true });
     element.src = source;
   });
   const scale = Math.min(1, 1400 / Math.max(image.naturalWidth, image.naturalHeight));

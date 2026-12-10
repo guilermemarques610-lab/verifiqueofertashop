@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { describe, it } from "vitest";
 import assert from "node:assert/strict";
 import { kirvusPayload, createKirvusCharge, findKirvusCharge, kirvusCredentialsFromRow, sameToken, kirvusRejection, KirvusResponseError, KirvusRequestError } from "./kirvus.server";
@@ -62,14 +63,14 @@ describe("Kirvus Pay", () => {
   });
   it("authenticates with key headers, posts once without following redirects and returns the Pix code", async () => {
     const original = globalThis.fetch; let calls = 0;
-    globalThis.fetch = (async (url: string, init: RequestInit) => {
+    globalThis.fetch = async (url, init) => {
       calls++;
       assert.equal(url, "https://app.kirvuspay.com.br/api/v1/gateway/pix/receive");
-      assert.equal(init.method, "POST"); assert.equal(init.redirect, "manual");
-      const h = init.headers as Record<string, string>;
+      assert.equal(init?.method, "POST"); assert.equal(init?.redirect, "manual");
+      const h = z.record(z.string(),z.string()).parse(init?.headers);
       assert.equal(h["x-public-key"], "local-pub"); assert.equal(h["x-secret-key"], "local-secret");
       return new Response(JSON.stringify({ transactionId: "tx1", status: "OK", webhookToken: "tok", pix: { code: "000201pix", expiresAt: "2026-10-29T00:00:00.000Z" } }));
-    }) as typeof fetch;
+    };
     try {
       const charge = await createKirvusCharge(creds, input);
       assert.deepEqual(charge, { chargeId: "tx1", qrcode: "000201pix", expiresAt: "2026-10-29T00:00:00.000Z", webhookToken: "tok" });

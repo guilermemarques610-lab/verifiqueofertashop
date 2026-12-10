@@ -1,7 +1,10 @@
+import { z } from "zod";
+import { runInNewContext } from "node:vm";
 import { describe, expect, it, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 
-const extractor = new Function(`${readFileSync("extension/extract.js", "utf8")}; return clonadorExtract;`)() as () => { reviews: { name: string; stars: number; text: string; photos: string[]; date?: string }[]; reviewCapture: { warning: string | null } };
+const extract = runInNewContext(`${readFileSync("/tmp/esteiratkbr-source/extension/extract.js", "utf8")}; clonadorExtract;`, { document, window, location, URL });
+function extractor() { if (typeof extract !== "function") throw new Error("Missing extractor"); return z.object({ reviews: z.array(z.object({ name: z.string(), stars: z.number(), text: z.string(), photos: z.array(z.string()), date: z.string().optional() })), reviewCapture: z.object({ warning: z.string().nullable() }) }).parse(extract()); }
 
 describe("TikTok review extraction", () => {
   beforeEach(() => {

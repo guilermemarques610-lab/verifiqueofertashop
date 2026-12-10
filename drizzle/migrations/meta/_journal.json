@@ -22,6 +22,13 @@
       "when": 1796916021281,
       "tag": "0002_restore_order_relations",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796917540021,
+      "tag": "0003_payment_provider_empty_disables",
+      "breakpoints": true
     }
   ]
 }

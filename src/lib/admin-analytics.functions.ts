@@ -1,7 +1,19 @@
-import type { Tables } from "@/integrations/supabase/types";
+import { z } from "zod";
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { analyticsStart, analyticsEnd, ONLINE_WINDOW_MS, type AnalyticsPeriod } from "./analytics-rules";
+const text = z.string().nullable();
+const analyticsRowsSchema = z.object({
+  sessions: z.array(z.looseObject({
+    session_id: z.string(), visitor_id: text, browser: text,
+    attribution: z.record(z.string(), z.string()).catch({}),
+    created_at: z.string(), last_seen: z.string(), entry_path: text, referrer: text,
+    utm_source: text, utm_campaign: text, utm_content: text, ttclid: text, device: text,
+    max_stage: z.string(), stage_rank: z.number(), max_scroll: z.number(), seconds: z.number(),
+    country: text, region: text, city: text, is_bot: z.boolean().nullable(),
+  })),
+  events: z.array(z.looseObject({ name: z.string(), session_id: z.string(), created_at: z.string(), path: text, order_id: text, source: z.string() })),
+});
 
 export const getAdminAnalytics = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -22,7 +34,7 @@ export const getAdminAnalytics = createServerFn({ method: "POST" })
         const { data: page, error } = await client.from("pix_orders").select("id,session_id,status,amount,created_at,paid_at,items,customer,pix_qrcode,payment_creation_state,payment_verified_at").or(`and(created_at.gte.${since},created_at.lt.${until}),and(paid_at.gte.${since},paid_at.lt.${until})`).order("created_at", { ascending: false }).order("id").range(offset, offset + 999);
         if (error) throw error;
         // Never return Pix codes to the analytics page, only proof that one is stored.
-        rows.push(...(page ?? []).map(({ pix_qrcode, ...order }) => ({ ...order, has_pix: Boolean(pix_qrcode), customer: Object.fromEntries(Object.entries((order.customer ?? {}) as Record<string, unknown>).filter(([key,value]) => typeof value === "string" && (key === "nome" || /^(utm_|ttclid|src)/.test(key))).map(([key,value]) => [key,String(value)])) })));
+        rows.push(...(page ?? []).map(({ pix_qrcode, ...order }) => ({ ...order, has_pix: Boolean(pix_qrcode), customer: Object.fromEntries(Object.entries(z.record(z.string(),z.unknown()).parse((order.customer ?? {}))).filter(([key,value]) => typeof value === "string" && (key === "nome" || /^(utm_|ttclid|src)/.test(key))).map(([key,value]) => [key,String(value)])) })));
         if (!page || page.length < 1000) return rows;
       }
     };
@@ -44,7 +56,7 @@ export const getAdminAnalytics = createServerFn({ method: "POST" })
     const loadRows = async () => {
       const { data: rows, error } = await client.rpc("admin_analytics_rows", { _since: since, _until: until });
       if (error) throw error;
-      return rows as unknown as { sessions: Tables<"analytics_sessions">[]; events: Pick<Tables<"analytics_events">, "name" | "session_id" | "created_at" | "path" | "order_id" | "source">[] };
+      return analyticsRowsSchema.parse(rows);
     };
     const [{ sessions, events: rawEvents }, orders, presence] = await Promise.all([loadRows(), loadOrders(), loadPresence()]);
     const valid = new Set(sessions.map(s => s.session_id));
@@ -60,7 +72,7 @@ export const getAdminAnalytics = createServerFn({ method: "POST" })
     const { count: excluded } = await client.from("analytics_sessions").select("session_id", { count: "exact", head: true }).gte("created_at", since).lt("created_at", until).or("is_bot.eq.true,is_test.eq.true");
     const { computeAdminOverview } = await import("./admin-overview");
     const visibleOrders = orders.filter(o => !o.session_id || !excludedOrderSessions.has(o.session_id));
-    const overview = computeAdminOverview({ visitas: sessions as never, acoes: events, list: visibleOrders, since, until, excluded: excluded ?? 0 });
+    const overview = computeAdminOverview({ visitas: sessions, acoes: events, list: visibleOrders, since, until, excluded: excluded ?? 0 });
     // Only the reduced totals travel to the browser; raw rows exceeded the serializer limit.
     const report = { since, until, overview, presence };
     return JSON.stringify(report);

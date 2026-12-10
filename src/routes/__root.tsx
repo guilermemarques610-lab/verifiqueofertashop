@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -148,7 +149,7 @@ function RootComponent() {
   const hydrated = useHydrated();
   const editorPreview = !hydrated || isEditorPreview();
   useEffect(() => {
-    installEditorPreview((to, search) => { void router.navigate({ to, search: search ?? {} } as never); });
+    installEditorPreview((to, search) => { const parsed = z.enum(["/loja", "/produto", "/carrinho", "/checkout"]).safeParse(to); if (!parsed.success) return; void router.navigate({ to: parsed.data, search: search ?? {} }); });
   }, [router]);
 
   return (

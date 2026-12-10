@@ -1,3 +1,6 @@
+import { readText } from "@/lib/payment-response";
+import { readPaymentResponse, readRecord } from "./payment-response";
+import { z } from "zod";
 import { requirePaymentCustomer } from "./payment-customer";
 /**
  * Integração com a API de pagamentos SpeedPag (Pix).
@@ -100,13 +103,13 @@ async function request(
   if (!response.ok) throw new SpeedpagRequestError(response.status);
   let text: string;
   try { text = await response.text(); } catch { throw new SpeedpagResponseError("transport"); }
-  let payload: any = null;
+  let payload: unknown = null;
   try {
     payload = text ? JSON.parse(text) : null;
   } catch {
     throw new SpeedpagResponseError("invalid_response");
   }
-  return payload;
+  return readPaymentResponse(payload);
 }
 
 export type PixChargeItem = { title: string; quantity: number; price: number };
@@ -201,8 +204,8 @@ export async function createPixCharge(
   return {
     chargeId: String(id),
     qrcode: (qrcode),
-    expiresAt: data?.pix?.expirationDate ? String(data.pix.expirationDate) : null,
-    status: String(data?.status ?? "waiting_payment"),
+    expiresAt: data?.pix?.expirationDate ? (data.pix.expirationDate) : null,
+    status: (data?.status ?? "waiting_payment"),
   };
 }
 
@@ -213,7 +216,7 @@ export async function findPixCharge(creds: SpeedpagCredentials, chargeId: string
   const data = await request(creds, `/transactions/${encodeURIComponent(chargeId)}`, {
     method: "GET",
   });
-  const status = String(data?.status ?? data?.data?.status ?? "");
+  const status = (data?.status ?? data?.data?.status ?? "");
   return {
     status,
     paid: PAID.has(status),
@@ -235,30 +238,38 @@ export type SpeedpagAccount = {
 };
 
 /** GET /company + GET /balance/available — usado para conferir as chaves. */
+const companySchema = z.looseObject({
+  status: z.string().nullish(),
+  permissions: z.looseObject({ isPixAvailable: z.unknown() }).nullish(),
+  commercialName: z.unknown(), legalName: z.unknown(),
+  document: z.looseObject({ number: z.union([z.string(), z.number()]).nullish() }).nullish(),
+  cnpj: z.unknown(), apiBlocked: z.unknown(), blocked: z.unknown(), allowedIps: z.unknown(),
+});
+const balanceSchema = z.looseObject({ amount: z.unknown(), waitingFunds: z.unknown() });
+function unwrapData(value: unknown) { const record = readRecord(value); return record["data"] ?? record; }
+
 export async function fetchAccount(creds: SpeedpagCredentials): Promise<SpeedpagAccount> {
-  const company = await request(creds, "/company", { method: "GET" });
-  const c = company?.data ?? company;
+  const c = companySchema.parse(unwrapData(await request(creds, "/company", { method: "GET" })));
   let saldo: number | null = null;
   let aLiberar: number | null = null;
   try {
-    const balance = await request(creds, "/balance/available", { method: "GET" });
-    const b = balance?.data ?? balance;
-    saldo = Number(b?.amount ?? 0) / 100;
-    aLiberar = Number(b?.waitingFunds ?? 0) / 100;
+    const b = balanceSchema.parse(unwrapData(await request(creds, "/balance/available", { method: "GET" })));
+    saldo = Number(b.amount ?? 0) / 100;
+    aLiberar = Number(b.waitingFunds ?? 0) / 100;
   } catch {
     saldo = null;
   }
-  const aprovada = String(c?.status ?? "").toUpperCase() === "APPROVED";
+  const aprovada = (c.status ?? "").toUpperCase() === "APPROVED";
   const pixLiberado =
-    typeof c?.permissions?.isPixAvailable === "boolean"
-      ? Boolean(c.permissions.isPixAvailable)
+    typeof c.permissions?.isPixAvailable === "boolean"
+      ? c.permissions.isPixAvailable
       : aprovada;
   return {
-    empresa: String(c?.commercialName ?? c?.legalName ?? "conta Speed Pag"),
-    documento: c?.document?.number ? String(c.document.number) : c?.cnpj ? String(c.cnpj) : null,
+    empresa: readText(c.commercialName ?? c.legalName ?? "conta Speed Pag"),
+    documento: c.document?.number ? String(c.document.number) : c.cnpj ? readText(c.cnpj) : null,
     pixLiberado,
-    apiBloqueada: Boolean(c?.apiBlocked ?? c?.blocked),
-    ipsPermitidos: c?.allowedIps ? String(c.allowedIps) : null,
+    apiBloqueada: Boolean(c.apiBlocked ?? c.blocked),
+    ipsPermitidos: Array.isArray(c.allowedIps) ? c.allowedIps.join(",") : c.allowedIps ? readText(c.allowedIps) : null,
     saldo,
     aLiberar,
   };

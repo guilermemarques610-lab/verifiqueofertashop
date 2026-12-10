@@ -1,3 +1,5 @@
+import { readText } from "@/lib/payment-response";
+import { testSupabaseClient } from "@/test/supabase-mock";
 import { describe, it } from "vitest";
 import assert from "node:assert/strict";
 import {  getPaymentGateway } from "./payment-gateway.server";
@@ -9,7 +11,7 @@ describe("payment configuration reads", () => {
   it("validates Kirvus multi-product checkout with free, 12.90 and 19.90 shipping", async () => {
     const row = { provider: "kirvus", public_key: "local-public", secret_key: "local-secret", webhook_url: null };
     const chain = { select: () => chain, eq: () => chain, maybeSingle: async () => ({ data: row }) };
-    const gateway = await getPaymentGateway({ from: () => chain } as unknown as Parameters<typeof getPaymentGateway>[0]);
+    const gateway = await getPaymentGateway(testSupabaseClient({ from: () => chain }));
     assert.ok(gateway);
     assert.equal(gateway.provider, "kirvus");
     for (const shippingFee of [0, 12.9, 19.9]) {
@@ -23,13 +25,13 @@ describe("payment configuration reads", () => {
   it("uses only IronPay credentials when IronPay is selected", async () => {
     const chain = { select: () => chain, eq: () => chain,
       maybeSingle: async () => ({ data: { provider: "ironpay", secret_key: "local-ironpay", provider_config: {}, webhook_url: null } }) };
-    const gateway = await getPaymentGateway({ from: () => chain } as unknown as Parameters<typeof getPaymentGateway>[0]);
+    const gateway = await getPaymentGateway(testSupabaseClient({ from: () => chain }));
     assert.equal(gateway?.provider, "ironpay");
   });
   it("does not choose either platform when multiple active rows make selection ambiguous", async () => {
     const chain = { select: () => chain, eq: () => chain,
       maybeSingle: async () => ({ data: null, error: { code: "PGRST116" } }) };
-    await assert.rejects(getPaymentGateway({ from: () => chain } as unknown as Parameters<typeof getPaymentGateway>[0]));
+    await assert.rejects(getPaymentGateway(testSupabaseClient({ from: () => chain })));
   });
   it("never passes IronPay credentials to Speed Pag or Speed Pag credentials to IronPay", () => {
     assert.equal(speedpagCredentialsFromRow({ id: "local", name: "local", provider: "ironpay", public_key: "local", secret_key: "local", api_url: null, environment: "test", webhook_url: null }), null);
@@ -57,14 +59,14 @@ describe("payment configuration reads", () => {
       maybeSingle: async () => ({ data: row }),
     };
     const client = { from: () => { reads += 1; return chain; } };
-    const gateway = await getPaymentGateway(client as unknown as Parameters<typeof getPaymentGateway>[0]);
+    const gateway = await getPaymentGateway(testSupabaseClient(client));
     assert.equal(gateway?.provider, "speedpag");
     assert.equal(reads, 1);
   });
   it("does not fall back to another credential source when either account read fails", async () => {
     const chain = { select: () => chain, eq: () => chain, order: () => chain, limit: () => chain,
       maybeSingle: async () => ({ data: null, error: { code: "unavailable" } }) };
-    const client = { from: () => chain } as unknown as Parameters<typeof getPaymentGateway>[0];
+    const client = testSupabaseClient({ from: () => chain });
     await assert.rejects(getIronpayCredentials(client, false));
     await assert.rejects(getSpeedpagCredentials(client, { onlyEnabled: false }));
   });
@@ -77,14 +79,14 @@ describe("payment configuration reads", () => {
           environment: "test", webhook_url: null,
           provider_config: { offers: { "ref-20449": "offer-a" }, products: { "ref-20449": "product-a", "ref-20455": "product-b" } } };
         const chain = { select: () => chain, eq: () => chain, maybeSingle: async () => ({ data: row }) };
-        const gateway = await getPaymentGateway({ from: () => chain } as unknown as Parameters<typeof getPaymentGateway>[0]);
+        const gateway = await getPaymentGateway(testSupabaseClient({ from: () => chain }));
         assert.ok(gateway);
         for (const shippingFee of [0, 12.9, 19.9]) {
           let calls = 0;
           globalThis.fetch = async (url, init) => {
             calls++;
-            const endpoint = new URL(String(url));
-            const body = JSON.parse(String(init?.body));
+            const endpoint = new URL(readText(url));
+            const body = JSON.parse(readText(init?.body));
             assert.equal(body.amount, Math.round((180 + shippingFee) * 100));
             assert.equal(init?.method, "POST");
             assert.equal(init?.redirect, "manual");

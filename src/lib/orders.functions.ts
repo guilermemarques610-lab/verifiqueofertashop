@@ -1,3 +1,4 @@
+import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServerFn } from "@tanstack/react-start";
@@ -50,7 +51,7 @@ export const markOrderPaid = createServerFn({ method: "POST" })
           id: order.id,
           amount: (order.amount),
           items: order.items,
-          customer: order.customer as Record<string, unknown> | null,
+          customer: z.union([z.null(),z.record(z.string(),z.unknown())]).parse(order.customer),
           email: order.email ?? null,
         },
         settings,

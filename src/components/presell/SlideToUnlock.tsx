@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ChevronsRight } from "lucide-react";
 import boxIcon from "@/assets/presell-box-icon.png";
 
@@ -24,7 +24,16 @@ export function SlideToUnlock({
   const [dragging, setDragging] = useState(false);
   const [done, setDone] = useState(false);
 
-  const max = () => Math.max(1, (trackRef.current?.clientWidth ?? 300) - KNOB - 8);
+  const [maxDistance, setMaxDistance] = useState(236);
+  useEffect(() => {
+    const element = trackRef.current;
+    if (!element) return;
+    const measure = () => setMaxDistance(Math.max(1, element.clientWidth - KNOB - 8));
+    measure();
+    const observer = new ResizeObserver(measure); observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  const max = () => maxDistance;
   const progress = Math.min(1, x / max());
 
   function down(e: React.PointerEvent<HTMLDivElement>) {
@@ -67,7 +76,7 @@ export function SlideToUnlock({
       aria-valuemax={100}
       aria-valuenow={Math.round(progress * 100)}
       className={`presell-slider ${done ? "is-done" : ""}`}
-      style={{ "--p": progress } as React.CSSProperties}
+      style={sliderStyle(progress)}
     >
       <div className="presell-slider-fill" style={{ width: x + KNOB + 4 }} />
       <span className="presell-slider-label" style={{ opacity: done ? 1 : 1 - progress * 1.3 }}>
@@ -91,7 +100,8 @@ export function SlideToUnlock({
 const COLORS = ["var(--primary)", "#facc15", "#22c55e", "#3b82f6", "#ec4899", "#f97316"];
 
 export function Confetti() {
-  const pieces = Array.from({ length: 70 }, (_, i) => {
+  const [pieces, setPieces] = useState<ConfettiPiece[]>([]);
+  useEffect(() => { setPieces(Array.from({ length: 70 }, (_, i) => {
     const angle = Math.random() * Math.PI * 2;
     const dist = 90 + Math.random() * 180;
     return {
@@ -104,20 +114,22 @@ export function Confetti() {
       color: COLORS[i % COLORS.length],
       round: Math.random() > 0.5,
     };
-  });
+  })); }, []);
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center">
       {pieces.map((p) => (
         <span
           key={p.i}
           className="presell-confetti"
-          style={{
-            width: p.size, height: p.size * (p.round ? 1 : 1.6), background: p.color,
-            borderRadius: p.round ? "9999px" : "1px", animationDelay: `${p.delay}ms`,
-            "--dx": `${p.dx}px`, "--dy": `${p.dy}px`, "--rot": `${p.rot}deg`,
-          } as React.CSSProperties}
+          style={confettiStyle(p)}
         />
       ))}
     </div>
   );
 }
+
+interface SliderStyle extends CSSProperties { "--p": number }
+function sliderStyle(progress: number): SliderStyle { return { "--p": progress }; }
+interface ConfettiPiece { i: number; dx: number; dy: number; rot: number; size: number; delay: number; color: string | undefined; round: boolean }
+interface ConfettiStyle extends CSSProperties { "--dx": string; "--dy": string; "--rot": string }
+function confettiStyle(p: ConfettiPiece): ConfettiStyle { return { width: p.size, height: p.size * (p.round ? 1 : 1.6), background: p.color, borderRadius: p.round ? "9999px" : "1px", animationDelay: `${p.delay}ms`, "--dx": `${p.dx}px`, "--dy": `${p.dy}px`, "--rot": `${p.rot}deg` }; }

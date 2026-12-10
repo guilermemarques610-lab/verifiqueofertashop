@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { TransformWrapper, TransformComponent, type ReactZoomPanPinchRef } from "react-zoom-pan-pinch";
 import { LocateFixed, Minus, Plus } from "lucide-react";
 import trackingRedPin from "@/assets/tracking-red-pin.png";
@@ -35,17 +35,17 @@ function DestinationMap({ createdAt, now, destination }: { createdAt: string; no
   const halfwayStage = (progress.routeProgress + nextStage) / 2;
   const halfway = demoMapProgress(createdAt, Date.parse(createdAt) + halfwayStage * 86400000, destination);
   const animatedPoints = [position, ...roadPoints.slice(progress.roadIndex + 1, halfway.roadIndex + 1), project(halfway.latitude, halfway.longitude)];
-  const center = () => {
+  const center = useCallback(() => {
     const width = frame.current?.clientWidth ?? 393;
     const height = frame.current?.clientHeight ?? 256;
     const scale = Math.max(minimumScale, transform.current?.instance.state.scale ?? minimumScale);
     const x = Math.max(width - 1200 * scale, Math.min(0, width / 2 - position.x * scale));
     const y = Math.max(height - 700 * scale, Math.min(0, height / 2 - position.y * scale));
     void transform.current?.setTransform(x, y, scale, 300);
-  };
+  }, [minimumScale, position.x, position.y]);
   useEffect(() => {
     if (following) center();
-  }, [position.x, position.y, following]);
+  }, [center, following]);
   useEffect(() => {
     const element = frame.current;
     if (!element) return;

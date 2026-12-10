@@ -1,3 +1,4 @@
+import { z } from "zod";
 export interface LastOrder {
   /** Identificador do pedido pago. */
   id: string;
@@ -25,7 +26,7 @@ export function parseLastOrder(raw: string | null): LastOrder | null {
   try {
     const value = JSON.parse(raw);
     if (!value || typeof value !== "object") return null;
-    const { id, total, email, trackingToken, items, transactionId } = value as Record<string, unknown>;
+    const { id, total, email, trackingToken, items, transactionId } = z.record(z.string(),z.unknown()).parse(value);
     if (typeof id !== "string" || !id.trim()) return null;
     if (typeof total !== "number" || !Number.isFinite(total)) return null;
     if (typeof email !== "string") return null;

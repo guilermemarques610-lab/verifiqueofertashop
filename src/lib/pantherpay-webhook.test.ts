@@ -1,3 +1,4 @@
+import { testSupabaseClient } from "@/test/supabase-mock";
 import { it } from "vitest";
 import assert from "node:assert/strict";
 import { handlePantherpayWebhook } from "./pantherpay-webhook.server";
@@ -11,7 +12,7 @@ function fixture(amount = 77.9) {
     if (key === "charge_id") assert.equal(value, "123456");
     return chain;
   }, maybeSingle: async () => ({ data: { id: "fixture-order", amount, provider_webhook_token: token }, error: null }) };
-  const client = { from: () => chain } as unknown as Parameters<typeof handlePantherpayWebhook>[1];
+  const client = testSupabaseClient({ from: () => chain });
   const effects = {
     lookup: async (id: string) => { assert.equal(id, "123456"); lookups++; return { paid: true, status: "paid", amount: 77.9 }; },
     observe: async (_id: string, outcome: string) => { observations.push(outcome); },

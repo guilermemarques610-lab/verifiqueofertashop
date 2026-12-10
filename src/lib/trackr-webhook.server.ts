@@ -42,7 +42,7 @@ export async function sendTrackrOrder(order: Order): Promise<void> {
     });
     if (!res.ok) console.error("trackr webhook status", res.status);
   } catch (e) {
-    console.error("trackr webhook falhou", (e as Error).name);
+    console.error("trackr webhook falhou", e instanceof Error ? e.name : "unknown");
   } finally {
     clearTimeout(t);
   }
