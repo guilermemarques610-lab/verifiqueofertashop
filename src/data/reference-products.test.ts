@@ -35,7 +35,7 @@ describe("catálogo completo da referência", () => {
       assert.equal(getProduct(id)?.soldCount, sold);
       assert.equal(getProduct(id)?.ratingCount, reviews);
       assert.equal(getProduct(id)?.reviews.length, reviews);
-      assert.equal(getProduct(id)?.reviewsWithMedia, String(reviews));
+      assert.equal(getProduct(id)?.reviewsWithMedia, String(getProduct(id)?.reviews.filter((review) => review.photos.length > 0 || review.video).length));
     });
   }
   it("separa os totais variados de avaliações da amostra importada com fotos", () => {

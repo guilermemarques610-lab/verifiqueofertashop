@@ -15,3 +15,5 @@
 - [x] Patinete: carrossel com capa + 3 fotos grandes enviadas pelo usuário.
 - [x] Patinete: cores Rosa, azul e Branca com fotos recoloridas a partir da capa preta (pedido do usuário).
 - [ ] Patinete: 3 fotos enviadas em miniatura (70px: app, frente, 350W) — aguardando versões grandes do usuário.
+- [x] Esteira: 4 fotos reais de clientes do Mercado Livre, uma por avaliação (o anúncio só tem 4).
+- [ ] Esteira: faltam 11 fotos para chegar a 3 por avaliação — aguardando outra fonte do usuário.

@@ -1,8 +1,3 @@
-import media104 from "@/assets/reference/6ed83245deab0e0b.webp.asset.json";
-import media105 from "@/assets/reference/da2cabd573c5166b.webp.asset.json";
-import media106 from "@/assets/reference/d61b60f4eb0d0861.webp.asset.json";
-import media107 from "@/assets/reference/9538424f278a7890.webp.asset.json";
-import media108 from "@/assets/reference/d0e4b26c205b62b1.webp.asset.json";
 import media138 from "@/assets/reference/b99575c24a56d2be.webp.asset.json";
 import media139 from "@/assets/reference/a4b40275d153b6c0.webp.asset.json";
 import media140 from "@/assets/reference/b89e0b577e06bc02.webp.asset.json";
@@ -41,6 +36,10 @@ import patineteDetalhes from "@/assets/products/patinete/patinete-carrossel-deta
 import patineteRosa from "@/assets/products/patinete/patinete-cor-rosa.webp.asset.json";
 import patineteAzul from "@/assets/products/patinete/patinete-cor-azul.webp.asset.json";
 import patineteBranca from "@/assets/products/patinete/patinete-cor-branca.webp.asset.json";
+import esteiraReview01 from "@/assets/products/esteira/esteira-review-01.webp.asset.json";
+import esteiraReview02 from "@/assets/products/esteira/esteira-review-02.webp.asset.json";
+import esteiraReview03 from "@/assets/products/esteira/esteira-review-03.webp.asset.json";
+import esteiraReview04 from "@/assets/products/esteira/esteira-review-04.webp.asset.json";
 import type { Product } from "./products";
 
 export const referenceProductsPart1: Product[] = [
@@ -276,7 +275,7 @@ export const referenceProductsPart1: Product[] = [
     "creatorVideos": [],
     "reviewsTotal": 231,
     "reviewsAverage": 4.7,
-    "reviewsWithMedia": "5",
+    "reviewsWithMedia": "4",
     "reviewsBreakdown": [],
     "reviewsOrigin": "Avaliações publicadas na loja de referência",
     "sourceUrl": "https://loja.achadinap.shop/landings/store/achadinhos-na-promo-6/produto.php?produto_id=20455",
@@ -290,7 +289,7 @@ export const referenceProductsPart1: Product[] = [
         "avatar": media138.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media104.url
+          esteiraReview01.url
         ]
       },
       {
@@ -301,7 +300,7 @@ export const referenceProductsPart1: Product[] = [
         "avatar": media139.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media105.url
+          esteiraReview02.url
         ]
       },
       {
@@ -312,7 +311,7 @@ export const referenceProductsPart1: Product[] = [
         "avatar": media140.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media106.url
+          esteiraReview03.url
         ]
       },
       {
@@ -323,7 +322,7 @@ export const referenceProductsPart1: Product[] = [
         "avatar": media141.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media107.url
+          esteiraReview04.url
         ]
       },
       {
@@ -333,9 +332,7 @@ export const referenceProductsPart1: Product[] = [
         "text": "Produto bom, fácil de montar e pratico.",
         "avatar": media142.url,
         "avatarColor": "var(--muted-foreground)",
-        "photos": [
-          media108.url
-        ]
+        "photos": []
       }
     ],
     "store": {
