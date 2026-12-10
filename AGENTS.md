@@ -45,3 +45,9 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Migration architecture
+
+- Keep the target TanStack runtime bootstrap and generated Cloud clients when importing source so authentication and deployment bindings remain valid.
+- Preserve source storefront, cart, checkout, admin and public callback routes; fix incompatibilities in place instead of replacing the application with simplified screens.
+- Keep migration capability status in the migration ledger so inaccessible media, missing records and unverified providers are never reported as complete.

@@ -3,15 +3,15 @@
     "capability": "code",
     "source": "GitHub repository",
     "outcome": "import",
-    "status": "in_progress",
-    "next_action": "Import source preserving target runtime"
+    "status": "imported",
+    "next_action": "Original routes and design restored; resolve inherited lint issues without simplifying source"
   },
   {
     "capability": "schema",
     "source": "Supabase types and incremental migrations",
     "outcome": "migrate",
-    "status": "in_progress",
-    "next_action": "Reconstruct missing baseline and apply schema"
+    "status": "migrated",
+    "next_action": "Verify remaining source triggers and provider behavior"
   },
   {
     "capability": "records",
@@ -31,15 +31,15 @@
     "capability": "authorization",
     "source": "Source user_roles and admin guards",
     "outcome": "preserve",
-    "status": "in_progress",
-    "next_action": "Verify authenticated role enforcement"
+    "status": "partial",
+    "next_action": "Verified-email admin trigger configured; test with real registered account"
   },
   {
     "capability": "uploaded file bytes",
     "source": "Bundled assets and external storage references",
     "outcome": "preserve",
-    "status": "in_progress",
-    "next_action": "Copy bundled assets; request missing uploaded files"
+    "status": "blocked",
+    "next_action": "876 source pointers returned 403 on the one valid source origin; supplied ZIP contains same pointers; obtain actual media files"
   },
   {
     "capability": "external providers",
@@ -94,7 +94,7 @@
     "capability": "verification",
     "source": "Source tests and browser flows",
     "outcome": "verify",
-    "status": "in_progress",
-    "next_action": "Test storefront, cart, login boundary, database flow"
+    "status": "partial",
+    "next_action": "Store search, treadmill detail/cart, desktop/mobile and signed-out admin boundary verified; authenticated admin, full source lint and providers pending"
   }
 ]
