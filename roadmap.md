@@ -5,6 +5,7 @@
 - [x] Conferir o ZIP: fotos dos produtos são referências inacessíveis, não arquivos reais.
 - [x] Verificar busca, produto, carrinho e bloqueio do painel sem login no computador e celular.
 - [x] Corrigir todos os alertas herdados do código (verificação de código e de tipos sem erros, 373 testes passando) e conferir loja, produto, carrinho e pagamento no celular e no computador.
+- [x] Trazer fotos do frigobar de Remix of Promo Fridge Checkout: sete fotos do carrossel, cor branca, 16 fotos de avaliações e 15 avatares; conferidas no celular e computador.
 - [ ] Transferir fotos e vídeos — aguardando arquivos reais ou acesso às mídias do projeto original.
 - [ ] Importar registros e usuários antigos — aguardando exportações CSV ou JSON.
 - [ ] Verificar acesso administrativo da conta informada — aguardando cadastro e confirmação do e-mail.
