@@ -24,4 +24,5 @@
 - [x] Loja: removidas as caixas JBL PartyBox Club 120 (ref-20452) e Partybox Encore (ref-20451) a pedido do usuário; ficam só Stage 320 Preto e Charge 6 Azul. Club 120 saiu das sugestões do fechamento.
 - [ ] Pasta `extension/` (clonador do TikTok) do GitHub ainda não está no projeto: `clone-extraction.test.ts` e `clone-desc.test.ts` leem `/tmp/esteiratkbr-source/extension/extract.js` e falham quando o /tmp é limpo. Importar a pasta exige corrigir 21 alertas de lint nos scripts dela.
 - [x] JBL Charge 6 (ref-20453): nome novo, carrossel com 5 fotos enviadas, 23 fotos reais de clientes e 5 fotos de perfil enviadas pelo usuário (`src/assets/products/perfis/perfil-homem-01..05`).
-- [ ] Fotos de perfil das avaliações dos demais produtos — aguardando o usuário enviar; avisar se alguma for repetida.
+- [x] Fotos de perfil femininas (10 enviadas, `perfil-mulher-01..10`): patinete (Mariana Souza, Patrícia Lima), esteira (Leticia, Mariana Queiroz, Gabi, Roberta), bicicleta (Laura, Luiza, Vanessa, Tiffany).
+- [ ] Fotos de perfil que faltam — aguardando o usuário: 2 femininas (bicicleta: Amanda Vieira, Paula Nogueira) e 10 masculinas (patinete: Carlos, Rafael, Diego; esteira: Jonas; bicicleta: Emanuel; Stage 320: João, Pedro, Lucas, Gabriel, Rafael Costa). Conferir repetidas a cada envio.
