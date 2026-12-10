@@ -8,7 +8,7 @@ describe("catálogo completo da referência", () => {
   it("inclui os sete produtos originais o frigobar e o projetor sem duplicar", () => {
     assert.equal(products.length, 9);
     assert.equal(new Set(products.map((item) => item.id)).size, 9);
-    assert.equal(products.reduce((total, item) => total + item.reviews.length, 0), 49);
+    assert.equal(products.reduce((total, item) => total + item.reviews.length, 0), 62);
   });
   for (const [id, price] of prices) {
     it(`mantém o preço da referência para ${id}`, () => {
@@ -20,7 +20,16 @@ describe("catálogo completo da referência", () => {
     assert.equal(getProduct("ref-20455")?.originalPrice, 625);
     assert.equal(getProduct("ref-20455")?.discountPercent, 86);
   });
-  const metrics = [["ref-20449", 456, 2], ["ref-20450", 3790, 7], ["ref-20451", 28, 5], ["ref-20452", 37, 5], ["ref-20453", 327, 5], ["ref-20454", 68, 5], ["ref-20455", 4123, 5]] as const;
+  it("mostra as 15 avaliações reais do patinete, 12 delas com fotos dos clientes", () => {
+    const product = getProduct("ref-20449");
+    assert.equal(product?.soldCount, 456);
+    assert.equal(product?.reviews.length, 15);
+    assert.equal(product?.reviews.filter((review) => review.photos.length > 0).length, 12);
+    assert.equal(product?.ratingCount, 12);
+    assert.equal(product?.reviewsWithMedia, "12");
+    assert.equal(product?.reviews.flatMap((review) => review.photos).length, 23);
+  });
+  const metrics = [["ref-20450", 3790, 7], ["ref-20451", 28, 5], ["ref-20452", 37, 5], ["ref-20453", 327, 5], ["ref-20454", 68, 5], ["ref-20455", 4123, 5]] as const;
   for (const [id, sold, reviews] of metrics) {
     it(`mantém vendidos e avaliações da referência para ${id}`, () => {
       assert.equal(getProduct(id)?.soldCount, sold);

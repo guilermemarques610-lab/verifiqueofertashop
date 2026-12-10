@@ -1,16 +1,8 @@
-import media74 from "@/assets/reference/265b1e49872da595.webp.asset.json";
-import media75 from "@/assets/reference/0aa584b8e664b8ff.webp.asset.json";
-import media76 from "@/assets/reference/ae94ddefa7e6775f.webp.asset.json";
-import media77 from "@/assets/reference/24ad46cab246f762.webp.asset.json";
-import media78 from "@/assets/reference/5c97ce3fdd3d8999.webp.asset.json";
-import media79 from "@/assets/reference/8d3b0509f59dc485.webp.asset.json";
 import media104 from "@/assets/reference/6ed83245deab0e0b.webp.asset.json";
 import media105 from "@/assets/reference/da2cabd573c5166b.webp.asset.json";
 import media106 from "@/assets/reference/d61b60f4eb0d0861.webp.asset.json";
 import media107 from "@/assets/reference/9538424f278a7890.webp.asset.json";
 import media108 from "@/assets/reference/d0e4b26c205b62b1.webp.asset.json";
-import media129 from "@/assets/reference/2eb6ad27e4c80f7f.webp.asset.json";
-import media130 from "@/assets/reference/74b0e4a9d24cbdc8.webp.asset.json";
 import media138 from "@/assets/reference/b99575c24a56d2be.webp.asset.json";
 import media139 from "@/assets/reference/a4b40275d153b6c0.webp.asset.json";
 import media140 from "@/assets/reference/b89e0b577e06bc02.webp.asset.json";
@@ -45,6 +37,29 @@ import media197 from "@/assets/reference/054f26b7c239278d.webp.asset.json";
 import media202 from "@/assets/reference/92932c09d091ad5e.webp.asset.json";
 import media203 from "@/assets/reference/84de17cb744f20b5.webp.asset.json";
 import media204 from "@/assets/reference/916298695acf98ac.webp.asset.json";
+import patineteReview01 from "@/assets/products/patinete/patinete-review-01.webp.asset.json";
+import patineteReview02 from "@/assets/products/patinete/patinete-review-02.webp.asset.json";
+import patineteReview03 from "@/assets/products/patinete/patinete-review-03.webp.asset.json";
+import patineteReview04 from "@/assets/products/patinete/patinete-review-04.webp.asset.json";
+import patineteReview05 from "@/assets/products/patinete/patinete-review-05.webp.asset.json";
+import patineteReview06 from "@/assets/products/patinete/patinete-review-06.webp.asset.json";
+import patineteReview07 from "@/assets/products/patinete/patinete-review-07.webp.asset.json";
+import patineteReview08 from "@/assets/products/patinete/patinete-review-08.webp.asset.json";
+import patineteReview09 from "@/assets/products/patinete/patinete-review-09.webp.asset.json";
+import patineteReview10 from "@/assets/products/patinete/patinete-review-10.webp.asset.json";
+import patineteReview11 from "@/assets/products/patinete/patinete-review-11.webp.asset.json";
+import patineteReview12 from "@/assets/products/patinete/patinete-review-12.webp.asset.json";
+import patineteReview13 from "@/assets/products/patinete/patinete-review-13.webp.asset.json";
+import patineteReview14 from "@/assets/products/patinete/patinete-review-14.webp.asset.json";
+import patineteReview15 from "@/assets/products/patinete/patinete-review-15.webp.asset.json";
+import patineteReview16 from "@/assets/products/patinete/patinete-review-16.webp.asset.json";
+import patineteReview17 from "@/assets/products/patinete/patinete-review-17.webp.asset.json";
+import patineteReview18 from "@/assets/products/patinete/patinete-review-18.webp.asset.json";
+import patineteReview19 from "@/assets/products/patinete/patinete-review-19.webp.asset.json";
+import patineteReview20 from "@/assets/products/patinete/patinete-review-20.webp.asset.json";
+import patineteReview21 from "@/assets/products/patinete/patinete-review-21.webp.asset.json";
+import patineteReview22 from "@/assets/products/patinete/patinete-review-22.webp.asset.json";
+import patineteReview23 from "@/assets/products/patinete/patinete-review-23.webp.asset.json";
 import type { Product } from "./products";
 
 export const referenceProductsPart1: Product[] = [
@@ -73,8 +88,8 @@ export const referenceProductsPart1: Product[] = [
     "discountPercent": 91,
     "couponText": "Cupom de frete grátis · Sem gasto mínimo",
     "bonusText": "Desconto exclusivo",
-    "rating": 5.0,
-    "ratingCount": 2,
+    "rating": 4.9,
+    "ratingCount": 12,
     "soldCount": 456,
     "deliveryDate": "em até 7 dias úteis",
     "shippingFee": 6.9,
@@ -175,37 +190,181 @@ export const referenceProductsPart1: Product[] = [
     "creatorVideos": [],
     "reviewsTotal": 214,
     "reviewsAverage": 4.7,
-    "reviewsWithMedia": "2",
+    "reviewsWithMedia": "12",
     "reviewsBreakdown": [],
     "reviewsOrigin": "Avaliações publicadas na loja de referência",
     "sourceUrl": "https://loja.achadinap.shop/landings/store/achadinhos-na-promo-6/produto.php?produto_id=20449",
     "category": "Esporte e fitness",
     "reviews": [
       {
-        "name": "Carlos Henrique",
-        "date": "2026-10-14 23:07:11",
+        "name": "Cliente verificado",
+        "date": "Há 9 meses",
         "stars": 5,
-        "text": "Comprei para ir ao trabalho e me surpreendi demais. A bicicleta é leve, dobra fácil e a bateria dura muito mais do que eu imaginava. Muito confortável pra andar na cidade",
-        "avatar": media129.url,
+        "text": "Utilizo para trabalhar e lazer a bateria dura bastante só carrego 1 vez na semana. Vim opinar após 1 mês de uso e não houve nenhuma falha comprem sem medo. Não passa de 25km em linha reta mas caso queira desbloquear elevai até 32km em linha reta sobe ladeira mas não são todas e a velocidade reduzida, aplicativo do patinete horrível não tem em português mas a assistência dar suporte pelo whatsapp perfeitamente.",
+        "avatar": "",
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media74.url,
-          media75.url
+          patineteReview01.url,
+          patineteReview02.url,
+          patineteReview03.url
         ]
       },
       {
-        "name": "Mariana Souza",
-        "date": "2026-10-14 23:07:11",
+        "name": "Cliente verificado",
+        "date": "Há 3 semanas",
         "stars": 5,
-        "text": "Uso praticamente todos os dias para resolver coisas no centro e fazer compras. Muito prática, econômica e chama bastante atenção por onde passa.",
-        "avatar": media130.url,
+        "text": "Muito bom o conector do caregador que nao presta.",
+        "avatar": "",
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media76.url,
-          media77.url,
-          media78.url,
-          media79.url
+          patineteReview04.url
         ]
+      },
+      {
+        "name": "Cliente verificado",
+        "date": "Há 6 meses",
+        "stars": 5,
+        "text": "O patinete é ótimo, eu não utilizo na velocidade máxima pois a velocidade média já é o suficiente, eu uso para ir trabalhar todos os dia e como é só para trabalho carrego só a cada três dias, não recomendo passar por cima de buracos pois a roda as vezes não aguenta e como a roda que acelera é na roda da frente pode acontecer oq aconteceu comigo e cair mergulhando para frente, as luzes que o patinete tem na frente e atrás são fortes então não tem com oq se preocupar se estão conseguindo te ver, sobre o aplicativo ele é chinês e não consegui colocar para o português mesmo dizendo que dava e, não confiaria tanto na trava que o aplicativo oferece comprem cadeado de bicicleta que é a melhor opção e lembem se de depois que usarem/ escareanem o qr code retirem ele do patinete pois qualquer pessoa consegue escanear e ligar o patinete se não tiver corrente o prendendo.",
+        "avatar": "",
+        "avatarColor": "var(--muted-foreground)",
+        "photos": [
+          patineteReview05.url
+        ]
+      },
+      {
+        "name": "Cliente verificado",
+        "date": "Há 10 meses",
+        "stars": 5,
+        "text": "",
+        "avatar": "",
+        "avatarColor": "var(--muted-foreground)",
+        "photos": [
+          patineteReview06.url
+        ]
+      },
+      {
+        "name": "Cliente verificado",
+        "date": "Há 5 meses",
+        "stars": 5,
+        "text": "Top.",
+        "avatar": "",
+        "avatarColor": "var(--muted-foreground)",
+        "photos": [
+          patineteReview07.url,
+          patineteReview08.url,
+          patineteReview09.url,
+          patineteReview10.url
+        ]
+      },
+      {
+        "name": "Cliente verificado",
+        "date": "Há 9 meses",
+        "stars": 5,
+        "text": "Valeu muito a pena o investimento. Muito prático de usar. Levo no porta malas do carro e quando estaciono, faço meus corres com ele.",
+        "avatar": "",
+        "avatarColor": "var(--muted-foreground)",
+        "photos": [
+          patineteReview11.url
+        ]
+      },
+      {
+        "name": "Cliente verificado",
+        "date": "Há 11 meses",
+        "stars": 5,
+        "text": "Diversão garantida, muito potente!.",
+        "avatar": "",
+        "avatarColor": "var(--muted-foreground)",
+        "photos": [
+          patineteReview12.url
+        ]
+      },
+      {
+        "name": "Cliente verificado",
+        "date": "Há 6 meses",
+        "stars": 4,
+        "text": "Produto veio bem embalado. Veio tudo , minha irmã está utilizando já. Até agora única coisa a reclamar seria o app pra configuração do patinete. Péssimo , em chinês e não consegui alterar.",
+        "avatar": "",
+        "avatarColor": "var(--muted-foreground)",
+        "photos": [
+          patineteReview13.url,
+          patineteReview14.url,
+          patineteReview15.url,
+          patineteReview16.url,
+          patineteReview17.url
+        ]
+      },
+      {
+        "name": "Cliente verificado",
+        "date": "Há 9 meses",
+        "stars": 5,
+        "text": "Gostei muito,superou minhas expectativas!.",
+        "avatar": "",
+        "avatarColor": "var(--muted-foreground)",
+        "photos": [
+          patineteReview18.url
+        ]
+      },
+      {
+        "name": "Cliente verificado",
+        "date": "Há 7 meses",
+        "stars": 5,
+        "text": "Muito bom. Chegou em 3 dias fiz o pedido na quarta dia 15/04 , chegou no dia 17/04 qualidade excelente, vai me auxiliar bastante!.",
+        "avatar": "",
+        "avatarColor": "var(--muted-foreground)",
+        "photos": [
+          patineteReview19.url,
+          patineteReview20.url
+        ]
+      },
+      {
+        "name": "Cliente verificado",
+        "date": "Há 7 meses",
+        "stars": 5,
+        "text": "O produto é exatamente igual ao anúncio, comprei como presente de aniversário para o meu marido, era algo que ele desejava muito. E ele amou.",
+        "avatar": "",
+        "avatarColor": "var(--muted-foreground)",
+        "photos": [
+          patineteReview21.url,
+          patineteReview22.url
+        ]
+      },
+      {
+        "name": "Cliente verificado",
+        "date": "Há 9 meses",
+        "stars": 5,
+        "text": "",
+        "avatar": "",
+        "avatarColor": "var(--muted-foreground)",
+        "photos": [
+          patineteReview23.url
+        ]
+      },
+      {
+        "name": "Cliente verificado",
+        "date": "Há 9 meses",
+        "stars": 5,
+        "text": "Top.",
+        "avatar": "",
+        "avatarColor": "var(--muted-foreground)",
+        "photos": []
+      },
+      {
+        "name": "Cliente verificado",
+        "date": "Há 10 meses",
+        "stars": 5,
+        "text": "Muito bom mesmo recomendo demais.",
+        "avatar": "",
+        "avatarColor": "var(--muted-foreground)",
+        "photos": []
+      },
+      {
+        "name": "Cliente verificado",
+        "date": "Há 1 ano",
+        "stars": 5,
+        "text": "Comprem sem medo, superou minhas expectativas, produto bom mesmo.",
+        "avatar": "",
+        "avatarColor": "var(--muted-foreground)",
+        "photos": []
       }
     ],
     "store": {

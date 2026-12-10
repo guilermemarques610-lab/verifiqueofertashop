@@ -11,3 +11,5 @@
 - [ ] Verificar acesso administrativo da conta informada — aguardando cadastro e confirmação do e-mail.
 - [ ] Verificar pagamentos, e-mails, rastreio, notificações e agendamentos — aguardando credenciais e configuração externa.
 - [ ] Publicar e atualizar os destinos dos serviços — aguardando validação completa.
+- [x] Patinete: 15 avaliações reais do anúncio do Mercado Livre com 23 fotos de clientes.
+- [ ] Patinete: fotos do carrossel — a página do anúncio pede verificação de segurança; aguardando o usuário enviar as fotos.
