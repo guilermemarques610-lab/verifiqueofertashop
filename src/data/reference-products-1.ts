@@ -1,10 +1,13 @@
+import perfilHomem06 from "@/assets/products/perfis/perfil-homem-06.webp.asset.json";
+import perfilHomem07 from "@/assets/products/perfis/perfil-homem-07.webp.asset.json";
+import perfilHomem09 from "@/assets/products/perfis/perfil-homem-09.webp.asset.json";
+import perfilHomem08 from "@/assets/products/perfis/perfil-homem-08.webp.asset.json";
 import perfilMulher04 from "@/assets/products/perfis/perfil-mulher-04.webp.asset.json";
 import perfilMulher01 from "@/assets/products/perfis/perfil-mulher-01.webp.asset.json";
 import perfilMulher03 from "@/assets/products/perfis/perfil-mulher-03.webp.asset.json";
 import perfilMulher07 from "@/assets/products/perfis/perfil-mulher-07.webp.asset.json";
 import perfilMulher06 from "@/assets/products/perfis/perfil-mulher-06.webp.asset.json";
 import perfilMulher02 from "@/assets/products/perfis/perfil-mulher-02.webp.asset.json";
-import media141 from "@/assets/reference/c844a6071ac4d79b.webp.asset.json";
 import patineteReview01 from "@/assets/products/patinete/patinete-review-01.webp.asset.json";
 import patineteReview02 from "@/assets/products/patinete/patinete-review-02.webp.asset.json";
 import patineteReview03 from "@/assets/products/patinete/patinete-review-03.webp.asset.json";
@@ -125,7 +128,7 @@ export const referenceProductsPart1: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Comprei para ir ao trabalho e me surpreendi demais. A bicicleta é leve, dobra fácil e a bateria dura muito mais do que eu imaginava. Muito confortável pra andar na cidade",
-        "avatar": "",
+        "avatar": perfilHomem06.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           patineteReview07.url,
@@ -151,7 +154,7 @@ export const referenceProductsPart1: Product[] = [
         "date": "2026-10-09 18:42:35",
         "stars": 5,
         "text": "Utilizo para trabalhar e lazer a bateria dura bastante só carrego 1 vez na semana. Vim opinar após 1 mês de uso e não houve nenhuma falha comprem sem medo. Não passa de 25km em linha reta mas caso queira desbloquear elevai até 32km em linha reta sobe ladeira mas não são todas e a velocidade reduzida, aplicativo do patinete horrível não tem em português mas a assistência dar suporte pelo whatsapp perfeitamente.",
-        "avatar": "",
+        "avatar": perfilHomem07.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           patineteReview01.url,
@@ -164,7 +167,7 @@ export const referenceProductsPart1: Product[] = [
         "date": "2026-09-27 10:15:02",
         "stars": 5,
         "text": "Valeu muito a pena o investimento. Muito prático de usar. Levo no porta malas do carro e quando estaciono, faço meus corres com ele.",
-        "avatar": "",
+        "avatar": perfilHomem09.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           patineteReview11.url,
@@ -309,7 +312,7 @@ export const referenceProductsPart1: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Já testei 30 minutos de estreia , ela é silenciosa tem o painel marca distância minutos e calorias, muito bom para quem mora em apartamento nao ocupa tanto espaço.",
-        "avatar": media141.url,
+        "avatar": perfilHomem08.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           esteiraReview04.url

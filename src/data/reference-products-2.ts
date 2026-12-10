@@ -1,15 +1,11 @@
+import perfilHomem10 from "@/assets/products/perfis/perfil-homem-10.webp.asset.json";
+import perfilHomem11 from "@/assets/products/perfis/perfil-homem-11.webp.asset.json";
 import perfilMulher11 from "@/assets/products/perfis/perfil-mulher-11.webp.asset.json";
 import perfilMulher12 from "@/assets/products/perfis/perfil-mulher-12.webp.asset.json";
 import perfilMulher10 from "@/assets/products/perfis/perfil-mulher-10.webp.asset.json";
 import perfilMulher09 from "@/assets/products/perfis/perfil-mulher-09.webp.asset.json";
 import perfilMulher08 from "@/assets/products/perfis/perfil-mulher-08.webp.asset.json";
 import perfilMulher05 from "@/assets/products/perfis/perfil-mulher-05.webp.asset.json";
-import media124 from "@/assets/reference/620315e8474e8376.webp.asset.json";
-import media125 from "@/assets/reference/54291b7ffe8cfb1c.webp.asset.json";
-import media126 from "@/assets/reference/dc3c411abf7291bf.webp.asset.json";
-import media127 from "@/assets/reference/e1e159638466fbd4.webp.asset.json";
-import media128 from "@/assets/reference/c7699d765e7f4cb5.webp.asset.json";
-import media132 from "@/assets/reference/9be8add50153326d.webp.asset.json";
 import bicicletaReview01 from "@/assets/products/bicicleta/bicicleta-review-01.webp.asset.json";
 import bicicletaReview02 from "@/assets/products/bicicleta/bicicleta-review-02.webp.asset.json";
 import bicicletaReview03 from "@/assets/products/bicicleta/bicicleta-review-03.webp.asset.json";
@@ -151,7 +147,7 @@ export const referenceProductsPart2: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Chegou minha baik estou amando ela é perfeita obrigado vendedor chegou certinho",
-        "avatar": media132.url,
+        "avatar": perfilHomem10.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           bicicletaReview04.url,
@@ -326,7 +322,7 @@ export const referenceProductsPart2: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Muito top, caixa com muita qualidade, jbl a melhor.",
-        "avatar": media124.url,
+        "avatar": "",
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           caixaJblReview01.url,
@@ -340,7 +336,7 @@ export const referenceProductsPart2: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Se você está com a vida tranquila e precisa arrumar um problema com os vizinhos pode comprar!!! em 4 hs de uso tive 3 problemas. Perfeita discórdia rsrsrs toca muitooooooo!!! porém precisa morar afastado de vizinhos.",
-        "avatar": media125.url,
+        "avatar": "",
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           caixaJblReview05.url,
@@ -354,7 +350,7 @@ export const referenceProductsPart2: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Som limpo e extremamente potente, com 20 % do volume aumentado o som já é muito alto.",
-        "avatar": media126.url,
+        "avatar": "",
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           caixaJblReview09.url,
@@ -368,7 +364,7 @@ export const referenceProductsPart2: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "O produto é indescritível a excelência e capricho da jbl ao criar a caixa!",
-        "avatar": media127.url,
+        "avatar": "",
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           caixaJblReview13.url,
@@ -381,7 +377,7 @@ export const referenceProductsPart2: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Qualidade absurda! Comprarei denovo e recomendo pra todos!",
-        "avatar": media128.url,
+        "avatar": perfilHomem11.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           caixaJblReview16.url,
