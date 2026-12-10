@@ -4,7 +4,6 @@ import { cardioBeamProduct } from "./cardio-beam";
 import { catalogItemFromProduct, getRegisteredCatalogItem, registeredImportedProducts } from "@/lib/imported-catalog";
 import garantiaEstendidaImg from "@/assets/garantia-estendida-12-meses-selo.webp.asset.json";
 import christmasKitImg from "@/assets/arvores-natal/kit-140-enfeites-natal.webp.asset.json";
-import arCondicionado9000Img from "@/assets/ar-condicionado-lg/ar-condicionado-lg-01.jpg.asset.json";
 import review1Photo1 from "@/assets/cooktop/reviews/review-1-1.webp.asset.json";
 import review1Photo2 from "@/assets/cooktop/reviews/review-1-2.webp.asset.json";
 import review1Photo3 from "@/assets/cooktop/reviews/review-1-3.webp.asset.json";
@@ -217,15 +216,14 @@ export const orderBumps: OrderBump[] = [
       image,
     }];
   }),
-  // Ar-condicionado 9000 BTUs: o produto mora no banco, então o bump repete preço e arte
-  // para o pagamento fechar mesmo se o catálogo importado ainda não tiver carregado.
+  // Frigobar: preço e foto vêm do próprio produto, para o pagamento cobrar o mesmo valor da vitrine.
   {
-    id: "order-bump-ref-20456",
-    productId: "ref-20456",
-    title: "Ar Condicionado Split LG Inverter 9000 BTUs",
-    price: 97.9,
-    originalPrice: 1590,
-    image: arCondicionado9000Img.url,
+    id: `order-bump-${frigobarProduct.id}`,
+    productId: frigobarProduct.id,
+    title: frigobarProduct.shortName ?? frigobarProduct.title,
+    price: frigobarProduct.price,
+    originalPrice: frigobarProduct.originalPrice,
+    image: frigobarProduct.variations[0]?.image ?? frigobarProduct.images[0] ?? "",
   },
   ...bestSellingBumpProducts.slice(1).flatMap((productId) => {
     const item = referenceProducts.find((product) => product.id === productId);

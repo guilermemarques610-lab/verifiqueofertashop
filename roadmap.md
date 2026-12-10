@@ -30,3 +30,4 @@
 - [x] JBL Stage 320: nomes repetidos com a Charge 6 trocados por nomes de exemplo (Bruno Teixeira, Thiago Barbosa, Felipe Araújo, André Moreira); não há mais nomes repetidos entre produtos.
 - [x] Projetor Cardio Beam: fotos e vídeos baixados de novo do site grixay (carrossel com as 6 fotos, cores, fotos da descrição, 2 vídeos) e 5 avaliações de exemplo só com comentário (a página original não tem avaliações; pedido do usuário).
 - [ ] Projetor: cor "Branco e roxo" existe no site e aparece no carrossel, mas não é opção de compra — aguardando o usuário decidir. Duas fotos do carrossel têm texto em inglês.
+- [x] Ofertas do pedido: foto nova da garantia estendida (enviada pelo usuário) e frigobar no lugar do ar-condicionado 9000 BTUs.

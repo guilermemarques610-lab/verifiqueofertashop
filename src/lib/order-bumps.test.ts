@@ -30,37 +30,38 @@ describe("order bumps do checkout", () => {
     assert.throws(() => validatePaymentItems([{ id: "order-bump-kit-140-enfeites-natal", quantity: 1 }]));
     assert.throws(() => validatePaymentItems([{ id: "ref-20455-0", quantity: 1 }, { id: "order-bump-kit-140-enfeites-natal", quantity: 1 }]));
   });
-  it("usa os dois produtos mais vendidos, a garantia e o ar de 9000 BTUs com os preços oficiais", () => {
+  it("usa os dois produtos mais vendidos, a garantia e o frigobar com os preços da vitrine", () => {
     const generalOffers = orderBumps.filter(item => !item.onlyForProductId);
     assert.deepEqual(generalOffers.map(({ productId, price }) => ({ productId, price })), [
       { productId: "garantia-estendida-12-meses", price: 12.9 },
       { productId: "ref-20450", price: 77.9 },
-      { productId: "ref-20456", price: 97.9 },
+      { productId: "ref-frigobar-mondial-73l", price: 99.9 },
       { productId: "ref-20449", price: 77.9 },
     ]);
     assert.equal(orderBumps.some(item => item.productId === "ref-20452"), false);
     const items = validatePaymentItems(generalOffers.map(({ id }) => ({ id, quantity: 1 })));
-    assert.equal(items.reduce((total, item) => total + Math.round(item.price * 100), 0), 26660);
+    assert.equal(items.reduce((total, item) => total + Math.round(item.price * 100), 0), 26860);
   });
 
-  it("oferece o ar de 9000 BTUs com o preço riscado de 1.590,00", () => {
-    const ar = orderBumps.find(item => item.productId === "ref-20456");
-    assert.equal(ar?.id, "order-bump-ref-20456");
-    assert.equal(ar?.price, 97.9);
-    assert.equal(ar?.originalPrice, 1590);
-    assert.equal(validatePaymentItems([{ id: "order-bump-ref-20456", quantity: 1 }])[0]?.price, 97.9);
+  it("troca o ar-condicionado pelo frigobar, com preço riscado de 1.399,00 e foto", () => {
+    assert.equal(orderBumps.some(item => item.productId === "ref-20456"), false);
+    const frigobar = orderBumps.find(item => item.productId === "ref-frigobar-mondial-73l");
+    assert.equal(frigobar?.id, "order-bump-ref-frigobar-mondial-73l");
+    assert.equal(frigobar?.originalPrice, 1399);
+    assert.match(frigobar?.image ?? "", /^\/__l5e\/assets-v1\//);
+    assert.equal(validatePaymentItems([{ id: "order-bump-ref-frigobar-mondial-73l", quantity: 1 }])[0]?.price, 99.9);
   });
 
   it("não oferece novamente o produto principal, mas mantém um bump adicionado visível", () => {
     assert.equal(orderBumpsForItems([{ id: "ref-20455-0" }]).length, 4);
-    assert.deepEqual(orderBumpsForItems([{ id: "ref-20450-0" }]).map(item => item.productId), ["garantia-estendida-12-meses", "ref-20456", "ref-20449"]);
+    assert.deepEqual(orderBumpsForItems([{ id: "ref-20450-0" }]).map(item => item.productId), ["garantia-estendida-12-meses", "ref-frigobar-mondial-73l", "ref-20449"]);
     assert.equal(orderBumpsForItems([{ id: "ref-20455-0" }, { id: "order-bump-ref-20450" }]).length, 4);
   });
 
-  it("não oferece o ar quando o ar já é o item principal, em qualquer modelo", () => {
-    for (const main of ["ref-20456-0", "ref-20456-1"]) {
+  it("não oferece o frigobar quando ele já é o item principal, em qualquer cor", () => {
+    for (const main of ["ref-frigobar-mondial-73l-0", "ref-frigobar-mondial-73l-1"]) {
       const visible = orderBumpsForItems([{ id: main }]);
-      assert.equal(visible.some(item => item.productId === "ref-20456"), false);
+      assert.equal(visible.some(item => item.productId === "ref-frigobar-mondial-73l"), false);
       assert.equal(visible.length, 3);
     }
   });
