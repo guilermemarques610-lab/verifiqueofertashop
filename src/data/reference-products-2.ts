@@ -20,30 +20,6 @@ import media70 from "@/assets/reference/341689e6934ba7c9.webp.asset.json";
 import media71 from "@/assets/reference/04dd4ad23f3245db.webp.asset.json";
 import media72 from "@/assets/reference/3d779617975c3531.webp.asset.json";
 import media73 from "@/assets/reference/060f2329bdf99b9e.webp.asset.json";
-import media80 from "@/assets/reference/f02519e4fe695f2e.webp.asset.json";
-import media81 from "@/assets/reference/2c179e0dbf162d11.webp.asset.json";
-import media82 from "@/assets/reference/0ae0989df5eacddb.webp.asset.json";
-import media83 from "@/assets/reference/31db21b0d63a7f13.webp.asset.json";
-import media84 from "@/assets/reference/9a21dc317cc05430.webp.asset.json";
-import media85 from "@/assets/reference/ce4b846332674bfb.webp.asset.json";
-import media86 from "@/assets/reference/8269c9683b7167a2.webp.asset.json";
-import media87 from "@/assets/reference/df9fc2aa18d2da48.webp.asset.json";
-import media88 from "@/assets/reference/77ba72cbff5b41c9.webp.asset.json";
-import media89 from "@/assets/reference/85f263c43b4f1a6a.webp.asset.json";
-import media90 from "@/assets/reference/23b2412f79aaad61.webp.asset.json";
-import media91 from "@/assets/reference/b16d4b7e7c935101.webp.asset.json";
-import media92 from "@/assets/reference/db2bafc26cdf647f.webp.asset.json";
-import media93 from "@/assets/reference/e4468ef1672a86ad.webp.asset.json";
-import media94 from "@/assets/reference/4deb2af451d27420.webp.asset.json";
-import media95 from "@/assets/reference/c9790a1ff00e6995.webp.asset.json";
-import media96 from "@/assets/reference/5b5387418db758b4.webp.asset.json";
-import media97 from "@/assets/reference/478fd87a0c72bd41.webp.asset.json";
-import media98 from "@/assets/reference/9d6f71ee645a5bce.webp.asset.json";
-import media99 from "@/assets/reference/3281d12bb300f833.webp.asset.json";
-import media100 from "@/assets/reference/436b24a8e7b1fe11.webp.asset.json";
-import media101 from "@/assets/reference/537caad7f4218bad.webp.asset.json";
-import media102 from "@/assets/reference/302cc62a1a9b1440.webp.asset.json";
-import media103 from "@/assets/reference/bcd29c36dd6db9c0.webp.asset.json";
 import media124 from "@/assets/reference/620315e8474e8376.webp.asset.json";
 import media125 from "@/assets/reference/54291b7ffe8cfb1c.webp.asset.json";
 import media126 from "@/assets/reference/dc3c411abf7291bf.webp.asset.json";
@@ -71,6 +47,30 @@ import media181 from "@/assets/reference/a5e93da9405c7525.webp.asset.json";
 import media182 from "@/assets/reference/0ec78fdb61a67326.webp.asset.json";
 import media183 from "@/assets/reference/b5ded60523264bd8.webp.asset.json";
 import media201 from "@/assets/reference/63357038d7e875f4.webp.asset.json";
+import bicicletaReview01 from "@/assets/products/bicicleta/bicicleta-review-01.webp.asset.json";
+import bicicletaReview02 from "@/assets/products/bicicleta/bicicleta-review-02.webp.asset.json";
+import bicicletaReview03 from "@/assets/products/bicicleta/bicicleta-review-03.webp.asset.json";
+import bicicletaReview04 from "@/assets/products/bicicleta/bicicleta-review-04.webp.asset.json";
+import bicicletaReview05 from "@/assets/products/bicicleta/bicicleta-review-05.webp.asset.json";
+import bicicletaReview06 from "@/assets/products/bicicleta/bicicleta-review-06.webp.asset.json";
+import bicicletaReview07 from "@/assets/products/bicicleta/bicicleta-review-07.webp.asset.json";
+import bicicletaReview08 from "@/assets/products/bicicleta/bicicleta-review-08.webp.asset.json";
+import bicicletaReview09 from "@/assets/products/bicicleta/bicicleta-review-09.webp.asset.json";
+import bicicletaReview10 from "@/assets/products/bicicleta/bicicleta-review-10.webp.asset.json";
+import bicicletaReview11 from "@/assets/products/bicicleta/bicicleta-review-11.webp.asset.json";
+import bicicletaReview12 from "@/assets/products/bicicleta/bicicleta-review-12.webp.asset.json";
+import bicicletaReview13 from "@/assets/products/bicicleta/bicicleta-review-13.webp.asset.json";
+import bicicletaReview14 from "@/assets/products/bicicleta/bicicleta-review-14.webp.asset.json";
+import bicicletaReview15 from "@/assets/products/bicicleta/bicicleta-review-15.webp.asset.json";
+import bicicletaReview16 from "@/assets/products/bicicleta/bicicleta-review-16.webp.asset.json";
+import bicicletaReview17 from "@/assets/products/bicicleta/bicicleta-review-17.webp.asset.json";
+import bicicletaReview18 from "@/assets/products/bicicleta/bicicleta-review-18.webp.asset.json";
+import bicicletaReview19 from "@/assets/products/bicicleta/bicicleta-review-19.webp.asset.json";
+import bicicletaReview20 from "@/assets/products/bicicleta/bicicleta-review-20.webp.asset.json";
+import bicicletaReview21 from "@/assets/products/bicicleta/bicicleta-review-21.webp.asset.json";
+import bicicletaReview22 from "@/assets/products/bicicleta/bicicleta-review-22.webp.asset.json";
+import bicicletaReview23 from "@/assets/products/bicicleta/bicicleta-review-23.webp.asset.json";
+import bicicletaReview24 from "@/assets/products/bicicleta/bicicleta-review-24.webp.asset.json";
 import type { Product } from "./products";
 
 export const referenceProductsPart2: Product[] = [
@@ -139,9 +139,9 @@ export const referenceProductsPart2: Product[] = [
         "avatar": media131.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media80.url,
-          media81.url,
-          media82.url
+          bicicletaReview01.url,
+          bicicletaReview02.url,
+          bicicletaReview03.url
         ]
       },
       {
@@ -152,10 +152,10 @@ export const referenceProductsPart2: Product[] = [
         "avatar": media132.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media83.url,
-          media84.url,
-          media85.url,
-          media86.url
+          bicicletaReview04.url,
+          bicicletaReview05.url,
+          bicicletaReview06.url,
+          bicicletaReview07.url
         ]
       },
       {
@@ -166,10 +166,10 @@ export const referenceProductsPart2: Product[] = [
         "avatar": media133.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media87.url,
-          media88.url,
-          media89.url,
-          media90.url
+          bicicletaReview08.url,
+          bicicletaReview09.url,
+          bicicletaReview10.url,
+          bicicletaReview11.url
         ]
       },
       {
@@ -180,9 +180,9 @@ export const referenceProductsPart2: Product[] = [
         "avatar": media134.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media91.url,
-          media92.url,
-          media93.url
+          bicicletaReview12.url,
+          bicicletaReview13.url,
+          bicicletaReview14.url
         ]
       },
       {
@@ -193,11 +193,11 @@ export const referenceProductsPart2: Product[] = [
         "avatar": media135.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media94.url,
-          media95.url,
-          media96.url,
-          media97.url,
-          media98.url
+          bicicletaReview15.url,
+          bicicletaReview16.url,
+          bicicletaReview17.url,
+          bicicletaReview18.url,
+          bicicletaReview19.url
         ]
       },
       {
@@ -208,9 +208,9 @@ export const referenceProductsPart2: Product[] = [
         "avatar": media136.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media99.url,
-          media100.url,
-          media101.url
+          bicicletaReview20.url,
+          bicicletaReview21.url,
+          bicicletaReview22.url
         ]
       },
       {
@@ -221,8 +221,8 @@ export const referenceProductsPart2: Product[] = [
         "avatar": media137.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          media102.url,
-          media103.url
+          bicicletaReview23.url,
+          bicicletaReview24.url
         ]
       }
     ],
