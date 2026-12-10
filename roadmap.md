@@ -13,4 +13,5 @@
 - [ ] Publicar e atualizar os destinos dos serviços — aguardando validação completa.
 - [x] Patinete: 5 avaliações (2 originais + 3 com textos reais do anúncio e nomes de exemplo), 3 fotos reais de clientes em cada.
 - [x] Patinete: carrossel com capa + 3 fotos grandes enviadas pelo usuário.
-- [ ] Patinete: 3 fotos enviadas em miniatura (70px: app, frente, 350W) e fotos das cores Rosa, azul e Branca — aguardando versões grandes do usuário.
+- [x] Patinete: cores Rosa, azul e Branca com fotos recoloridas a partir da capa preta (pedido do usuário).
+- [ ] Patinete: 3 fotos enviadas em miniatura (70px: app, frente, 350W) — aguardando versões grandes do usuário.

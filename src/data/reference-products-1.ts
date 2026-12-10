@@ -17,9 +17,6 @@ import media190 from "@/assets/reference/dcde67ac199e25d1.webp.asset.json";
 import media191 from "@/assets/reference/af6f98f26601b3a7.webp.asset.json";
 import media192 from "@/assets/reference/01795f57556dcb55.webp.asset.json";
 import media193 from "@/assets/reference/ca0df124acfc2fa7.webp.asset.json";
-import media195 from "@/assets/reference/079e55760324f18d.webp.asset.json";
-import media196 from "@/assets/reference/f50e5a53a337fb6b.webp.asset.json";
-import media197 from "@/assets/reference/054f26b7c239278d.webp.asset.json";
 import media202 from "@/assets/reference/92932c09d091ad5e.webp.asset.json";
 import media203 from "@/assets/reference/84de17cb744f20b5.webp.asset.json";
 import patineteReview01 from "@/assets/products/patinete/patinete-review-01.webp.asset.json";
@@ -41,6 +38,9 @@ import patineteCapa from "@/assets/products/patinete/patinete-capa.webp.asset.js
 import patineteAutonomia from "@/assets/products/patinete/patinete-carrossel-autonomia.webp.asset.json";
 import patineteRodagem from "@/assets/products/patinete/patinete-carrossel-rodagem.webp.asset.json";
 import patineteDetalhes from "@/assets/products/patinete/patinete-carrossel-detalhes.webp.asset.json";
+import patineteRosa from "@/assets/products/patinete/patinete-cor-rosa.webp.asset.json";
+import patineteAzul from "@/assets/products/patinete/patinete-cor-azul.webp.asset.json";
+import patineteBranca from "@/assets/products/patinete/patinete-cor-branca.webp.asset.json";
 import type { Product } from "./products";
 
 export const referenceProductsPart1: Product[] = [
@@ -78,9 +78,9 @@ export const referenceProductsPart1: Product[] = [
       },
       {
         "name": "Rosa",
-        "image": media195.url,
+        "image": patineteRosa.url,
         "images": [
-          media195.url,
+          patineteRosa.url,
           patineteAutonomia.url,
           patineteRodagem.url,
           patineteDetalhes.url
@@ -88,9 +88,9 @@ export const referenceProductsPart1: Product[] = [
       },
       {
         "name": "azul",
-        "image": media196.url,
+        "image": patineteAzul.url,
         "images": [
-          media196.url,
+          patineteAzul.url,
           patineteAutonomia.url,
           patineteRodagem.url,
           patineteDetalhes.url
@@ -98,9 +98,9 @@ export const referenceProductsPart1: Product[] = [
       },
       {
         "name": "Branca",
-        "image": media197.url,
+        "image": patineteBranca.url,
         "images": [
-          media197.url,
+          patineteBranca.url,
           patineteAutonomia.url,
           patineteRodagem.url,
           patineteDetalhes.url
