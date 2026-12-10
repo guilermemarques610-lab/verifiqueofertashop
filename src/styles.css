@@ -61,6 +61,8 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
+  --color-offer-thumb: var(--offer-thumb);
+  --color-offer-thumb-border: var(--offer-thumb-border);
   --color-brand-soft: var(--brand-soft);
   --color-brand-soft-foreground: var(--brand-soft-foreground);
   --color-deal: var(--deal);
@@ -155,6 +157,9 @@
   --sidebar-ring: oklch(0.704 0.04 256.788);
   --brand: oklch(0.647907 0.237494 17.8137);
   --brand-foreground: oklch(1 0 0);
+  /* #F5F5F5 square behind every order-bump image, with its thin border */
+  --offer-thumb: oklch(0.9702 0 0);
+  --offer-thumb-border: oklch(0.9219 0 0);
   --brand-soft: oklch(0.933835 0.035015 4.6103);
   --brand-soft-foreground: oklch(0.554659 0.222501 19.1775);
   --deal: oklch(0.21 0.04 60);

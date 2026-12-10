@@ -89,7 +89,9 @@ export function CheckoutPart2({ model }: { model: Model }) {
                     <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 ${inCart ? "border-brand bg-brand" : "border-muted-foreground"}`} aria-hidden="true">
                       {inCart && <Check className="size-3.5 text-brand-foreground" strokeWidth={3} />}
                     </span>
-                    <img src={offer.image} alt={offer.title} className="h-16 w-16 shrink-0 rounded object-contain" draggable={false} />
+                    <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-offer-thumb-border bg-offer-thumb p-1">
+                      <img src={offer.image} alt={offer.title} className="h-full w-full object-contain mix-blend-multiply" draggable={false} />
+                    </span>
                     <span className="min-w-0">
                       <span className="block text-xs font-medium leading-tight text-foreground">{offer.title}</span>
                       <span className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
