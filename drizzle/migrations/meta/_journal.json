@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796915740442,
+      "tag": "0000_import_store_baseline",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796915955537,
+      "tag": "0001_restore_store_functions",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796916021281,
+      "tag": "0002_restore_order_relations",
+      "breakpoints": true
+    }
+  ]
+}

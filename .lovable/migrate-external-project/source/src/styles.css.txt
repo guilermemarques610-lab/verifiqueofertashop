@@ -1,0 +1,632 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-soft-foreground: var(--brand-soft-foreground);
+  --color-deal: var(--deal);
+  --color-deal-foreground: var(--deal-foreground);
+  --color-deal-muted: var(--deal-muted);
+  --color-star: var(--star);
+  --color-success: var(--success);
+  --color-deal-badge: var(--deal-badge);
+  --color-deal-badge-foreground: var(--deal-badge-foreground);
+  --color-mint: var(--mint);
+  --color-mint-foreground: var(--mint-foreground);
+  --color-tag-official: var(--tag-official);
+  --color-tag-hot: var(--tag-hot);
+  --color-review-date: var(--review-date);
+  --color-teal-soft: var(--teal-soft);
+  --color-teal-border: var(--teal-border);
+  --color-teal-fg: var(--teal-fg);
+  --color-teal-strong: var(--teal-strong);
+  --color-teal-banner: var(--teal-banner);
+  --color-teal-banner-border: var(--teal-banner-border);
+  --color-protect-bg: var(--protect-bg);
+  --color-protect-border: var(--protect-border);
+  --color-protect-fg: var(--protect-fg);
+  --color-coupon-bg: var(--coupon-bg);
+  --color-coupon-fg: var(--coupon-fg);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-band-cream: var(--band-cream);
+  --color-countdown: var(--countdown);
+  --color-pix: var(--pix);
+  --color-pix-foreground: var(--pix-foreground);
+  --color-pix-copy: var(--pix-copy);
+  --color-tts-pink: var(--tts-pink);
+  --color-tts-clock: var(--tts-clock);
+  --color-tts-timer: var(--tts-timer);
+  --color-pix-copy-foreground: var(--pix-copy-foreground);
+  --color-pix-copied: var(--pix-copied);
+  --color-pix-copied-foreground: var(--pix-copied-foreground);
+  --color-pix-text: var(--pix-text);
+  --color-pix-logo: var(--pix-logo);
+  --color-pix-help: var(--pix-help);
+  --color-pix-help-foreground: var(--pix-help-foreground);
+  --color-pix-receipt: var(--pix-receipt);
+  --color-pix-receipt-border: var(--pix-receipt-border);
+  --color-pix-receipt-foreground: var(--pix-receipt-foreground);
+  --color-pix-receipt-action: var(--pix-receipt-action);
+  --color-pix-receipt-action-foreground: var(--pix-receipt-action-foreground);
+  --color-page: var(--page);
+  --color-toast: var(--toast);
+  --color-toast-foreground: var(--toast-foreground);
+  --color-flash: var(--flash);
+  --color-flash-deep: var(--flash-deep);
+  --color-store-header-foreground: var(--store-header-foreground);
+  --font-display: "Urbanist", sans-serif;
+  --font-admin: "Epilogue", sans-serif;
+}
+
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.177638 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: var(--brand);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.966956 0.002874 264.5419);
+  --muted-foreground: oklch(0.551019 0.023361 264.3637);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.927582 0.005814 264.5313);
+  --input: var(--border);
+  --ring: var(--brand);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --brand: oklch(0.647907 0.237494 17.8137);
+  --brand-foreground: oklch(1 0 0);
+  --brand-soft: oklch(0.933835 0.035015 4.6103);
+  --brand-soft-foreground: oklch(0.554659 0.222501 19.1775);
+  --deal: oklch(0.21 0.04 60);
+  --deal-foreground: oklch(0.86 0.1 85);
+  --deal-muted: oklch(0.72 0.06 80);
+  --star: oklch(0.768590 0.164659 70.0804);
+  --success: oklch(0.6 0.15 160);
+  --deal-badge: oklch(0.88 0.07 65);
+  --deal-badge-foreground: oklch(0.32 0.06 40);
+  --mint: oklch(0.95 0.06 175);
+  --mint-foreground: oklch(0.5 0.1 175);
+  --tag-official: oklch(0.42 0.07 90);
+  --tag-hot: oklch(0.3 0.02 40);
+  --review-date: oklch(0.64 0.14 165);
+  --teal-soft: oklch(0.975445 0.019075 204.8518);
+  --teal-border: oklch(0.915063 0.062576 202.3538);
+  --teal-fg: oklch(0.473839 0.081867 209.6972);
+  --teal-strong: oklch(0.729115 0.126462 210.8169);
+  --teal-banner: oklch(0.965 0.026 183);
+  --teal-banner-border: oklch(0.795 0.062 183);
+  --protect-bg: oklch(0.982 0.01 85);
+  --protect-border: oklch(0.895 0.028 85);
+  --protect-fg: oklch(0.451 0.08 85);
+  --coupon-bg: var(--brand-soft);
+  --coupon-fg: var(--brand-soft-foreground);
+  --band-cream: #fae7d0;
+  --info: oklch(0.617 0.181 256);
+  --info-foreground: oklch(1 0 0);
+  --countdown: oklch(0.573 0.185 45);
+  --pix: #00b7a9;
+  --pix-foreground: #00302c;
+  --pix-copy: #fd2c54;
+  --pix-copy-foreground: #ffffff;
+  --pix-copied: #10860e;
+  --pix-copied-foreground: #ffffff;
+  --pix-text: #00796e;
+  --pix-logo: #00b7a9;
+  --pix-help: oklch(0.965 0.018 270);
+  --pix-help-foreground: oklch(0.43 0.2 270);
+  --pix-receipt: oklch(0.985 0.023 95);
+  --pix-receipt-border: oklch(0.85 0.12 88);
+  --pix-receipt-foreground: oklch(0.41 0.1 55);
+  --pix-receipt-action: oklch(0.53 0.13 55);
+  --pix-receipt-action-foreground: oklch(1 0 0);
+  --tts-pink: #fe2c55;
+  --tts-clock: #ff9500;
+  --tts-timer: #f0453a;
+  --tts-header-gradient: linear-gradient(120deg, #d9fbff 0%, #f6f8ff 50%, #ffe3ee 100%);
+  --page: var(--muted);
+  --toast: oklch(0.35 0 0);
+  --toast-foreground: oklch(1 0 0);
+  --flash: var(--brand);
+  --flash-deep: var(--brand-soft-foreground);
+  --store-header-foreground: oklch(0.763467 0.087950 73.8570);
+  --store-header-gradient: linear-gradient(110deg, oklch(0.233971 0.052992 41.7553), oklch(0.163852 0.028726 48.4621) 55%, oklch(0.108139 0.015389 37.8680));
+
+  --deal-gradient: linear-gradient(
+    100deg,
+    oklch(0.24 0.05 55) 0%,
+    oklch(0.19 0.04 45) 45%,
+    oklch(0.26 0.06 60) 100%
+  );
+}
+
+@utility bg-deal-gradient {
+  background-image: var(--deal-gradient);
+}
+
+@utility store-header-background {
+  background-image: var(--store-header-gradient);
+}
+
+@utility flash-sale-texture {
+  background-color: var(--flash);
+  background-image:
+    radial-gradient(circle at 85% 0%, rgba(255, 255, 255, 0.22), transparent 45%),
+    radial-gradient(circle at 0% 120%, rgba(0, 0, 0, 0.1), transparent 55%),
+    linear-gradient(120deg, rgba(255, 255, 255, 0.1), transparent 60%);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+/* Painel administrativo em modo noturno (escopo próprio, não afeta a loja) */
+.admin-night {
+  --background: oklch(0.165 0.008 250);
+  --foreground: oklch(0.965 0.004 95);
+  --card: oklch(0.205 0.009 250);
+  --card-foreground: oklch(0.97 0.004 250);
+  --popover: oklch(0.225 0.014 265);
+  --popover-foreground: oklch(0.97 0.004 250);
+  --muted: oklch(0.245 0.01 250);
+  --muted-foreground: oklch(0.72 0.012 90);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --page: oklch(0.13 0.008 250);
+  --brand: oklch(0.69 0.17 38);
+  --brand-foreground: oklch(0.985 0.004 95);
+  --success: oklch(0.72 0.16 155);
+  --destructive: oklch(0.72 0.19 22);
+  --destructive-foreground: oklch(0.16 0.01 265);
+}
+
+@utility admin-texture {
+  background-color: var(--page);
+}
+
+@utility admin-card {
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  box-shadow: 0 12px 30px -24px oklch(0 0 0 / 90%);
+}
+
+.admin-night { font-family: var(--font-admin); }
+.admin-night .font-display,
+.admin-night h1,
+.admin-night h2,
+.admin-night h3 { font-family: var(--font-display); letter-spacing: 0; }
+.admin-night table { font-variant-numeric: tabular-nums; }
+.admin-night input,
+.admin-night select,
+.admin-night textarea {
+  background-color: var(--card);
+  border-radius: 0.5rem;
+}
+.admin-night button,
+.admin-night a { letter-spacing: 0; }
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+/* Trava de zoom / arraste (mobile) */
+html,
+body {
+  overscroll-behavior-x: none;
+  touch-action: pan-x pan-y;
+}
+
+@media (max-width: 1024px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+/* Verification inherits the current storefront tokens without changing other pages. */
+.verification-offer {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+.verification-store {
+  --background: oklch(0.975 0.003 340);
+  --foreground: oklch(0.23 0.008 340);
+  --card: oklch(1 0 0);
+  --secondary: oklch(0.975 0.004 340);
+  --muted-foreground: oklch(0.49 0.008 340);
+  --border: oklch(0.91 0.006 340);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+  --ring: var(--brand);
+  --verification-store-shadow: 0 12px 32px oklch(0.23 0.008 340 / 7%);
+  color-scheme: light;
+}
+.verification-store-panel { box-shadow: var(--verification-store-shadow); }
+/* Pré-sell de cupom: fundo cinza claro e cartão flutuante, escopados à página inicial. */
+.presell-backdrop { background: color-mix(in oklab, oklch(0.93 0.004 260) 92%, transparent); }
+.presell-card { box-shadow: 0 24px 60px -18px color-mix(in oklab, var(--foreground) 22%, transparent); }
+/* Chip do cupom: mesmo desenho de antes, agora clicável para copiar o código. */
+.presell-coupon-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.presell-coupon-copy:hover { background: color-mix(in oklab, var(--primary) 20%, var(--card)); }
+.presell-coupon-copy:active { transform: scale(0.95); }
+.presell-coupon-copy:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+/* Campo do cupom no formato de ticket: borda sólida, preenchimento rosado suave e ícone à esquerda. */
+.presell-ticket {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 3.5rem;
+  padding: 0 1.15rem;
+  border-radius: 1.25rem;
+  border: 2px solid var(--primary);
+  background: linear-gradient(100deg, color-mix(in oklab, var(--primary) 14%, var(--card)), color-mix(in oklab, var(--primary) 4%, var(--card)));
+  box-shadow: 0 10px 26px -14px color-mix(in oklab, var(--primary) 65%, transparent);
+  transition: box-shadow 150ms ease, border-color 150ms ease;
+}
+.presell-ticket:focus-within {
+  box-shadow:
+    0 10px 26px -14px color-mix(in oklab, var(--primary) 65%, transparent),
+    0 0 0 4px color-mix(in oklab, var(--primary) 18%, transparent);
+}
+.presell-ticket-divider {
+  width: 1px;
+  align-self: stretch;
+  margin-block: 0.85rem;
+  background: color-mix(in oklab, var(--primary) 30%, transparent);
+}
+/* O campo em si não desenha borda própria: o destaque de foco é o do ticket inteiro. */
+.presell-ticket input {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.presell-ticket input:focus-visible { outline: none; }
+.presell-cta { box-shadow: 0 12px 26px -10px color-mix(in oklab, var(--primary) 70%, transparent); }
+.presell-cta-live { animation: presell-cta-pulse 1.2s ease-in-out infinite; }
+@keyframes presell-cta-pulse {
+  0%, 100% {
+    box-shadow:
+      0 12px 26px -10px color-mix(in oklab, var(--primary) 70%, transparent),
+      0 0 0 0 color-mix(in oklab, var(--primary) 55%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 16px 34px -10px color-mix(in oklab, var(--primary) 85%, transparent),
+      0 0 0 14px color-mix(in oklab, var(--primary) 22%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .presell-cta-live { animation: none; }
+}
+.presell-slider {
+  position: relative; height: 64px; border-radius: 9999px; overflow: hidden; touch-action: none; user-select: none;
+  background: color-mix(in oklab, var(--primary) 12%, var(--background));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--primary) 30%, transparent);
+}
+.presell-slider-fill {
+  position: absolute; inset: 0 auto 0 0; border-radius: 9999px;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--primary) 70%, transparent), var(--primary), color-mix(in oklab, var(--primary) 60%, white));
+  box-shadow: 0 0 calc(10px + var(--p) * 30px) color-mix(in oklab, var(--primary) calc(40% + var(--p) * 60%), transparent);
+  filter: brightness(calc(1 + var(--p) * 0.35)) saturate(calc(1 + var(--p) * 0.5));
+}
+.presell-slider-fill::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%);
+  background-size: 200% 100%; animation: presell-shine 1.1s linear infinite;
+}
+.presell-slider-label {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 4px; padding-left: 48px;
+  font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; pointer-events: none;
+  background: linear-gradient(90deg, var(--primary) 0%, color-mix(in oklab, var(--primary) 30%, white) 50%, var(--primary) 100%);
+  background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: presell-shine 1.8s linear infinite;
+}
+.presell-slider.is-done .presell-slider-label { color: var(--primary-foreground); background: none; padding-left: 0; }
+.presell-slider-knob {
+  position: absolute; top: 4px; left: 4px; width: 56px; height: 56px; border-radius: 9999px; cursor: grab;
+  display: flex; align-items: center; justify-content: center; touch-action: none;
+  background: var(--background); color: var(--primary);
+  box-shadow: 0 6px 18px -4px color-mix(in oklab, var(--primary) 80%, transparent),
+    inset 0 0 0 1px color-mix(in oklab, var(--primary) 28%, transparent);
+  animation: presell-knob-nudge 1.6s ease-in-out infinite;
+}
+.presell-slider-knob-icon { width: 34px; height: 34px; object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; }
+.presell-slider-knob:active { cursor: grabbing; animation: none; }
+.presell-slider.is-done .presell-slider-knob { animation: none; }
+@keyframes presell-shine { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes presell-knob-nudge { 0%, 60%, 100% { margin-left: 0; } 75% { margin-left: 12px; } }
+.presell-confetti {
+  position: absolute; opacity: 0;
+  animation: presell-confetti 1.1s cubic-bezier(.15,.7,.3,1) forwards;
+}
+@keyframes presell-confetti {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 160px)) rotate(var(--rot)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .presell-slider-knob, .presell-slider-label, .presell-slider-fill::after { animation: none; }
+}
+/* Ação principal da confirmação: área de toque grande, legível e com destaque. */
+.verification-cta {
+  min-height: 5rem;
+  font-size: 1.1875rem;
+  line-height: 1.2;
+  letter-spacing: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 14px 30px -14px color-mix(in oklab, var(--brand) 75%, transparent);
+  animation: verify-pulse 2.4s ease-in-out infinite;
+}
+.verification-cta:active { transform: scale(0.99); }
+.verification-cta:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .verification-cta { animation: none; }
+}
+
+.catalog-preview {
+  color: var(--foreground);
+  color-scheme: light;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.18 0 0);
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--secondary);
+  --accent-foreground: var(--foreground);
+  --input: var(--border);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.55 0.02 264);
+  --border: oklch(0.93 0 0);
+}
+@keyframes verify-pulse { 0%,100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 45%, transparent); } 50% { box-shadow: 0 0 0 10px color-mix(in oklab, var(--primary) 0%, transparent); } }
+@keyframes verify-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.verify-target { animation: verify-pulse 1.6s ease-in-out infinite; }
+.verify-shake { animation: verify-shake 0.3s ease-in-out 2; }
+.verification-reference {
+  --background: oklch(0.972 0.016 168);
+  --foreground: oklch(0.255 0.025 170);
+  --card: oklch(1 0 0);
+  --primary: oklch(0.5 0.12 150);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.955 0.018 168);
+  --accent: oklch(0.935 0.04 155);
+  --border: oklch(0.905 0.018 165);
+  --input: oklch(0.84 0.028 158);
+  --muted-foreground: oklch(0.5 0.02 170);
+  --ring: oklch(0.5 0.12 150);
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --verification-card-shadow: 0 18px 46px oklch(0.255 0.025 170 / 7%), 0 3px 10px oklch(0.255 0.025 170 / 3%);
+  --verification-icon-shadow: 0 10px 25px oklch(0.5 0.12 150 / 14%);
+  --verification-button-shadow: 0 4px 9px oklch(0.5 0.12 150 / 18%);
+  font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+.verification-card {
+  border-radius: 24px;
+  box-shadow: var(--verification-card-shadow);
+  background-image: linear-gradient(180deg, oklch(0.995 0.012 160) 0%, oklch(1 0 0) 38%);
+}
+.verification-icon {
+  box-shadow: var(--verification-icon-shadow);
+  animation: verification-breathe 2.8s ease-in-out infinite;
+}
+.verification-shield { box-shadow: var(--verification-button-shadow); }
+@keyframes verification-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .verification-icon { animation: none; }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+:where(button, a, input, [role="checkbox"]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+[data-store-section] { scroll-margin-top: 100px; }
+
+.tracking-demo-map .demo-map-marker { transition: left 1s linear, top 1s linear; }
+.tracking-demo-map {
+  --map-street: oklch(0.79 0.009 100);
+  --map-avenue: oklch(0.75 0.03 90);
+}
+.tracking-demo-map .map-street { stroke: var(--map-street); stroke-width: 5; }
+.tracking-demo-map .map-avenue { stroke: var(--map-avenue); stroke-width: 11; }
+.tracking-demo-map .react-transform-component { touch-action: none; }
+.tracking-demo-map .map-motion-stop { stop-color: var(--pix); }
+.tracking-demo-map .map-motion-route {
+  stroke-dasharray: 45 155;
+  animation: map-route-travel 2.8s ease-in-out infinite alternate;
+}
+@keyframes map-route-travel {
+  from { stroke-dashoffset: 40; }
+  to { stroke-dashoffset: -95; }
+}
+.tracking-animated-timeline {
+  --timeline-motion-gradient: linear-gradient(to bottom, var(--border) 0%, var(--border) 20%, var(--pix) 42%, var(--pix) 50%, var(--border) 72%, var(--border) 100%);
+}
+.tracking-animated-timeline .timeline-next-stage {
+  width: 2px;
+  background-image: var(--timeline-motion-gradient);
+  background-size: 100% 250%;
+  animation: timeline-travel 3s ease-in-out infinite alternate;
+}
+.tracking-animated-timeline .timeline-active-check {
+  position: relative;
+  animation: timeline-check-breathe 2.4s ease-in-out infinite;
+}
+.tracking-animated-timeline .timeline-active-check::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--pix);
+  border-radius: 50%;
+  animation: timeline-check-halo 2.4s ease-out infinite;
+}
+@keyframes timeline-travel {
+  from { background-position: 0 100%; }
+  to { background-position: 0 0%; }
+}
+@keyframes timeline-check-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+@keyframes timeline-check-halo {
+  0% { transform: scale(0.7); opacity: 0.6; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tracking-demo-map .map-motion-route { animation: none; stroke-dasharray: none; }
+  .tracking-animated-timeline .timeline-next-stage,
+  .tracking-animated-timeline .timeline-active-check,
+  .tracking-animated-timeline .timeline-active-check::before { animation: none; }
+  .tracking-animated-timeline .timeline-active-check::before { display: none; }
+  .tracking-animated-timeline .timeline-next-stage { background-position: 0 50%; }
+  .tracking-demo-map .demo-map-marker { transition: none; }
+}

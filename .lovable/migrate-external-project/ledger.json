@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "GitHub repository",
+    "outcome": "import",
+    "status": "in_progress",
+    "next_action": "Import source preserving target runtime"
+  },
+  {
+    "capability": "schema",
+    "source": "Supabase types and incremental migrations",
+    "outcome": "migrate",
+    "status": "in_progress",
+    "next_action": "Reconstruct missing baseline and apply schema"
+  },
+  {
+    "capability": "records",
+    "source": "No export supplied",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Request application records CSV or JSON"
+  },
+  {
+    "capability": "auth identities",
+    "source": "Source email/password auth; no user export",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Request users with original IDs and emails"
+  },
+  {
+    "capability": "authorization",
+    "source": "Source user_roles and admin guards",
+    "outcome": "preserve",
+    "status": "in_progress",
+    "next_action": "Verify authenticated role enforcement"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "Bundled assets and external storage references",
+    "outcome": "preserve",
+    "status": "in_progress",
+    "next_action": "Copy bundled assets; request missing uploaded files"
+  },
+  {
+    "capability": "external providers",
+    "source": "Payment gateways, tracking, email, AI",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Import provider code; obtain secure credentials for verification"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "Payment webhooks, email callbacks, jobs, clone-import",
+    "outcome": "preserve",
+    "status": "in_progress",
+    "next_action": "Keep routes and verify caller validation"
+  },
+  {
+    "capability": "callbacks",
+    "source": "Auth and email callback URLs",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Verify new login callbacks and update external URLs"
+  },
+  {
+    "capability": "webhooks",
+    "source": "Multiple payment providers",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Update provider destinations after publishing"
+  },
+  {
+    "capability": "schedules",
+    "source": "Email and payment retry jobs",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Confirm source timing and configure managed jobs"
+  },
+  {
+    "capability": "secrets",
+    "source": "Source environment excluded",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Collect retained provider credentials securely"
+  },
+  {
+    "capability": "cutover",
+    "source": "No published domain",
+    "outcome": "pending",
+    "status": "pending",
+    "next_action": "Publish and update external destinations"
+  },
+  {
+    "capability": "verification",
+    "source": "Source tests and browser flows",
+    "outcome": "verify",
+    "status": "in_progress",
+    "next_action": "Test storefront, cart, login boundary, database flow"
+  }
+]

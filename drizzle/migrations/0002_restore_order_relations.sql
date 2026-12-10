@@ -1,0 +1,11 @@
+ALTER TABLE public.order_email_sends ADD CONSTRAINT order_email_order_fk FOREIGN KEY(order_id) REFERENCES public.pix_orders(id) ON DELETE CASCADE;
+ALTER TABLE public.stone_pix_audits ADD CONSTRAINT stone_order_fk FOREIGN KEY(order_id) REFERENCES public.pix_orders(id) ON DELETE CASCADE;
+ALTER TABLE public.order_tracking_events ADD CONSTRAINT tracking_order_fk FOREIGN KEY(order_id) REFERENCES public.pix_orders(id) ON DELETE CASCADE;
+ALTER TABLE public.payment_receipts ADD CONSTRAINT receipt_order_fk FOREIGN KEY(order_id) REFERENCES public.pix_orders(id) ON DELETE CASCADE;
+ALTER TABLE public.payment_observations ADD CONSTRAINT observation_order_fk FOREIGN KEY(order_id) REFERENCES public.pix_orders(id) ON DELETE CASCADE;
+ALTER TABLE public.email_queue ADD CONSTRAINT email_queue_order_fk FOREIGN KEY(order_id) REFERENCES public.pix_orders(id) ON DELETE CASCADE;
+ALTER TABLE public.vantra_deliveries ADD CONSTRAINT vantra_order_fk FOREIGN KEY(order_id) REFERENCES public.pix_orders(id) ON DELETE CASCADE;
+ALTER TABLE public.tracker_order_deliveries ADD CONSTRAINT tracker_order_fk FOREIGN KEY(order_id) REFERENCES public.pix_orders(id) ON DELETE CASCADE;
+CREATE FUNCTION public.mark_pix_paid(_order_id uuid) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN UPDATE public.pix_orders SET status='pago',paid_at=coalesce(paid_at,now()) WHERE id=_order_id; IF NOT FOUND THEN RAISE EXCEPTION 'Pedido não encontrado'; END IF; END; $$;
+REVOKE ALL ON FUNCTION public.mark_pix_paid(uuid) FROM public,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.mark_pix_paid(uuid) TO service_role;
