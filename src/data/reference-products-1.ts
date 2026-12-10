@@ -8,19 +8,6 @@ import media139 from "@/assets/reference/a4b40275d153b6c0.webp.asset.json";
 import media140 from "@/assets/reference/b89e0b577e06bc02.webp.asset.json";
 import media141 from "@/assets/reference/c844a6071ac4d79b.webp.asset.json";
 import media142 from "@/assets/reference/fbddec4fe0ad6830.webp.asset.json";
-import media164 from "@/assets/reference/b3801d91ec07211a.webp.asset.json";
-import media165 from "@/assets/reference/2095acf2d7bcf401.webp.asset.json";
-import media166 from "@/assets/reference/0ac10f391e623513.webp.asset.json";
-import media167 from "@/assets/reference/a1aaf5a3d430f0cc.webp.asset.json";
-import media168 from "@/assets/reference/31a8cf3d38ae1d01.webp.asset.json";
-import media169 from "@/assets/reference/8fccc5bbd3981fa3.webp.asset.json";
-import media170 from "@/assets/reference/da4065feef9397dd.webp.asset.json";
-import media171 from "@/assets/reference/a9f8ef8f4f262922.webp.asset.json";
-import media172 from "@/assets/reference/ec847c7f2ffaf677.webp.asset.json";
-import media173 from "@/assets/reference/24550aac2cd4ce26.webp.asset.json";
-import media174 from "@/assets/reference/dd9a96c8e3bbd904.webp.asset.json";
-import media175 from "@/assets/reference/2ec21494546cb173.webp.asset.json";
-import media184 from "@/assets/reference/b79f970067b0f51a.webp.asset.json";
 import media185 from "@/assets/reference/8def0dc89afbbe51.webp.asset.json";
 import media186 from "@/assets/reference/4bc313006b4c6d45.webp.asset.json";
 import media187 from "@/assets/reference/cb0e62f0407b1239.webp.asset.json";
@@ -30,13 +17,11 @@ import media190 from "@/assets/reference/dcde67ac199e25d1.webp.asset.json";
 import media191 from "@/assets/reference/af6f98f26601b3a7.webp.asset.json";
 import media192 from "@/assets/reference/01795f57556dcb55.webp.asset.json";
 import media193 from "@/assets/reference/ca0df124acfc2fa7.webp.asset.json";
-import media194 from "@/assets/reference/7f0ae93caa15495d.webp.asset.json";
 import media195 from "@/assets/reference/079e55760324f18d.webp.asset.json";
 import media196 from "@/assets/reference/f50e5a53a337fb6b.webp.asset.json";
 import media197 from "@/assets/reference/054f26b7c239278d.webp.asset.json";
 import media202 from "@/assets/reference/92932c09d091ad5e.webp.asset.json";
 import media203 from "@/assets/reference/84de17cb744f20b5.webp.asset.json";
-import media204 from "@/assets/reference/916298695acf98ac.webp.asset.json";
 import patineteReview01 from "@/assets/products/patinete/patinete-review-01.webp.asset.json";
 import patineteReview02 from "@/assets/products/patinete/patinete-review-02.webp.asset.json";
 import patineteReview03 from "@/assets/products/patinete/patinete-review-03.webp.asset.json";
@@ -60,6 +45,10 @@ import patineteReview20 from "@/assets/products/patinete/patinete-review-20.webp
 import patineteReview21 from "@/assets/products/patinete/patinete-review-21.webp.asset.json";
 import patineteReview22 from "@/assets/products/patinete/patinete-review-22.webp.asset.json";
 import patineteReview23 from "@/assets/products/patinete/patinete-review-23.webp.asset.json";
+import patineteCapa from "@/assets/products/patinete/patinete-capa.webp.asset.json";
+import patineteAutonomia from "@/assets/products/patinete/patinete-carrossel-autonomia.webp.asset.json";
+import patineteRodagem from "@/assets/products/patinete/patinete-carrossel-rodagem.webp.asset.json";
+import patineteDetalhes from "@/assets/products/patinete/patinete-carrossel-detalhes.webp.asset.json";
 import type { Product } from "./products";
 
 export const referenceProductsPart1: Product[] = [
@@ -68,20 +57,10 @@ export const referenceProductsPart1: Product[] = [
     "title": "Patinete elétrico dobrável para adultos, pedal tripulado, compras ao ar livre, viagem",
     "shortName": "Patinete elétrico",
     "images": [
-      media184.url,
-      media170.url,
-      media165.url,
-      media166.url,
-      media167.url,
-      media168.url,
-      media169.url,
-      media204.url,
-      media171.url,
-      media173.url,
-      media172.url,
-      media174.url,
-      media175.url,
-      media164.url
+      patineteCapa.url,
+      patineteAutonomia.url,
+      patineteRodagem.url,
+      patineteDetalhes.url
     ],
     "price": 77.9,
     "originalPrice": 989.16,
@@ -97,23 +76,12 @@ export const referenceProductsPart1: Product[] = [
     "variations": [
       {
         "name": "preta",
-        "image": media194.url,
+        "image": patineteCapa.url,
         "images": [
-          media194.url,
-          media184.url,
-          media170.url,
-          media165.url,
-          media166.url,
-          media167.url,
-          media168.url,
-          media169.url,
-          media204.url,
-          media171.url,
-          media173.url,
-          media172.url,
-          media174.url,
-          media175.url,
-          media164.url
+          patineteCapa.url,
+          patineteAutonomia.url,
+          patineteRodagem.url,
+          patineteDetalhes.url
         ]
       },
       {
@@ -121,20 +89,9 @@ export const referenceProductsPart1: Product[] = [
         "image": media195.url,
         "images": [
           media195.url,
-          media184.url,
-          media170.url,
-          media165.url,
-          media166.url,
-          media167.url,
-          media168.url,
-          media169.url,
-          media204.url,
-          media171.url,
-          media173.url,
-          media172.url,
-          media174.url,
-          media175.url,
-          media164.url
+          patineteAutonomia.url,
+          patineteRodagem.url,
+          patineteDetalhes.url
         ]
       },
       {
@@ -142,20 +99,9 @@ export const referenceProductsPart1: Product[] = [
         "image": media196.url,
         "images": [
           media196.url,
-          media184.url,
-          media170.url,
-          media165.url,
-          media166.url,
-          media167.url,
-          media168.url,
-          media169.url,
-          media204.url,
-          media171.url,
-          media173.url,
-          media172.url,
-          media174.url,
-          media175.url,
-          media164.url
+          patineteAutonomia.url,
+          patineteRodagem.url,
+          patineteDetalhes.url
         ]
       },
       {
@@ -163,20 +109,9 @@ export const referenceProductsPart1: Product[] = [
         "image": media197.url,
         "images": [
           media197.url,
-          media184.url,
-          media170.url,
-          media165.url,
-          media166.url,
-          media167.url,
-          media168.url,
-          media169.url,
-          media204.url,
-          media171.url,
-          media173.url,
-          media172.url,
-          media174.url,
-          media175.url,
-          media164.url
+          patineteAutonomia.url,
+          patineteRodagem.url,
+          patineteDetalhes.url
         ]
       }
     ],

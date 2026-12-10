@@ -12,4 +12,5 @@
 - [ ] Verificar pagamentos, e-mails, rastreio, notificações e agendamentos — aguardando credenciais e configuração externa.
 - [ ] Publicar e atualizar os destinos dos serviços — aguardando validação completa.
 - [x] Patinete: 15 avaliações reais do anúncio do Mercado Livre com 23 fotos de clientes.
-- [ ] Patinete: fotos do carrossel — a página do anúncio pede verificação de segurança; aguardando o usuário enviar as fotos.
+- [x] Patinete: carrossel com capa + 3 fotos grandes enviadas pelo usuário.
+- [ ] Patinete: 3 fotos enviadas em miniatura (70px: app, frente, 350W) e fotos das cores Rosa, azul e Branca — aguardando versões grandes do usuário.
