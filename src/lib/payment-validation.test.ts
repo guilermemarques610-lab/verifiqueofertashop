@@ -56,12 +56,12 @@ describe("authoritative checkout values", () => {
     assert.equal(item?.price, 109.9);
   });
   it("keeps all four distinct cart products and charges shipping once for the order", () => {
-    const items = validatePaymentItems(["ref-20455-0", "ref-20449-0", "ref-20454-0", "ref-20452-0"].map((id) => ({ id, quantity: 1 })));
+    const items = validatePaymentItems(["ref-20455-0", "ref-20449-0", "ref-20454-0", "ref-20453-0"].map((id) => ({ id, quantity: 1 })));
     assert.equal(items.length, 4);
     const subtotal = items.reduce((sum, item) => sum + Math.round(item.price * 100) * item.quantity, 0);
-    assert.equal(subtotal, 29436);
-    assert.equal(subtotal + Math.round(resolveShipping("2").preco * 100), 29436);
-    assert.equal(subtotal + Math.round(resolveShipping("1").preco * 100), 30393);
-    assert.equal(subtotal + Math.round(resolveShipping("0").preco * 100), 31128);
+    assert.equal(subtotal, 28690);
+    assert.equal(subtotal + Math.round(resolveShipping("2").preco * 100), 28690);
+    assert.equal(subtotal + Math.round(resolveShipping("1").preco * 100), 29647);
+    assert.equal(subtotal + Math.round(resolveShipping("0").preco * 100), 30382);
   });
 });

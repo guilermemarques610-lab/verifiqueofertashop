@@ -21,3 +21,5 @@
 - [x] Bicicleta: 24 fotos reais de clientes do Mercado Livre nas 7 avaliações, mantendo textos e quantidades.
 - [x] Bicicleta: carrossel com as 9 fotos enviadas pelo usuário (também na opção Preta); nomes completos nas 7 avaliações.
 - [x] Caixa JBL (ref-20454): nome trocado para "... Jbl - Preto" (também no upsell2), carrossel com as 6 fotos enviadas e 22 fotos reais de clientes do Mercado Livre nas 5 avaliações, mantendo textos e quantidades.
+- [x] Loja: removidas as caixas JBL PartyBox Club 120 (ref-20452) e Partybox Encore (ref-20451) a pedido do usuário; ficam só Stage 320 Preto e Charge 6 Azul. Club 120 saiu das sugestões do fechamento.
+- [ ] Pasta `extension/` (clonador do TikTok) do GitHub ainda não está no projeto: `clone-extraction.test.ts` e `clone-desc.test.ts` leem `/tmp/esteiratkbr-source/extension/extract.js` e falham quando o /tmp é limpo. Importar a pasta exige corrigir 21 alertas de lint nos scripts dela.

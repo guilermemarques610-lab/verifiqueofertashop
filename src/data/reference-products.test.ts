@@ -4,11 +4,11 @@ import { products, getProduct, getCatalogItem } from "./products";
 import { referenceProducts } from "./reference-products";
 
 describe("catálogo completo da referência", () => {
-  const prices = [["ref-20449", 77.9], ["ref-20450", 77.9], ["ref-20451", 44.57], ["ref-20452", 54.66], ["ref-20453", 47.2], ["ref-20454", 77.9], ["ref-20455", 83.9]] as const;
-  it("inclui os sete produtos originais o frigobar e o projetor sem duplicar", () => {
-    assert.equal(products.length, 9);
-    assert.equal(new Set(products.map((item) => item.id)).size, 9);
-    assert.equal(products.reduce((total, item) => total + item.reviews.length, 0), 52);
+  const prices = [["ref-20449", 77.9], ["ref-20450", 77.9], ["ref-20453", 47.2], ["ref-20454", 77.9], ["ref-20455", 83.9]] as const;
+  it("inclui os cinco produtos originais o frigobar e o projetor sem duplicar", () => {
+    assert.equal(products.length, 7);
+    assert.equal(new Set(products.map((item) => item.id)).size, 7);
+    assert.equal(products.reduce((total, item) => total + item.reviews.length, 0), 42);
   });
   for (const [id, price] of prices) {
     it(`mantém o preço da referência para ${id}`, () => {
@@ -29,7 +29,7 @@ describe("catálogo completo da referência", () => {
     assert.equal(product?.reviewsWithMedia, "5");
     assert.equal(product?.reviews.flatMap((review) => review.photos).length, 15);
   });
-  const metrics = [["ref-20450", 3790, 7], ["ref-20451", 28, 5], ["ref-20452", 37, 5], ["ref-20453", 327, 5], ["ref-20454", 68, 5], ["ref-20455", 4123, 5]] as const;
+  const metrics = [["ref-20450", 3790, 7], ["ref-20453", 327, 5], ["ref-20454", 68, 5], ["ref-20455", 4123, 5]] as const;
   for (const [id, sold, reviews] of metrics) {
     it(`mantém vendidos e avaliações da referência para ${id}`, () => {
       assert.equal(getProduct(id)?.soldCount, sold);
@@ -39,7 +39,7 @@ describe("catálogo completo da referência", () => {
     });
   }
   it("separa os totais variados de avaliações da amostra importada com fotos", () => {
-    const totals = [["ref-20449", 214], ["ref-20450", 189], ["ref-20451", 222], ["ref-20452", 207], ["ref-20453", 198], ["ref-20454", 243], ["ref-20455", 231]] as const;
+    const totals = [["ref-20449", 214], ["ref-20450", 189], ["ref-20453", 198], ["ref-20454", 243], ["ref-20455", 231]] as const;
     for (const [id, total] of totals) {
       assert.equal(getProduct(id)?.reviewsTotal, total);
       assert.ok(total > (getProduct(id)?.reviews.length ?? 0));

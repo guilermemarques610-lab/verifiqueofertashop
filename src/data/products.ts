@@ -193,7 +193,7 @@ export const product: Product = {
 };
 
 // Produtos com mais pedidos pagos depois da esteira; preço e imagem vêm do catálogo.
-const bestSellingBumpProducts = ["ref-20450", "ref-20452", "ref-20449"];
+const bestSellingBumpProducts = ["ref-20450", "ref-20449"];
 export const orderBumps: OrderBump[] = [
   {
     id: "order-bump-garantia-estendida-12-meses",
