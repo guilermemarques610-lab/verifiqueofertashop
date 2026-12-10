@@ -1,8 +1,8 @@
-import media119 from "@/assets/reference/d8a4c6f4e1284648.webp.asset.json";
-import media120 from "@/assets/reference/f3b6f17119e6aa13.webp.asset.json";
-import media121 from "@/assets/reference/96494683abdda57e.webp.asset.json";
-import media122 from "@/assets/reference/e528721b32b8d929.webp.asset.json";
-import media123 from "@/assets/reference/e59950d8bd6b68d9.webp.asset.json";
+import perfilHomem01 from "@/assets/products/perfis/perfil-homem-01.webp.asset.json";
+import perfilHomem02 from "@/assets/products/perfis/perfil-homem-02.webp.asset.json";
+import perfilHomem03 from "@/assets/products/perfis/perfil-homem-03.webp.asset.json";
+import perfilHomem04 from "@/assets/products/perfis/perfil-homem-04.webp.asset.json";
+import perfilHomem05 from "@/assets/products/perfis/perfil-homem-05.webp.asset.json";
 import jblCharge6Carrossel01 from "@/assets/products/jbl-charge-6/jbl-charge-6-carrossel-01.webp.asset.json";
 import jblCharge6Carrossel02 from "@/assets/products/jbl-charge-6/jbl-charge-6-carrossel-02.webp.asset.json";
 import jblCharge6Carrossel03 from "@/assets/products/jbl-charge-6/jbl-charge-6-carrossel-03.webp.asset.json";
@@ -90,7 +90,7 @@ export const referenceProductsPart3: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "A qualidade do produto é incontestável sem dúvida, jbl para mim é a melhor no segmento. Dei 4 estrelas por conta da mentira na propaganda falsa sobre a duração da bateria, nem aqui nem na china ela dura 28 horas ,no máximo 2:40 hs no volume70 %. Realmente é uma grande decepção nesse quesito e também sobre as conexões deixa muito a desejar sem nenhuma uma entrada , mas ainda assim em termos de qualidade volto a repetir: é a melhor sem sombra de dúvida. O som é muito agradável, graves profundos ,agudos e médios bem nivelados.",
-        "avatar": media119.url,
+        "avatar": perfilHomem01.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           jblCharge6Review01.url,
@@ -106,7 +106,7 @@ export const referenceProductsPart3: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Já tenho outro produto jbl! é simplesmente excelente!.",
-        "avatar": media120.url,
+        "avatar": perfilHomem02.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           jblCharge6Review07.url,
@@ -119,7 +119,7 @@ export const referenceProductsPart3: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Sem palavras essa caixa da jbl, ela é excelente dentro de casa parece som automotivo produto magnífico, jbl nunca decepciona. Único ponto é o preço, mas valeu cada centavo 😂😂😂.",
-        "avatar": media121.url,
+        "avatar": perfilHomem03.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           jblCharge6Review10.url,
@@ -133,7 +133,7 @@ export const referenceProductsPart3: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "graves impressionantes que superam as expectativas. A durabilidade da bateria e a resistência à água são ótimas!",
-        "avatar": media122.url,
+        "avatar": perfilHomem04.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           jblCharge6Review14.url,
@@ -147,7 +147,7 @@ export const referenceProductsPart3: Product[] = [
         "date": "2026-10-14 23:07:11",
         "stars": 5,
         "text": "Produto perfeito, comprarei novamente sem sombra de dúvidas!!!",
-        "avatar": media123.url,
+        "avatar": perfilHomem05.url,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
           jblCharge6Review18.url,

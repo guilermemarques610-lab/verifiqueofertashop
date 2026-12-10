@@ -23,3 +23,5 @@
 - [x] Caixa JBL (ref-20454): nome trocado para "... Jbl - Preto" (também no upsell2), carrossel com as 6 fotos enviadas e 22 fotos reais de clientes do Mercado Livre nas 5 avaliações, mantendo textos e quantidades.
 - [x] Loja: removidas as caixas JBL PartyBox Club 120 (ref-20452) e Partybox Encore (ref-20451) a pedido do usuário; ficam só Stage 320 Preto e Charge 6 Azul. Club 120 saiu das sugestões do fechamento.
 - [ ] Pasta `extension/` (clonador do TikTok) do GitHub ainda não está no projeto: `clone-extraction.test.ts` e `clone-desc.test.ts` leem `/tmp/esteiratkbr-source/extension/extract.js` e falham quando o /tmp é limpo. Importar a pasta exige corrigir 21 alertas de lint nos scripts dela.
+- [x] JBL Charge 6 (ref-20453): nome novo, carrossel com 5 fotos enviadas, 23 fotos reais de clientes e 5 fotos de perfil enviadas pelo usuário (`src/assets/products/perfis/perfil-homem-01..05`).
+- [ ] Fotos de perfil das avaliações dos demais produtos — aguardando o usuário enviar; avisar se alguma for repetida.
