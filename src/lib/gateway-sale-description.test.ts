@@ -28,7 +28,7 @@ for (const [provider, payload] of Object.entries({
         },
         externalRef: "description-test",
       });
-      expect(result.description).toBe("vendas online WALKON");
+      expect(result.description).toBe("WALKON");
     }
   });
 }
@@ -51,7 +51,7 @@ it("HideFy serializes the fixed description in the charge request", async () => 
     expect(typeof request?.body).toBe("string");
     if (typeof request?.body !== "string") throw new Error("Missing serialized charge payload");
     const body = z.object({ description: z.string() }).parse(JSON.parse(request.body));
-    expect(body.description).toBe("vendas online WALKON");
+    expect(body.description).toBe("WALKON");
     expect(charge.chargeId).toBe("description-charge");
   } finally {
     fetchMock.mockRestore();
