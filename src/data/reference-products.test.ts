@@ -5,10 +5,22 @@ import { referenceProducts } from "./reference-products";
 
 describe("catálogo completo da referência", () => {
   const prices = [["ref-20449", 77.9], ["ref-20450", 77.9], ["ref-20453", 47.2], ["ref-20454", 77.9], ["ref-20455", 83.9]] as const;
-  it("inclui os cinco produtos originais o frigobar e o projetor sem duplicar", () => {
-    assert.equal(products.length, 7);
-    assert.equal(new Set(products.map((item) => item.id)).size, 7);
-    assert.equal(products.reduce((total, item) => total + item.reviews.length, 0), 47);
+  it("inclui os cinco produtos originais o frigobar o projetor e o escorredor sem duplicar", () => {
+    assert.equal(products.length, 8);
+    assert.equal(new Set(products.map((item) => item.id)).size, 8);
+    assert.equal(products.reduce((total, item) => total + item.reviews.length, 0), 51);
+  });
+  it("vende o escorredor por 49,90 sem preço riscado e na loja oficial", () => {
+    assert.equal(getProduct("ref-escorredor-2-andares")?.price, 49.9);
+    assert.equal(getProduct("ref-escorredor-2-andares")?.discountPercent, 0);
+    assert.equal(getCatalogItem("ref-escorredor-2-andares-0")?.price, 49.9);
+    assert.equal(getProduct("ref-escorredor-2-andares")?.store.name, "Achadinhos da Thay");
+  });
+  it("mantém apenas oito fotos principais no escorredor e na opção preta", () => {
+    const product = getProduct("ref-escorredor-2-andares");
+    assert.equal(product?.images.length, 8);
+    assert.deepEqual(product?.variations[0]?.images, product?.images);
+    assert.equal(product?.reviews.filter((review) => review.photos.length === 1).length, 4);
   });
   for (const [id, price] of prices) {
     it(`mantém o preço da referência para ${id}`, () => {

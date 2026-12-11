@@ -2,6 +2,7 @@ import { OFFICIAL_STORE_NAME } from "@/data/store-name";
 import { referenceProducts } from "./reference-products";
 import { frigobarProduct } from "./frigobar";
 import { cardioBeamProduct } from "./cardio-beam";
+import { escorredorProduct } from "./escorredor";
 import { catalogItemFromProduct, getRegisteredCatalogItem, registeredImportedProducts } from "@/lib/imported-catalog";
 import garantiaEstendidaImg from "@/assets/garantia-estendida-12-meses-selo.webp.asset.json";
 import christmasKitImg from "@/assets/arvores-natal/kit-140-enfeites-natal.webp.asset.json";
@@ -261,7 +262,7 @@ export function orderBumpsForItems(items: readonly { id: string }[]) {
 export const combos: ComboOption[] = [];
 
 /** Public storefront follows the reference; legacy cooktop links remain purchasable. */
-export const products: Product[] = [...referenceProducts, frigobarProduct, cardioBeamProduct];
+export const products: Product[] = [...referenceProducts, frigobarProduct, cardioBeamProduct, escorredorProduct];
 export const getProduct = (id?: string): Product | undefined =>
   id ? [...products, product].find((item) => item.id === id) : product;
 
