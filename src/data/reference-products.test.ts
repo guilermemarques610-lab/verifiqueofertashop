@@ -10,9 +10,10 @@ describe("catálogo completo da referência", () => {
     assert.equal(new Set(products.map((item) => item.id)).size, 8);
     assert.equal(products.reduce((total, item) => total + item.reviews.length, 0), 51);
   });
-  it("vende o escorredor por 49,90 sem preço riscado e na loja oficial", () => {
+  it("vende o escorredor por 49,90, de 129,90, com 62% de desconto e na loja oficial", () => {
     assert.equal(getProduct("ref-escorredor-2-andares")?.price, 49.9);
-    assert.equal(getProduct("ref-escorredor-2-andares")?.discountPercent, 0);
+    assert.equal(getProduct("ref-escorredor-2-andares")?.originalPrice, 129.9);
+    assert.equal(getProduct("ref-escorredor-2-andares")?.discountPercent, 62);
     assert.equal(getCatalogItem("ref-escorredor-2-andares-0")?.price, 49.9);
     assert.equal(getProduct("ref-escorredor-2-andares")?.store.name, "Achadinhos da Thay");
   });

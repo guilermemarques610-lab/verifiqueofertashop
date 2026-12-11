@@ -19,8 +19,9 @@ import havyla from "@/assets/products/escorredor/havyla-santos.jpeg.asset.json";
 
 export const ESCORREDOR_PRODUCT_ID = "ref-escorredor-2-andares";
 
-/** Preço definido pelo lojista; não há preço "de" informado, então nada aparece riscado. */
+/** Preço de venda e preço "de" (riscado) definidos pelo lojista; o desconto sai dos dois. */
 export const escorredorPrice = 49.9;
+export const escorredorOriginalPrice = 129.9;
 
 const gallery = [foto1.url, foto2.url, foto3.url, foto4.url, foto5.url, foto6.url, foto7.url, foto8.url];
 
@@ -31,8 +32,8 @@ export const escorredorProduct: Product = {
   shortName: "Escorredor de louças 2 andares",
   images: gallery,
   price: escorredorPrice,
-  originalPrice: escorredorPrice,
-  discountPercent: 0,
+  originalPrice: escorredorOriginalPrice,
+  discountPercent: Math.round((1 - escorredorPrice / escorredorOriginalPrice) * 100),
   couponText: "Cupom de frete grátis · Sem gasto mínimo",
   bonusText: "",
   rating: 5,
