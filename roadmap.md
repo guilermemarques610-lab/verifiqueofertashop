@@ -32,6 +32,8 @@
 - [ ] Projetor: cor "Branco e roxo" existe no site e aparece no carrossel, mas não é opção de compra — aguardando o usuário decidir. Duas fotos do carrossel têm texto em inglês.
 - [x] Ofertas do pedido: foto nova da garantia estendida (enviada pelo usuário) e frigobar no lugar do ar-condicionado 9000 BTUs.
 - [x] Conferir e fornecer os sete webhooks publicados das gateways (avisos vazios respondem, sem criar pedidos) e preparar a reabertura do formulário seguro.
-- [x] Paradise ativa: `prod_5e12b7877db21402` configurado como `productHash` padrão, webhook corrigido para o domínio atual e Pix real de R$ 20,00 gerado e consultado (`PARP9DZ1TW5`, pendente); a adquirente recusou R$ 1,00 por exigir mínimo de R$ 20,00.
+- [x] Paradise configurada: `prod_5e12b7877db21402` configurado como `productHash` padrão, webhook corrigido para o domínio atual e Pix real de R$ 20,00 gerado e consultado (`PARP9DZ1TW5`, pendente); a adquirente recusou R$ 1,00 por exigir mínimo de R$ 20,00. HideFy voltou a ser a principal por escolha do lojista.
 - [x] Webhook interno da HideFy corrigido no banco para o domínio atual (`verifiqueofertashop.lovable.app`).
+- [x] HideFy selecionada e conferida no painel e banco; checkout gerou Pix real de R$ 77,90, pedido `200839eb-8c93-4b64-89c0-597474aa8bfb`, cobrança `c6c4460f-6c2b-4901-864b-9eab51b6e73a`, pendente e sem pagamento realizado; cinco testes da integração passaram.
+- [ ] Confirmar pagamento e entrega do webhook da cobrança HideFy — aguardando pagamento real; geração no checkout verificada, aprovação ainda não testada.
 - [ ] Concluir a liberação das demais gateways — FreePay depende de adquirente configurada; Korvex, LulaPay e PantherPay dependem dos respectivos provedores.
