@@ -2,6 +2,7 @@ import { readText } from "./payment-response";
 import { readPaymentResponse, readRecord } from "./payment-response";
 import { requirePaymentCustomer } from "./payment-customer";
 import { providerBases } from "./payment-providers";
+import { GATEWAY_SALE_DESCRIPTION } from "./gateway-identity";
 import { PixProviderRequestError, PixProviderResponseError, type ProviderCategory } from "./freepay-hidefy.server";
 
 /**
@@ -104,7 +105,7 @@ export function lulapayPayload(input: LulapayInput) {
   ].filter(Boolean).join(", ").slice(0, 300);
   return {
     amount: total / 100,
-    description: (input.items[0]?.title || `Pedido ${input.externalRef}`).slice(0, 140),
+    description: GATEWAY_SALE_DESCRIPTION,
     external_id: input.externalRef,
     customer_name: name.slice(0, 160),
     customer_email: (input.customer.email ?? "").trim().slice(0, 160),

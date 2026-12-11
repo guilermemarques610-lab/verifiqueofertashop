@@ -2,6 +2,7 @@ import { z } from "zod";
 import { readPaymentResponse, readRecord } from "./payment-response";
 import { requirePaymentCustomer } from "./payment-customer";
 import { providerBases } from "./payment-providers";
+import { GATEWAY_SALE_DESCRIPTION } from "./gateway-identity";
 import { PixProviderRequestError, PixProviderResponseError, type ProviderCategory } from "./freepay-hidefy.server";
 
 /**
@@ -117,7 +118,7 @@ export function paradisePayload(input: ParadiseInput, hashes: Record<string, str
   const hasAddress = Boolean(c.endereco && c.cidade && c.estado && c.cep);
   return {
     amount: total,
-    description: (input.items[0]?.title || `Pedido ${input.externalRef}`).slice(0, 140),
+    description: GATEWAY_SALE_DESCRIPTION,
     reference: input.externalRef,
     ...(productHash ? { productHash } : { source: "api_externa" }),
     ...(input.postbackUrl ? { postback_url: input.postbackUrl } : {}),
