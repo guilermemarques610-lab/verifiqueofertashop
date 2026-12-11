@@ -33,7 +33,7 @@ import patineteBranca from "@/assets/products/patinete/patinete-cor-branca.webp.
 import esteiraReview01 from "@/assets/products/esteira/esteira-review-01.webp.asset.json";
 import esteiraReview02 from "@/assets/products/esteira/esteira-review-02.webp.asset.json";
 import esteiraReview03 from "@/assets/products/esteira/esteira-review-03.webp.asset.json";
-import esteiraReview04 from "@/assets/products/esteira/esteira-review-04.webp.asset.json";
+import esteiraReview04 from "@/assets/products/esteira/esteira-jonas-foto-01.png.asset.json";
 import esteiraReview05 from "@/assets/products/esteira/esteira-review-05.webp.asset.json";
 import esteiraCarrossel01 from "@/assets/products/esteira/esteira-carrossel-01.webp.asset.json";
 import esteiraCarrossel02 from "@/assets/products/esteira/esteira-carrossel-02.webp.asset.json";
