@@ -7,7 +7,7 @@ import { existingPixResult, kirvusMayCheck, KIRVUS_CHECK_INTERVAL_MS, LOOKUP_INT
 import { purchaseMetadata, consolidatedVantraItems } from "./vantra-model";
 import { getCatalogItem, product as defaultProduct, type Product } from "@/data/products";
 import { toImportedProduct } from "./imported-catalog";
-import { advertisingInput, vantraPermission } from "./vantra-permission";
+import { advertisingInput, buyerCountry, vantraPermission } from "./vantra-permission";
 
 /**
  * Cobrança Pix da loja.
@@ -31,7 +31,7 @@ export type CriarPixInput = {
   trackingToken?: string;
   parentOrder?: { id: string; trackingToken: string } | undefined;
   campaignParams?: Record<string, string>;
-  advertising?: { permitted: boolean; choice: "granted" | "denied" | "regional" };
+  advertising?: { permitted: boolean; choice: "granted" | "denied" | "regional"; country?: string };
 };
 
 export type CriarPixResult = {
@@ -116,7 +116,7 @@ export const criarCobrancaPix = createServerFn({ method: "POST" })
     }
     if (parentTransactionId && metadata.role === "front") metadata = purchaseMetadata(items, true);
     const { getRequest } = await import("@tanstack/react-start/server");
-    const permission = vantraPermission(data.advertising, getRequest().headers.get("cf-ipcountry"), new Date().toISOString());
+    const permission = vantraPermission(data.advertising, buyerCountry(getRequest(), data.advertising?.country), new Date().toISOString());
     const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify([data.sessionId, attempt, items, data.shippingFee, data.customer])));
     const key = Array.from(new Uint8Array(digest), (n) => n.toString(16).padStart(2, "0")).join("");
     const { data: created, error } = await supabaseAdmin.from("pix_orders").insert({

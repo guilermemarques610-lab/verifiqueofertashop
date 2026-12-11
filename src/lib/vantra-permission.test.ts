@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { vantraPermission, vantraDeliveryPermitted } from "./vantra-permission";
+import { buyerCountry, vantraPermission, vantraDeliveryPermitted } from "./vantra-permission";
 const at = "2026-12-11T02:46:00Z";
 it("ordinary advertising outside consent regions never authorizes customer matching", () => {
   expect(vantraPermission({ permitted: true, choice: "regional" }, "BR", at)).toMatchObject({ permitted: true, matching: false });
@@ -19,4 +19,15 @@ it("latest withdrawal or absent event permission blocks retries", () => {
   expect(vantraDeliveryPermitted(true, { permitted: true, withdrawn_at: at })).toBe(false);
   expect(vantraDeliveryPermitted(true, {})).toBe(false);
   expect(vantraDeliveryPermitted(true, { permitted: true })).toBe(true);
+});it("a Brazilian buyer is tracked even when the host strips the edge country header", () => {
+  const bare = new Request("https://loja.example/checkout");
+  const country = buyerCountry(bare, "BR");
+  expect(country).toBe("BR");
+  expect(vantraPermission({ permitted: true, choice: "regional", country: "BR" }, country, at).permitted).toBe(true);
+});
+it("the edge country wins over the browser one, and no country at all still blocks", () => {
+  const german = new Request("https://loja.example/checkout", { headers: { "cf-ipcountry": "DE" } });
+  expect(buyerCountry(german, "BR")).toBe("DE");
+  const bare = new Request("https://loja.example/checkout");
+  expect(vantraPermission({ permitted: true, choice: "regional" }, buyerCountry(bare, undefined), at).permitted).toBe(false);
 });

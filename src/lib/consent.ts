@@ -22,6 +22,12 @@ const CONSENT_COUNTRIES =
     ",",
   );
 let consentRegion: Promise<boolean> | undefined;
+let detectedCountry: string | undefined;
+/** Country the visitor's own connection resolved to; undefined while unknown. */
+export async function visitorCountry(): Promise<string | undefined> {
+  await isConsentRequiredRegion();
+  return detectedCountry;
+}
 const unsaved: Partial<Record<Purpose, Choice>> = {};
 
 function isPurpose(purpose: string): purpose is Purpose {
@@ -62,6 +68,7 @@ async function lookupConsentRegion(): Promise<boolean> {
     if (host !== location.hostname) return true;
     const country = trace.match(/^loc=([A-Z0-9]{2})$/m)?.[1];
     if (!country || country === "XX" || country === "T1") return true;
+    detectedCountry = country;
     return CONSENT_COUNTRIES.includes(country);
   } catch {
     return true;

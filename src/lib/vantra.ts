@@ -1,5 +1,5 @@
 import { getSessionId } from "./analytics";
-import { canTrack, readChoice } from "./consent";
+import { canTrack, readChoice, visitorCountry } from "./consent";
 declare global {
   interface Window { Vantra?: { track: (name: string) => void; linkOrder: (input: { transaction_id: string }) => void } }
 }
@@ -25,9 +25,10 @@ export function initiateVantraCheckout(isOffer: boolean) {
     try { sessionStorage.setItem(key, "1"); } catch { /* memory fallback */ }
   });
 }
-export async function readVantraAdvertising(): Promise<{ permitted: boolean; choice: "granted" | "denied" | "regional" }> {
+export async function readVantraAdvertising(): Promise<{ permitted: boolean; choice: "granted" | "denied" | "regional"; country?: string }> {
   const permitted = await canTrack("advertising");
-  return { permitted, choice: readChoice("advertising") ?? "regional" };
+  const country = await visitorCountry();
+  return { permitted, choice: readChoice("advertising") ?? "regional", ...(country ? { country } : {}) };
 }
 export function linkVantraOrder(transactionId: string) {
   if (!transactionId) return;

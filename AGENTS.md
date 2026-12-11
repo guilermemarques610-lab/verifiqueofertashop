@@ -49,6 +49,7 @@ Common findings:
 ## Migration architecture
 
 - Vantra uses one provider-independent outbox triggered by persisted charge/payment states; browser linking always uses the exact provider charge ID, and only provider-verified payment can enqueue a paid sale.
+- Resolve the buyer country through `buyerCountry` (edge header, edge request data, then the browser-resolved country): the host can strip the edge header, and an unknown country blocks every sales event.
 - Advertising permission is recorded with each order and checked again before every delivery; withdrawal requires that order's private tracking capability and never replays previously blocked events.
 - Preserve raw campaign query strings across funnel navigation; change only application-owned query fields without reserializing advertising parameters.
 - Campaign entry aliases redirect in request middleware before Router parsing, because parsing normalizes duplicate parameters and encoded query bytes.
