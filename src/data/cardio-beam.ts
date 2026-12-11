@@ -15,6 +15,12 @@ import videoCorridaCapa from "@/assets/products/cardio-beam/cardio-beam-video-co
 import videoObstaculos from "@/assets/products/cardio-beam/cardio-beam-video-obstaculos.mp4.asset.json";
 import videoObstaculosCapa from "@/assets/products/cardio-beam/cardio-beam-video-obstaculos-capa.jpg.asset.json";
 
+import perfilCamila from "@/assets/products/perfis/projetor-perfil-camila.jpg.asset.json";
+import perfilMarcos from "@/assets/products/perfis/projetor-perfil-marcos.jpg.asset.json";
+import perfilJuliana from "@/assets/products/perfis/projetor-perfil-juliana.jpg.asset.json";
+import perfilEduardo from "@/assets/products/perfis/projetor-perfil-eduardo.jpg.asset.json";
+import perfilBianca from "@/assets/products/perfis/projetor-perfil-bianca.jpg.asset.json";
+
 export const CARDIO_BEAM_PRODUCT_ID = "ref-grixay-cardio-beam";
 
 /** Preços por kit definidos pelo lojista. */
@@ -94,17 +100,17 @@ export const cardioBeamProduct: Product = {
     { name: "Pista de corrida projetada no piso da sala", video: "", videoMp4: videoCorrida.url, avatar: corPretoVerde.url, thumb: videoCorridaCapa.url, source: "manufacturer" },
     { name: "Pista de obstáculos em ação", video: "", videoMp4: videoObstaculos.url, avatar: corPretoVerde.url, thumb: videoObstaculosCapa.url, source: "manufacturer" },
   ],
-  // A página original não tem avaliações: a pedido do lojista, estes cinco depoimentos são textos de exemplo, sem fotos.
+  // A página original não tem avaliações: a pedido do lojista, estes cinco depoimentos são textos de exemplo com perfis enviados pelo lojista.
   reviewsTotal: 5,
   reviewsAverage: 4.8,
   reviewsWithMedia: "0",
   reviewsBreakdown: [],
   reviews: [
-    { name: "Camila Ribeiro", date: "2026-12-02 19:42:10", stars: 5, text: "Meus filhos amaram! Foi só ligar na tomada e apontar pro chão da sala que a pista já apareceu. Eles ficam correndo e pulando os obstáculos e nem lembram do celular. Chegou bem embalado e dentro do prazo.", avatar: "", avatarColor: "var(--muted-foreground)", photos: [] },
-    { name: "Marcos Vinícius", date: "2026-11-28 08:15:33", stars: 5, text: "Comprei pra dar uma animada no cardio em casa e gostei bastante. Não precisa de aplicativo nem de configurar nada, escolhe o jogo no próprio aparelho e pronto. Os quatro modos deixam o treino bem menos repetitivo.", avatar: "", avatarColor: "var(--muted-foreground)", photos: [] },
-    { name: "Juliana Prado", date: "2026-11-21 21:03:47", stars: 5, text: "Produto muito legal, virou a brincadeira da família no fim de semana. A gente reveza as partidas e todo mundo se mexe. Veio com o controle remoto e o cabo, tudo certinho. Recomendo!", avatar: "", avatarColor: "var(--muted-foreground)", photos: [] },
-    { name: "Eduardo Farias", date: "2026-11-16 14:27:05", stars: 4, text: "Funciona bem e a projeção é bonita. Só achei que com a sala muito clara a imagem perde um pouco de destaque, com a luz mais baixa fica ótimo. No mais, é leve, tem alça pra carregar e as crianças adoraram.", avatar: "", avatarColor: "var(--muted-foreground)", photos: [] },
-    { name: "Bianca Monteiro", date: "2026-11-09 10:51:22", stars: 5, text: "Peguei o kit com dois, um pra mim e outro pra presentear minha irmã. Projeta direitinho no piso e também testei no tapete e funcionou. Entrega rápida e atendimento atencioso.", avatar: "", avatarColor: "var(--muted-foreground)", photos: [] },
+    { name: "Camila Ribeiro", date: "2026-12-02 19:42:10", stars: 5, text: "Meus filhos amaram! Foi só ligar na tomada e apontar pro chão da sala que a pista já apareceu. Eles ficam correndo e pulando os obstáculos e nem lembram do celular. Chegou bem embalado e dentro do prazo.", avatar: perfilCamila.url, avatarColor: "var(--muted-foreground)", photos: [] },
+    { name: "Marcos Vinícius", date: "2026-11-28 08:15:33", stars: 5, text: "Comprei pra dar uma animada no cardio em casa e gostei bastante. Não precisa de aplicativo nem de configurar nada, escolhe o jogo no próprio aparelho e pronto. Os quatro modos deixam o treino bem menos repetitivo.", avatar: perfilMarcos.url, avatarColor: "var(--muted-foreground)", photos: [] },
+    { name: "Juliana Prado", date: "2026-11-21 21:03:47", stars: 5, text: "Produto muito legal, virou a brincadeira da família no fim de semana. A gente reveza as partidas e todo mundo se mexe. Veio com o controle remoto e o cabo, tudo certinho. Recomendo!", avatar: perfilJuliana.url, avatarColor: "var(--muted-foreground)", photos: [] },
+    { name: "Eduardo Farias", date: "2026-11-16 14:27:05", stars: 4, text: "Funciona bem e a projeção é bonita. Só achei que com a sala muito clara a imagem perde um pouco de destaque, com a luz mais baixa fica ótimo. No mais, é leve, tem alça pra carregar e as crianças adoraram.", avatar: perfilEduardo.url, avatarColor: "var(--muted-foreground)", photos: [] },
+    { name: "Bianca Monteiro", date: "2026-11-09 10:51:22", stars: 5, text: "Peguei o kit com dois, um pra mim e outro pra presentear minha irmã. Projeta direitinho no piso e também testei no tapete e funcionou. Entrega rápida e atendimento atencioso.", avatar: perfilBianca.url, avatarColor: "var(--muted-foreground)", photos: [] },
   ],
   store: { name: "Lar Achadinhos", storeReviews: "", soldCount: "", responseRate: "", onTimeRate: "", avatarColor: "oklch(0.588 0.233 12.18)" },
   moreFromStore: [],
