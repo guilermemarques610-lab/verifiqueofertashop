@@ -10,10 +10,10 @@ import { CheckCircle2, Circle, Radio, Save, ShieldCheck, Zap } from "lucide-reac
 export const Route = createFileRoute("/_authenticated/admin/api")({
   head: () => ({ meta: [
     { title: "API de pagamentos — Lar Achadinhos" },
-    { name: "description", content: "Configure PantherPay e as demais gateways e escolha a plataforma de Pix da Lar Achadinhos." },
+    { name: "description", content: "Configure as gateways e escolha a plataforma de Pix da Lar Achadinhos." },
     { name: "robots", content: "noindex" },
     { property: "og:title", content: "API de pagamentos — Lar Achadinhos" },
-    { property: "og:description", content: "Gerencie PantherPay e as plataformas de pagamento Pix no painel da loja." },
+    { property: "og:description", content: "Gerencie as plataformas de pagamento Pix no painel da loja." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }), component: PaymentSettings,
 });
