@@ -1,9 +1,10 @@
 import { test } from "vitest";
 import assert from "node:assert/strict";
-import { purchaseMetadata, vantraRetryMs, campaignDestination, consolidatedVantraItems } from "./vantra-model";
+import { purchaseMetadata, vantraRetryMs, campaignDestination, consolidatedVantraItems, offerCheckoutDestination } from "./vantra-model";
 test("front and additional purchases are identified by catalog ID, not price", () => {
   assert.deepEqual(purchaseMetadata([{ id:"ref-20455" }]),{ role:"front" });
-  assert.deepEqual(purchaseMetadata([{ id:"ref-20449" }]),{ role:"additional" });
+  assert.deepEqual(purchaseMetadata([{ id:"ref-20449" }]),{ role:"front" });
+  assert.deepEqual(purchaseMetadata([{ id:"ref-20449" }], true),{ role:"additional" });
 });
 test("first and second upsell use correct offer indexes", () => {
   assert.deepEqual(purchaseMetadata([{id:"upsell-bicicleta-spinning"}]),{role:"upsell",offerIndex:1});
@@ -15,6 +16,16 @@ test("downsell remains a separate purchase role", () => {
 test("all campaign query bytes survive offer redirects", () => {
   const query="?utm_source=tiktok&utm_medium=paid&utm_campaign=abc&utm_content=a%20b&utm_term=c&ttclid=TESTE_123&x=1&x=2";
   assert.equal(campaignDestination("/upsell2",query),`/upsell2${query}`);
+  assert.equal(offerCheckoutDestination(query), `/checkout${query}&origem=oferta`);
+  assert.equal(offerCheckoutDestination(`${query}&origem=retorno`), `/checkout${query}&origem=oferta`);
+});
+test("consolidated bump quantities and shipping sum to the full Pix amount", () => {
+  const parts = consolidatedVantraItems([
+    { id: "main", price: 39.9, quantity: 2 },
+    { id: "bump", price: 8, quantity: 3 },
+  ], 5.5, ["bump"]);
+  assert.deepEqual(parts, [{ role: "front", amount: 85.3 }, { role: "order_bump", amount: 24 }]);
+  assert.equal(Math.round((parts ?? []).reduce((sum, part) => sum + part.amount, 0) * 100), 10930);
 });
 test("failed delivery backoff increases and is capped at one hour", () => {
   assert.equal(vantraRetryMs(1),30000); assert.equal(vantraRetryMs(2),60000); assert.equal(vantraRetryMs(10),3600000);

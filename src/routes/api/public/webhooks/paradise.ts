@@ -12,7 +12,6 @@ export const Route = createFileRoute("/api/public/webhooks/paradise")({
       let parsed;
       try { parsed = notification.safeParse(JSON.parse(await request.text())); } catch { return new Response("payload inválido", { status: 400 }); }
       if (!parsed.success) return new Response("aviso inválido", { status: 400 });
-      if (parsed.data.status && parsed.data.status.toLowerCase() !== "approved") return new Response("ok");
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const { data: order } = await supabaseAdmin.from("pix_orders").select("id,status,amount,charge_id")
         .eq("provider", "paradise").eq("charge_id", parsed.data.transaction_id).maybeSingle();

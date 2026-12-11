@@ -1,5 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { getProduct } from "@/data/products";
+import { replaceQueryParam, removeQueryParam } from "@/lib/vantra-model";
 
 /** Oferta direta da bicicleta spinning ergométrica (catálogo ref-20450). */
 const BICYCLE_PRODUCT_ID = "ref-20450";
@@ -32,13 +33,10 @@ export const Route = createFileRoute("/bicicleta")({
     };
   },
   beforeLoad: ({ location }) => {
-    const params = new URLSearchParams(location.searchStr);
-    params.set("id", BICYCLE_PRODUCT_ID);
-    params.delete("add");
+    const search = replaceQueryParam(removeQueryParam(location.searchStr, "add"), "id", BICYCLE_PRODUCT_ID);
     throw redirect({
-      to: "/produto",
-      search: Object.fromEntries(params),
-      hash: location.hash.replace(/^#/, ""),
+      href: `/produto${search}${location.hash ? `#${location.hash.replace(/^#/, "")}` : ""}`,
+      reloadDocument: true,
     });
   },
   component: BicicletaRedirect,

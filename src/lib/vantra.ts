@@ -1,4 +1,5 @@
 import { getSessionId } from "./analytics";
+import { canTrack, readChoice } from "./consent";
 declare global {
   interface Window { Vantra?: { track: (name: string) => void; linkOrder: (input: { transaction_id: string }) => void } }
 }
@@ -6,16 +7,16 @@ const checkoutSent = new Set<string>();
 const linked = new Set<string>();
 export function waitForVantra(action: (api: NonNullable<Window["Vantra"]>) => void) {
   const started = Date.now();
-  const attempt = () => {
-    if (WindowIsPrivate()) return;
+  const attempt = async () => {
+    if (WindowIsPrivate() || !await canTrack("advertising")) return;
     if (window.Vantra) { try { action(window.Vantra); } catch { /* tracker never blocks checkout */ } return; }
-    if (Date.now() - started < 10_000) window.setTimeout(attempt, 250);
+    if (Date.now() - started < 10_000) window.setTimeout(() => { attempt().catch(() => {}); }, 250);
   };
-  attempt();
+  attempt().catch(() => {});
 }
-function WindowIsPrivate() { return /^\/(admin|auth|rastreio|confirmacao)/.test(window.location.pathname); }
+function WindowIsPrivate() { return /^\/(admin|auth|rastreio|confirmacao|acompanhar-pedido)/.test(window.location.pathname); }
 export function initiateVantraCheckout(isOffer: boolean) {
-  if (isOffer) return;
+  if (isOffer || window.location.pathname !== "/checkout") return;
   const key = `vantra-checkout:${getSessionId()}`;
   waitForVantra(api => {
     try { if (sessionStorage.getItem(key)) return; } catch { /* memory fallback */ }
@@ -23,6 +24,10 @@ export function initiateVantraCheckout(isOffer: boolean) {
     api.track("InitiateCheckout"); checkoutSent.add(key);
     try { sessionStorage.setItem(key, "1"); } catch { /* memory fallback */ }
   });
+}
+export async function readVantraAdvertising(): Promise<{ permitted: boolean; choice: "granted" | "denied" | "regional" }> {
+  const permitted = await canTrack("advertising");
+  return { permitted, choice: readChoice("advertising") ?? "regional" };
 }
 export function linkVantraOrder(transactionId: string) {
   if (!transactionId) return;

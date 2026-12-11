@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
 const notification = z.object({
-  event: z.enum(["pix.created", "pix.paid", "pix.canceled"]),
+  event: z.string().min(1).max(60),
   account: z.string().max(160).optional(),
   charge: z.object({
     id: z.string().regex(/^[a-zA-Z0-9_-]+$/).min(1).max(160),
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/api/public/webhooks/lulapay")({
       let parsed;
       try { parsed = notification.safeParse(JSON.parse(raw)); } catch { return new Response("payload inválido", { status: 400 }); }
       if (!parsed.success) return new Response("aviso inválido", { status: 400 });
-      if (parsed.data.event === "pix.created") return new Response("ok");
+      if (!parsed.data.event.startsWith("pix.")) return new Response("ok");
       const { data: order } = await supabaseAdmin.from("pix_orders").select("id,status,amount,charge_id")
         .eq("provider", "lulapay").eq("charge_id", parsed.data.charge.id).maybeSingle();
       if (!order) return new Response("ok");

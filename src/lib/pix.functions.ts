@@ -7,6 +7,7 @@ import { existingPixResult, kirvusMayCheck, KIRVUS_CHECK_INTERVAL_MS, LOOKUP_INT
 import { purchaseMetadata, consolidatedVantraItems } from "./vantra-model";
 import { getCatalogItem, product as defaultProduct, type Product } from "@/data/products";
 import { toImportedProduct } from "./imported-catalog";
+import { advertisingInput, vantraPermission } from "./vantra-permission";
 
 /**
  * Cobrança Pix da loja.
@@ -30,6 +31,7 @@ export type CriarPixInput = {
   trackingToken?: string;
   parentOrder?: { id: string; trackingToken: string } | undefined;
   campaignParams?: Record<string, string>;
+  advertising?: { permitted: boolean; choice: "granted" | "denied" | "regional" };
 };
 
 export type CriarPixResult = {
@@ -61,6 +63,7 @@ export const criarCobrancaPix = createServerFn({ method: "POST" })
       paymentAttempt: text(input.paymentAttempt, 100),
       trackingToken: /^[a-f0-9]{64}$/.test(input.trackingToken ?? "") ? input.trackingToken : null,
       parentOrder: input.parentOrder,
+      advertising: advertisingInput.parse(input.advertising),
       campaignParams: Object.fromEntries(Object.entries(input.campaignParams ?? {}).filter(([k,v]) => k.length <= 100 && typeof v === "string").map(([k,v]) => [k, v.slice(0,512)])),
       shippingFee,
       items: input.items.map((item) => ({ id: text(item?.id, 120), quantity: item?.quantity })),
@@ -105,20 +108,24 @@ export const criarCobrancaPix = createServerFn({ method: "POST" })
     catch (error) { return { orderId: null, qrcode: null, expiresAt: null, real: false, aviso: error instanceof Error ? error.message : "Confira os dados de pagamento." }; }
     // A database unique key is the concurrency boundary, not the button state.
     const attempt = data.paymentAttempt || crypto.randomUUID();
-    const metadata = purchaseMetadata(items);
+    let metadata = purchaseMetadata(items);
     let parentTransactionId: string | null = null;
-    if (data.parentOrder && metadata.role !== "front") {
+    if (data.parentOrder) {
       const { data: parent } = await supabaseAdmin.from("pix_orders").select("charge_id,status,payment_verified_at,tracking_access_hash,purchase_role").eq("id", data.parentOrder.id).maybeSingle();
       if (parent?.status === "pago" && parent.payment_verified_at && parent.purchase_role === "front" && await trackingAccessMatches(data.parentOrder.trackingToken, parent.tracking_access_hash)) parentTransactionId = parent.charge_id;
     }
+    if (parentTransactionId && metadata.role === "front") metadata = purchaseMetadata(items, true);
+    const { getRequest } = await import("@tanstack/react-start/server");
+    const permission = vantraPermission(data.advertising, getRequest().headers.get("cf-ipcountry"), new Date().toISOString());
     const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify([data.sessionId, attempt, items, data.shippingFee, data.customer])));
     const key = Array.from(new Uint8Array(digest), (n) => n.toString(16).padStart(2, "0")).join("");
     const { data: created, error } = await supabaseAdmin.from("pix_orders").insert({
       session_id: data.sessionId, amount: amount, items: items,
       customer: data.customer, provider: gateway.provider, email: data.customer['email'] || null,
       payment_attempt_key: key, payment_creation_state: "creating",
-      vantra_enabled: true, purchase_role: metadata.role, offer_index: metadata.offerIndex ?? null,
-      parent_transaction_id: parentTransactionId, campaign_params: data.campaignParams,
+      vantra_enabled: permission.permitted, vantra_permission: permission,
+      purchase_role: metadata.role, offer_index: metadata.offerIndex ?? null,
+      parent_transaction_id: parentTransactionId, campaign_params: permission.permitted ? data.campaignParams : {},
       vantra_items: consolidatedVantraItems(items, data.shippingFee),
       tracking_access_hash: await trackingAccessHashForOrder(data.trackingToken),
     }).select("id").single();
@@ -181,8 +188,9 @@ export const criarCobrancaPix = createServerFn({ method: "POST" })
       ]);
       await finishNoncriticalTask((background) => notifyPushcut("gerado", { amount: amount }, background ? 3000 : 500));
       const { deliverVantra } = await import("./vantra-delivery.server");
-      // Without a background lifetime the outbox retry delivers it; never hold the Pix screen for Vantra.
-      await finishNoncriticalTask(async (background) => { if (background) await deliverVantra(supabaseAdmin, process.env['VANTRA_WEBHOOK_URL'], id); });
+      // Send pending now; hosts with a lifetime extension keep the Pix screen immediate.
+      // Without one, bounded delivery completes here and failures remain in the durable outbox.
+      await finishNoncriticalTask(deliverVantra(supabaseAdmin, process.env['VANTRA_WEBHOOK_URL'], id));
 
       return {
         orderId: id,
@@ -310,9 +318,10 @@ export const consultarPagamentoPix = createServerFn({ method: "POST" })
 
     try {
       const charge = await gateway.find((order.charge_id));
+      if (!paymentAmountMatches((order.amount), charge.amount)) return { status: order.status, paid: false };
       const { observePayment } = await import("./payment-observation.server");
       await observePayment(supabaseAdmin, order.id, order.provider ?? "unknown", "poll", charge.paid ? "paid_lookup" : charge.status);
-      if (!charge.paid || !paymentAmountMatches((order.amount), charge.amount)) return { status: charge.status, paid: false };
+      if (!charge.paid) return { status: charge.status, paid: false };
       const { confirmOrderPaid } = await import("@/lib/pix-confirm.server");
       await confirmOrderPaid(supabaseAdmin, (order.id));
       return { status: "pago", paid: true, trackingReady: accessAllowed };

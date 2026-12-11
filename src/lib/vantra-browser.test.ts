@@ -1,0 +1,63 @@
+import { afterEach, expect, it, vi } from "vitest";
+const { permission } = vi.hoisted(() => ({ permission: vi.fn(async () => true) }));
+vi.mock("./analytics", () => ({ getSessionId: () => "vantra-test-session" }));
+vi.mock("./consent", () => ({ canTrack: permission, readChoice: () => null }));
+afterEach(() => {
+  vi.useRealTimers();
+  vi.resetModules();
+  delete window.Vantra;
+  sessionStorage.clear();
+  permission.mockResolvedValue(true);
+});
+it("main checkout is tracked only once per session even after module reload", async () => {
+  history.replaceState(null, "", "/checkout");
+  const track = vi.fn();
+  window.Vantra = { track, linkOrder: vi.fn() };
+  const first = await import("./vantra");
+  first.initiateVantraCheckout(false);
+  first.initiateVantraCheckout(false);
+  await vi.waitFor(() => expect(track).toHaveBeenCalledTimes(1));
+  vi.resetModules();
+  const reloaded = await import("./vantra");
+  reloaded.initiateVantraCheckout(false);
+  await Promise.resolve();
+  expect(track).toHaveBeenCalledTimes(1);
+  expect(track).toHaveBeenCalledWith("InitiateCheckout");
+});
+it("offers and return checkouts never send a second InitiateCheckout", async () => {
+  const track = vi.fn();
+  window.Vantra = { track, linkOrder: vi.fn() };
+  const api = await import("./vantra");
+  history.replaceState(null, "", "/checkout");
+  api.initiateVantraCheckout(true);
+  history.replaceState(null, "", "/checkout02");
+  api.initiateVantraCheckout(false);
+  await Promise.resolve();
+  expect(track).not.toHaveBeenCalled();
+});
+it("late tracker loading is retried and links the unmodified gateway transaction", async () => {
+  vi.useFakeTimers();
+  history.replaceState(null, "", "/checkout");
+  const api = await import("./vantra");
+  api.linkVantraOrder("EXACT_gateway-123");
+  await vi.advanceTimersByTimeAsync(500);
+  const linkOrder = vi.fn();
+  window.Vantra = { track: vi.fn(), linkOrder };
+  await vi.advanceTimersByTimeAsync(500);
+  api.linkVantraOrder("EXACT_gateway-123");
+  await vi.advanceTimersByTimeAsync(250);
+  expect(linkOrder).toHaveBeenCalledTimes(1);
+  expect(linkOrder).toHaveBeenCalledWith({ transaction_id: "EXACT_gateway-123" });
+});
+it("denied advertising prevents linking and does not replay the blocked event", async () => {
+  permission.mockResolvedValue(false);
+  history.replaceState(null, "", "/checkout");
+  const linkOrder = vi.fn();
+  window.Vantra = { track: vi.fn(), linkOrder };
+  const api = await import("./vantra");
+  api.linkVantraOrder("blocked-charge");
+  await Promise.resolve();
+  permission.mockResolvedValue(true);
+  await Promise.resolve();
+  expect(linkOrder).not.toHaveBeenCalled();
+});

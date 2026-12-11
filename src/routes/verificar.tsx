@@ -2,12 +2,19 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 
 /** The gate now lives at the site root; campaign links to /verificar keep working. */
 export const Route = createFileRoute("/verificar")({
-  head: () => ({ meta: [{ name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [
+    { title: "Abrir loja — Lar Achadinhos" },
+    { name: "description", content: "Acesso à loja Lar Achadinhos com ofertas para sua casa." },
+    { property: "og:title", content: "Abrir loja — Lar Achadinhos" },
+    { property: "og:description", content: "Acesse as ofertas da Lar Achadinhos." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   beforeLoad: ({ location }) => {
     throw redirect({
-      to: "/",
-      search: Object.fromEntries(new URLSearchParams(location.searchStr)),
-      hash: location.hash.replace(/^#/, ""),
+      href: `/loja${location.searchStr}${location.hash ? `#${location.hash.replace(/^#/, "")}` : ""}`,
+      reloadDocument: true,
     });
   },
   component: VerificarRedirect,

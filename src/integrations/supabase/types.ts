@@ -522,6 +522,7 @@ export type Database = {
           tracking_url: string | null
           vantra_enabled: boolean
           vantra_items: Json | null
+          vantra_permission: NonNullable<Json>
         }
         ComputedFields: never
         Insert: {
@@ -556,6 +557,7 @@ export type Database = {
           tracking_url?: string | null
           vantra_enabled?: boolean
           vantra_items?: Json | null
+          vantra_permission?: NonNullable<Json>
         }
         Update: {
           amount?: number
@@ -589,6 +591,7 @@ export type Database = {
           tracking_url?: string | null
           vantra_enabled?: boolean
           vantra_items?: Json | null
+          vantra_permission?: NonNullable<Json>
         }
         Relationships: []
       }

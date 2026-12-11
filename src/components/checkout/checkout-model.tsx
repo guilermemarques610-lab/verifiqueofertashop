@@ -24,7 +24,7 @@ import { readCheckoutAddress, saveCheckoutAddress } from "@/lib/checkout-address
 import { saveLastOrder, saveTrackingCandidate, readPaidOrders } from "@/lib/last-order";
 import { getPostPurchaseDestination } from "@/lib/post-purchase-flow";
 import { copyTextToClipboard } from "@/lib/clipboard";
-import { initiateVantraCheckout, linkVantraOrder } from "@/lib/vantra";
+import { initiateVantraCheckout, linkVantraOrder, readVantraAdvertising } from "@/lib/vantra";
 import { campaignDestination, purchaseMetadata } from "@/lib/vantra-model";
 import { FieldId, Address, emptyAddress, SHIPPING_OPTIONS, DEFAULT_SHIPPING, REQUIRED_FIELDS,       validarCampo, useCouponCountdown,   } from "./checkout-shared";
 
@@ -328,8 +328,9 @@ const finalizarCompra = async () => {
     pedidoTracked.current = tracked;
     pedidoValor.current = total;
     const pedido = {
+      advertising: await readVantraAdvertising(),
       campaignParams: Object.fromEntries(new URLSearchParams(window.location.search)),
-      parentOrder: (() => { const parent = readPaidOrders().find(order => purchaseMetadata(order.items ?? []).role === "front"); return parent?.trackingToken ? {id:parent.id,trackingToken:parent.trackingToken} : undefined; })(),
+      parentOrder: (() => { if (origem !== "oferta") return undefined; const parent = readPaidOrders().toReversed().find(order => purchaseMetadata(order.items ?? []).role === "front"); return parent?.trackingToken ? {id:parent.id,trackingToken:parent.trackingToken} : undefined; })(),
       paymentAttempt: paymentAttempt.current ?? (paymentAttempt.current = crypto.randomUUID()),
       sessionId: getSessionId(),
       amount: total,

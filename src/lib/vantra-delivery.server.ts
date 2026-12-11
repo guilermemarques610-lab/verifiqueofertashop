@@ -1,13 +1,20 @@
 import { vantraDeliveryTimeoutMs, vantraRetryMs } from "./vantra-model";
+import { vantraDeliveryPermitted } from "./vantra-permission";
 type Client = Awaited<typeof import("@/integrations/supabase/client.server")>["supabaseAdmin"];
 /** URL stays inside server handler call sites. No payloads or token-bearing URLs logged. */
 export async function deliverVantra(client: Client, url: string | undefined, orderId?: string) {
   if (!url) return;
-  const target = new URL(url);
+  let target: URL;
+  try { target = new URL(url); } catch { return; }
   if (target.protocol !== "https:" || target.hostname !== "vantratrack.com") return;
   const { data: rows, error } = await client.rpc("claim_vantra_deliveries", (orderId ? { _order_id: orderId } : {}));
   if (error) throw error;
   for (const row of rows ?? []) {
+    // Re-read the latest permission after claiming, before every send or retry.
+    const { data: order, error: orderError } = await client.from("pix_orders")
+      .select("vantra_enabled,vantra_permission").eq("id", row.order_id).maybeSingle();
+    if (orderError) throw orderError;
+    if (!order || !vantraDeliveryPermitted(order.vantra_enabled, order.vantra_permission)) continue;
     let delivered = false;
     try {
       // Workers reject redirect:"error" before sending; "manual" keeps redirects unfollowed and 3xx is not ok.

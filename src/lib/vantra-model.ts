@@ -1,12 +1,11 @@
 import { UPSELL_BIKE_ID, UPSELL_OFFER_ID, DOWNSELL_BIKE_ID, DOWNSELL_BOX_ID, DOWNSELL_JBL_ID, DOWNSELL_JBL_FINAL_ID, orderBumps } from "@/data/products";
-export function purchaseMetadata(items: readonly { id: string }[]) {
+export function purchaseMetadata(items: readonly { id: string }[], additional = false) {
   const id = items.find(item => !orderBumps.some(bump => bump.id === item.id))?.id ?? items[0]?.id ?? "";
   if (id === UPSELL_BIKE_ID) return { role: "upsell", offerIndex: 1 };
   if (id === UPSELL_OFFER_ID) return { role: "upsell", offerIndex: 2 };
   if ([DOWNSELL_BIKE_ID, DOWNSELL_BOX_ID, DOWNSELL_JBL_ID, DOWNSELL_JBL_FINAL_ID].includes(id)) return { role: "downsell", offerIndex: id === DOWNSELL_BIKE_ID ? 1 : id === DOWNSELL_BOX_ID ? 2 : 3 };
   if (items.every(item => orderBumps.some(bump => bump.id === item.id)) && items.length) return { role: "order_bump" };
-  if (id.startsWith("ref-20455")) return { role: "front" };
-  return { role: "additional" };
+  return { role: additional ? "additional" : "front" };
 }
 export function consolidatedVantraItems(items: readonly { id: string; price: number; quantity: number }[], shippingFee: number, bumpIds = orderBumps.map(bump => bump.id)) {
   if (!items.some(item => bumpIds.includes(item.id)) || items.every(item => bumpIds.includes(item.id))) return null;
@@ -22,7 +21,19 @@ export function campaignDestination(path: string, search: string) {
   return `${path}${search && !search.startsWith("?") ? "?" : ""}${search}`;
 }
 export function offerCheckoutDestination(search: string) {
-  const params = new URLSearchParams(search);
-  params.set("origem", "oferta");
-  return campaignDestination("/checkout", `?${params.toString()}`);
+  return campaignDestination("/checkout", replaceQueryParam(search, "origem", "oferta"));
+}
+
+/** Only the named application parameter changes; campaign bytes and duplicate keys stay intact. */
+export function replaceQueryParam(search: string, key: string, value: string) {
+  const cleaned = removeQueryParam(search, key).replace(/^\?/, "");
+  return `?${cleaned ? `${cleaned}&` : ""}${encodeURIComponent(key)}=${encodeURIComponent(value)}`;
+}
+export function removeQueryParam(search: string, key: string) {
+  const fields = search.replace(/^\?/, "").split("&").filter(field => {
+    try { return decodeURIComponent((field.split("=")[0] ?? "").replace(/\+/g, " ")) !== key; }
+    catch { return true; }
+  });
+  if (fields.length === 1 && fields[0] === "") fields.pop();
+  return fields.length ? `?${fields.join("&")}` : "";
 }

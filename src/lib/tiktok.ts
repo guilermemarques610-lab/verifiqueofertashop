@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { visitDay } from "./visit-session";
+import { canTrack, readChoice } from "./consent";
 /**
  * Pixel do TikTok Ads.
  *
@@ -351,6 +352,8 @@ export async function identifyTikTok(input: {
   externalId?: string | undefined;
 }) {
   if (typeof window === "undefined") return;
+  // Matching contacts always requires an explicit advertising acceptance.
+  if (readChoice("advertising") !== "granted" || !await canTrack("advertising")) return;
   const payload: Record<string, unknown> = {};
   if (input.email) payload["email"] = await sha256(input.email);
   if (input.phone) {

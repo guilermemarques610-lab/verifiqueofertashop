@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { currency, getUpsellOffer } from "@/data/products";
 import { useCart } from "@/lib/cart";
 import { logStoreEvent } from "@/lib/analytics";
@@ -56,7 +57,7 @@ export function OfferPage(props: OfferPageProps) {
 
   const aceitar = () => {
     void logStoreEvent(`${props.eventName}:aceito`);
-    startDirectPurchase(item, 1);
+    flushSync(() => startDirectPurchase(item, 1));
     window.location.assign(offerCheckoutDestination(window.location.search));
   };
   const recusar = () => {

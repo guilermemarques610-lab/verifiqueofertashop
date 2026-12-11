@@ -1,4 +1,5 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { flushSync } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import { ChevronRight, Check, ShieldCheck, X } from "lucide-react";
 import { currency } from "@/data/products";
@@ -63,7 +64,6 @@ function CartPage() {
     retainItems,
     endDirectPurchase,
   } = useCart();
-  const navigate = useNavigate();
   const [selected, setSelected] = useState<string[]>([]);
   const previousItemIds = useRef<string[]>([]);
 
@@ -241,9 +241,9 @@ function CartPage() {
               <button
                 className="shrink-0 whitespace-nowrap rounded-full bg-brand px-5 py-3 text-sm font-bold text-brand-foreground disabled:opacity-50"
                 disabled={selectedCount === 0}
-                onClick={async () => {
+                onClick={() => {
                   const selectedItems = items.filter((item) => isOn(item.id));
-                  retainItems(selected);
+                  flushSync(() => retainItems(selected));
                   void trackInitiateCheckout(
                     selectedItems.map((i) => ({
                       id: i.id,
@@ -252,11 +252,7 @@ function CartPage() {
                       quantity: i.quantity,
                     })),
                   ).catch(() => {});
-                  try {
-                    await navigate({ to: "/checkout", search: (prev) => prev });
-                  } catch {
-                    window.location.assign(`/checkout${window.location.search}`);
-                  }
+                  window.location.assign(`/checkout${window.location.search}`);
                 }}
               >
                 Finalizar compra ({selectedCount})

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { currency, getUpsellOffer } from "@/data/products";
@@ -42,7 +43,7 @@ export function OfferModal(props: { open: boolean; onOpenChange: (open: boolean)
 
   const aceitar = () => {
     void logStoreEvent(`${props.spec.eventName}:aceito`);
-    startDirectPurchase(item, 1);
+    flushSync(() => startDirectPurchase(item, 1));
     props.onOpenChange(false);
     window.location.assign(offerCheckoutDestination(window.location.search));
   };

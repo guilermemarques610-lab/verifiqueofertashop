@@ -14,7 +14,7 @@ export const Route = createFileRoute("/api/public/webhooks/hidefy")({
       try { parsed = event.safeParse(JSON.parse(raw)); } catch { return new Response("payload inválido", { status: 400 }); }
       if (!parsed.success) return new Response("ok"); // evento de teste do painel
       console.info("HideFy webhook", { delivery: request.headers.get("x-hidefy-delivery-id"), type: parsed.data.type, charge: parsed.data.data.id });
-      if (parsed.data.type !== "charge.paid") return new Response("ok"); // pago nunca volta atrás; demais eventos não liberam
+      if (!parsed.data.type.startsWith("charge.")) return new Response("ok"); // Todo estado vem da consulta autenticada, não do aviso.
       const { data: order } = await supabaseAdmin.from("pix_orders").select("id,status,amount,charge_id")
         .eq("provider", "hidefy").eq("charge_id", parsed.data.data.id).maybeSingle();
       if (!order) return new Response("ok");

@@ -2,6 +2,18 @@ import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/r
 
 import { renderErrorPage } from "./lib/error-page";
 import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
+import { campaignEntryRedirect } from "./lib/campaign-entry";
+
+const campaignEntryMiddleware = createMiddleware().server(async ({ next }) => {
+  const { getRequest } = await import("@tanstack/react-start/server");
+  const request = getRequest();
+  if (request.method === "GET") {
+    const url = new URL(request.url);
+    const destination = campaignEntryRedirect(url.pathname, url.search);
+    if (destination) return new Response(null, { status: 302, headers: { Location: destination } });
+  }
+  return next();
+});
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
@@ -33,5 +45,5 @@ const csrfMiddleware = createCsrfMiddleware({
 // project did not intentionally replace it.
 export const startInstance = createStart(() => ({
   functionMiddleware: [attachSupabaseAuth],
-  requestMiddleware: [errorMiddleware, csrfMiddleware],
+  requestMiddleware: [errorMiddleware, csrfMiddleware, campaignEntryMiddleware],
 }));

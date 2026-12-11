@@ -21,7 +21,7 @@ function fixture(verified = true, failReversal = false, deliver = false) {
         error: null,
         select: () => query,
         eq: () => query,
-        maybeSingle: async () => ({ data: table === "pix_orders" ? { vantra_enabled: true, payment_verified_at: verified ? "2026-11-28T18:00:00Z" : null } : paid, error: null }),
+        maybeSingle: async () => ({ data: table === "pix_orders" ? { vantra_enabled: true, vantra_permission: { permitted: true }, payment_verified_at: verified ? "2026-11-28T18:00:00Z" : null } : paid, error: null }),
         upsert: async (row: Record<string, unknown>, options: { ignoreDuplicates: boolean }) => {
           if (table === "vantra_deliveries") {
             if (failReversal) return { error: new Error("database unavailable") };

@@ -15,9 +15,8 @@ export const Route = createFileRoute("/")({
   }),
   beforeLoad: ({ location }) => {
     throw redirect({
-      to: "/loja",
-      search: Object.fromEntries(new URLSearchParams(location.searchStr)),
-      hash: location.hash.replace(/^#/, ""),
+      href: `/loja${location.searchStr}${location.hash ? `#${location.hash.replace(/^#/, "")}` : ""}`,
+      reloadDocument: true,
     });
   },
   component: () => null,

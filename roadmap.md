@@ -1,5 +1,13 @@
 # Importação da loja original
 
+## Conexão Vantra solicitada
+- [x] Corrigir identificação de todos os produtos principais como front, distinguir ofertas por ID e preservar parâmetros brutos na entrada, links, checkout e ofertas.
+- [x] Proteger tracker, vínculos e envios: sem resposta, bloquear regiões de consentimento e localização desconhecida; página de privacidade permite autorização/recusa, contatos exigem aceite explícito e retirada bloqueia reenvios.
+- [x] Guardar o destino como segredo e criar fila transacional de pending/paid/cancelled; reembolsos confirmados reutilizam o mesmo ID; reenvio imediato e agendamento a cada hora (24 execuções/dia).
+- [x] Conferir loja → produto → checkout, uma iniciação por sessão, recusa e bloqueio regional no navegador com tracker simulado; testar fila real em transação desfeita, sem cobrança ou conversão externa.
+- [ ] Escolha definitiva do aviso de autorização — aguardando resposta; padrão provisório sem aviso, bloqueando rastreamento nas regiões que exigem consentimento.
+- [ ] Publicar e confirmar recebimento real na Vantra com Pix pago e parâmetros teste_vantra/TESTE_123 — aguardando publicação e pagamento do lojista; nenhuma venda real enviada neste teste.
+
 - [x] Restaurar visual, catálogo e todas as telas do repositório, removendo a simplificação.
 - [x] Recriar as tabelas e controles de acesso no Lovable Cloud.
 - [x] Conferir o ZIP: fotos dos produtos são referências inacessíveis, não arquivos reais.

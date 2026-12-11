@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import {  useNavigate, useHydrated, useLocation } from "@tanstack/react-router";
 
 import {  getProduct, getStoreSuggestions, product as defaultProduct, type Product } from "@/data/products";
@@ -167,22 +168,17 @@ const addCurrent = (qty = 1) => {
     if (addedTimer.current) clearTimeout(addedTimer.current);
     addedTimer.current = setTimeout(() => setAdded(false), 3200);
   };
-const buyNow = async (qty = 1) => {
-    if (busy) return;
+const buyNow = (qty = 1): Promise<void> => {
+    if (busy) return Promise.resolve();
     setBusy(true);
     const item = colorItem();
-    startDirectPurchase(item, qty);
+    flushSync(() => startDirectPurchase(item, qty));
     // A slow/blocked tracking request must never trap a buyer on the offer.
     void trackInitiateCheckout([
       { id: item.id, title: item.title, price: unitPrice, quantity: qty },
     ]).catch(() => {});
-    try {
-      await navigate({ to: "/checkout", search: (prev) => prev });
-    } catch {
-      window.location.assign(`/checkout${window.location.search}`);
-    } finally {
-      setBusy(false);
-    }
+    window.location.assign(`/checkout${window.location.search}`);
+    return Promise.resolve();
   };
 const handleGallery0 = (e: React.PointerEvent<HTMLDivElement>) => {
               galleryGesture.current = { x: e.clientX, y: e.clientY, scrollLeft: galleryRef.current?.scrollLeft ?? 0, moved: false };

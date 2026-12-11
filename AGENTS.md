@@ -48,6 +48,10 @@ Common findings:
 
 ## Migration architecture
 
+- Vantra uses one provider-independent outbox triggered by persisted charge/payment states; browser linking always uses the exact provider charge ID, and only provider-verified payment can enqueue a paid sale.
+- Advertising permission is recorded with each order and checked again before every delivery; withdrawal requires that order's private tracking capability and never replays previously blocked events.
+- Preserve raw campaign query strings across funnel navigation; change only application-owned query fields without reserializing advertising parameters.
+- Campaign entry aliases redirect in request middleware before Router parsing, because parsing normalizes duplicate parameters and encoded query bytes.
 - Keep the sale description in a dedicated shared constant used by all description-capable payment adapters; do not couple it to item names or customer identity.
 - Keep the target TanStack runtime bootstrap and generated Cloud clients when importing source so authentication and deployment bindings remain valid.
 - Preserve source storefront, cart, checkout, admin and public callback routes; fix incompatibilities in place instead of replacing the application with simplified screens.

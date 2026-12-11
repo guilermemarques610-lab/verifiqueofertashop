@@ -20,6 +20,8 @@ import { NoZoom } from "../components/NoZoom";
 import { FunnelTracker } from "../components/FunnelTracker";
 import { installEditorPreview, isEditorPreview } from "../lib/editor-preview";
 import { useHydrated } from "@tanstack/react-router";
+import { consentDefaults } from "../lib/consent-defaults";
+import { CampaignNavigation } from "../components/CampaignNavigation";
 const CartProvider = lazy(() => import("../lib/cart").then((module) => ({ default: module.CartProvider })));
 const ProductPage = lazy(() => import("../components/store/ProductPage").then((module) => ({ default: module.ProductPage })));
 
@@ -100,6 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
     scripts: [
+      { children: consentDefaults },
       {
         // Salto imediato para o domínio oficial (antes de qualquer clique).
         // Roda no <head>, então o visitante nunca fica numa página "morta"
@@ -156,12 +159,14 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
         <CanonicalHost />
+        <CampaignNavigation />
         <NoZoom />
         {!privateOrderPage && !editorPreview && <FunnelTracker />}
         {!privateOrderPage && !adminPage && !editorPreview && <Tracking />}
         {!privateOrderPage && !adminPage && !editorPreview && <ClarityTracker />}
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         {lightweight || privateOrderPage ? <Outlet /> : <Suspense fallback={<div role="status" aria-label="Carregando loja" className="min-h-screen bg-background" />}><CartProvider><Outlet /></CartProvider></Suspense>}
+        {!adminPage && <footer className="bg-background px-4 py-5 text-center text-xs text-muted-foreground"><a href="/privacidade" className="underline">Privacidade e escolhas de publicidade</a></footer>}
     </QueryClientProvider>
   );
 }
