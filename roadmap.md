@@ -32,4 +32,5 @@
 - [ ] Projetor: cor "Branco e roxo" existe no site e aparece no carrossel, mas não é opção de compra — aguardando o usuário decidir. Duas fotos do carrossel têm texto em inglês.
 - [x] Ofertas do pedido: foto nova da garantia estendida (enviada pelo usuário) e frigobar no lugar do ar-condicionado 9000 BTUs.
 - [x] Conferir e fornecer os sete webhooks publicados das gateways (avisos vazios respondem, sem criar pedidos) e preparar a reabertura do formulário seguro.
-- [ ] Configurar e testar as gateways, com HideFy como principal — aguardando envio das credenciais pelo formulário seguro.
+- [x] Paradise ativa: `prod_5e12b7877db21402` configurado como `productHash` padrão, webhook corrigido para o domínio atual e Pix real de R$ 20,00 gerado e consultado (`PARP9DZ1TW5`, pendente); a adquirente recusou R$ 1,00 por exigir mínimo de R$ 20,00.
+- [ ] Concluir a liberação das demais gateways — FreePay depende de adquirente configurada; Korvex, LulaPay e PantherPay dependem dos respectivos provedores.
