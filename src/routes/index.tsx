@@ -4,9 +4,9 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Lar Achadinhos" },
+      { title: "Achadinhos da Thay" },
       { name: "description", content: "Artigos e utilidades para o seu lar." },
-      { property: "og:title", content: "Lar Achadinhos" },
+      { property: "og:title", content: "Achadinhos da Thay" },
       { property: "og:description", content: "Artigos e utilidades para o seu lar." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

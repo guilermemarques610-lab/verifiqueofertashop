@@ -11,10 +11,10 @@ import { isValidPresellCoupon, PRESELL_COUPON } from "@/lib/presell-coupon";
 export const Route = createFileRoute("/verificacao02")({
   head: () => ({
     meta: [
-      { title: "Você ganhou um super desconto — Lar Achadinhos" },
-      { name: "description", content: "Digite seu cupom e libere a oferta exclusiva da esteira na Lar Achadinhos." },
-      { property: "og:title", content: "Você ganhou um super desconto — Lar Achadinhos" },
-      { property: "og:description", content: "Digite seu cupom e libere a oferta exclusiva da esteira na Lar Achadinhos." },
+      { title: "Você ganhou um super desconto — Achadinhos da Thay" },
+      { name: "description", content: "Digite seu cupom e libere a oferta exclusiva da esteira na Achadinhos da Thay." },
+      { property: "og:title", content: "Você ganhou um super desconto — Achadinhos da Thay" },
+      { property: "og:description", content: "Digite seu cupom e libere a oferta exclusiva da esteira na Achadinhos da Thay." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex" },

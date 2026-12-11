@@ -60,3 +60,4 @@ Common findings:
 - Large screens are split into a model hook, a thin view and numbered part components under `src/components/checkout/` and `src/components/store/product-detail/`; the route or page file only wires them, which keeps every file under the lint size limit without changing markup.
 - Read provider, storage and message payloads through `src/lib/payment-response.ts` helpers or tolerant Zod schemas (`.catch`/`safeParse`), never strict parses: real provider data varies and a rejected payload must not block a payment or a page.
 - Disable the active payment provider by passing an empty provider name to `select_payment_provider`; the function treats it as none, so no null cast is needed.
+- The store name comes from `OFFICIAL_STORE_NAME` in `src/data/store-name.ts` for product data; imported rows never override it, so a cloned listing cannot show its source shop.

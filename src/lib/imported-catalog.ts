@@ -1,3 +1,4 @@
+import { OFFICIAL_STORE_NAME } from "@/data/store-name";
 import type { Database } from "@/integrations/supabase/types";
 import type { Product } from "@/data/products";
 import { cleanDescription } from "./clone-import";
@@ -134,7 +135,7 @@ export function toImportedProduct(row: ImportedProductRow, baseProduct: Product)
     reviewsSourceStoreTotal: undefined,
     store: {
       ...baseProduct.store,
-      name: row.store_name || baseProduct.store.name,
+      name: OFFICIAL_STORE_NAME,
       storeReviews: "",
       soldCount: "",
       responseRate: "",

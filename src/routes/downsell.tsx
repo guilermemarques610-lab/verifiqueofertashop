@@ -5,7 +5,7 @@ import { OfferPage } from "@/components/store/OfferPage";
 export const Route = createFileRoute("/downsell")({
   head: () => ({
     meta: [
-      { title: "Mini JBL para o seu treino | Lar Achadinhos" },
+      { title: "Mini JBL para o seu treino | Achadinhos da Thay" },
       { name: "description", content: "JBL Charge 6 para quem quer som no treino sem ocupar espaço." },
       { name: "robots", content: "noindex" },
       { property: "og:title", content: "Mini JBL para o seu treino" },

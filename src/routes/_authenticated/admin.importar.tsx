@@ -8,7 +8,7 @@ import extensionAsset from "@/assets/clonador-extensao.zip.asset.json";
 
 export const Route = createFileRoute("/_authenticated/admin/importar")({
   head: () => ({ meta: [
-    { title: "Importar do TikTok | Lar Achadinhos" },
+    { title: "Importar do TikTok | Achadinhos da Thay" },
     { name: "description", content: "Clone produtos do TikTok Shop para o catálogo da loja." },
     { name: "robots", content: "noindex" },
     { property: "og:title", content: "Importar do TikTok" },

@@ -29,7 +29,7 @@ export function orderEmailProps(model: OrderEmailModel, fields: Record<string, s
     buttonText: fillOrderEmail(model.button_text, fields),
     // A saved generic/external URL must never replace this customer's private link.
     trackingUrl: fields["link_rastreio"] || "", signature: fillOrderEmail(model.signature, fields),
-    altLinkText: fillOrderEmail(model.alt_link_text, fields), senderName: model.sender_name || "Lar Achadinhos",
+    altLinkText: fillOrderEmail(model.alt_link_text, fields), senderName: model.sender_name || "Achadinhos da Thay",
     accent: /^#[a-f0-9]{6}$/i.test(model.accent_color) ? model.accent_color : "#f26522", test,
   };
 }

@@ -1,3 +1,4 @@
+import { OFFICIAL_STORE_NAME } from "@/data/store-name";
 import { Link } from "@tanstack/react-router";
 import { Bookmark } from "lucide-react";
 import { ChevronLeft } from "lucide-react";
@@ -164,7 +165,7 @@ export function ProductPart1({ model }: { model: Model }) {
             <span className="text-brand">({product.id === "ref-20457" ? `${christmasTreeReviewReference.count.toLocaleString("pt-BR")} avaliações` : `${product.ratingCount}${product.reviewsOrigin && Number(product.reviewsWithMedia) > 0 ? " com fotos" : ""}`})</span>
             {product.reviewsOrigin && product.id !== "ref-20457" && <span>· {product.reviewsTotal} avaliações no total</span>}
             <span>{product.soldCount} vendidos</span>
-            <span>{product.reviewsOrigin ? "Dados da loja de referência" : "Avaliações do produto. Lar Achadinhos"}</span>
+            <span>{product.reviewsOrigin ? "Dados da loja de referência" : `Avaliações do produto. ${OFFICIAL_STORE_NAME}`}</span>
           </p>}
 
         </section>

@@ -1,3 +1,4 @@
+import { OFFICIAL_STORE_NAME } from "@/data/store-name";
 import { createFileRoute } from "@tanstack/react-router";
 import { getProduct, product } from "@/data/products";
 import { ProductPage } from "@/components/store/ProductPage";
@@ -28,9 +29,9 @@ export const Route = createFileRoute("/produto")({
     return ({
     links: image ? [{ rel: "preload", as: "image", href: image, fetchPriority: "high" }] : [],
     meta: [
-      { title: `${product.title} — Lar Achadinhos` },
+      { title: `${product.title} — ${OFFICIAL_STORE_NAME}` },
       { name: "description", content: `${product.title}. Frete grátis, devoluções gratuitas em 30 dias e pagamento 100% seguro.` },
-      { property: "og:title", content: `${product.title} — Lar Achadinhos` },
+      { property: "og:title", content: `${product.title} — ${OFFICIAL_STORE_NAME}` },
       { property: "og:description", content: "Frete grátis, devoluções gratuitas em 30 dias e pagamento 100% seguro." },
       { property: "og:type", content: "product" },
       { name: "twitter:card", content: "summary_large_image" },

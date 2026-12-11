@@ -74,7 +74,7 @@ export function CheckoutPart1({ model }: { model: Model }) {
               <div className="flex items-center gap-2">
                 <StoreLogo className="size-8" />
                 <span className="text-[13px] font-semibold">
-                   Lar Achadinhos ({itemsLabel})
+                   Achadinhos da Thay ({itemsLabel})
                 </span>
                 <img src={tagLoja} alt="Loja Estrela" className="h-4 w-auto shrink-0" />
               </div>

@@ -23,7 +23,7 @@ import { StoreLogo } from "@/components/store/StoreLogo";
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
-      { title: "Painel da loja | Lar Achadinhos" },
+      { title: "Painel da loja | Achadinhos da Thay" },
       { name: "description", content: "Visitantes online, Pix gerados, pagamentos e serviços de Pix da loja." },
       { name: "robots", content: "noindex" },
       { property: "og:title", content: "Painel da loja" },
@@ -79,7 +79,7 @@ function AdminLayout() {
           <div className={`flex min-w-0 items-center gap-3 ${collapsed ? "lg:justify-center" : ""}`}>
             <StoreLogo className="size-9" />
             <div className={`min-w-0 ${collapsed ? "lg:hidden" : ""}`}>
-              <p className="truncate font-display text-sm font-bold">Lar Achadinhos</p>
+              <p className="truncate font-display text-sm font-bold">Achadinhos da Thay</p>
               <p className="text-[10px] uppercase text-muted-foreground">Central de operações</p>
             </div>
           </div>

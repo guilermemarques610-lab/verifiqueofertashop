@@ -3,10 +3,10 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 /** The gate now lives at the site root; campaign links to /verificar keep working. */
 export const Route = createFileRoute("/verificar")({
   head: () => ({ meta: [
-    { title: "Abrir loja — Lar Achadinhos" },
-    { name: "description", content: "Acesso à loja Lar Achadinhos com ofertas para sua casa." },
-    { property: "og:title", content: "Abrir loja — Lar Achadinhos" },
-    { property: "og:description", content: "Acesse as ofertas da Lar Achadinhos." },
+    { title: "Abrir loja — Achadinhos da Thay" },
+    { name: "description", content: "Acesso à loja Achadinhos da Thay com ofertas para sua casa." },
+    { property: "og:title", content: "Abrir loja — Achadinhos da Thay" },
+    { property: "og:description", content: "Acesse as ofertas da Achadinhos da Thay." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
     { name: "robots", content: "noindex" },

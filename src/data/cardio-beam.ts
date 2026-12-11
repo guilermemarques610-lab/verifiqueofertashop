@@ -1,3 +1,4 @@
+import { OFFICIAL_STORE_NAME } from "@/data/store-name";
 import { z } from "zod";
 import type { Product, Variation } from "./products";
 import galeria1 from "@/assets/products/cardio-beam/cardio-beam-galeria-01.jpg.asset.json";
@@ -112,7 +113,7 @@ export const cardioBeamProduct: Product = {
     { name: "Eduardo Farias", date: "2026-11-16 14:27:05", stars: 4, text: "Funciona bem e a projeção é bonita. Só achei que com a sala muito clara a imagem perde um pouco de destaque, com a luz mais baixa fica ótimo. No mais, é leve, tem alça pra carregar e as crianças adoraram.", avatar: perfilEduardo.url, avatarColor: "var(--muted-foreground)", photos: [] },
     { name: "Bianca Monteiro", date: "2026-11-09 10:51:22", stars: 5, text: "Peguei o kit com dois, um pra mim e outro pra presentear minha irmã. Projeta direitinho no piso e também testei no tapete e funcionou. Entrega rápida e atendimento atencioso.", avatar: perfilBianca.url, avatarColor: "var(--muted-foreground)", photos: [] },
   ],
-  store: { name: "Lar Achadinhos", storeReviews: "", soldCount: "", responseRate: "", onTimeRate: "", avatarColor: "oklch(0.588 0.233 12.18)" },
+  store: { name: OFFICIAL_STORE_NAME, storeReviews: "", soldCount: "", responseRate: "", onTimeRate: "", avatarColor: "oklch(0.588 0.233 12.18)" },
   moreFromStore: [],
   description: [
     "## Mova-se · Jogue · Repita",

@@ -46,3 +46,4 @@
 - [ ] Confirmar pagamento e entrega do webhook da cobrança HideFy — aguardando pagamento real; geração no checkout verificada, aprovação ainda não testada.
 - [ ] Concluir a liberação das demais gateways — FreePay depende de adquirente configurada; Korvex, LulaPay e PantherPay dependem dos respectivos provedores.
 - [x] Vantra não recebia "Pix gerado": a loja não identificava o país do comprador (ficava "desconhecido") e bloqueava o envio. Corrigido usando também o país detectado no navegador; Pix de teste R$ 83,90 (pedido `aa64e16f-5812-4f41-9aac-9ff6acddc1d8`, "Teste Vantra Pendente") registrado como BR e aviso pendente aceito pela Vantra. Os dois pedidos anteriores (03:30 e 03:35 UTC) ficaram bloqueados e não são reenviados.
+- [x] Nome da loja trocado de "Lar Achadinhos" para "Achadinhos da Thay" no site inteiro, produtos (inclusive importados, que mostravam "Rep Store Brasil") e e-mails, a pedido do lojista.

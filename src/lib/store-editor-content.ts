@@ -1,3 +1,4 @@
+import { OFFICIAL_STORE_NAME } from "@/data/store-name";
 import { products as catalogProducts, type Product } from "@/data/products";
 import logoAsset from "@/assets/achadinhos-da-thay-logo.png.asset.json";
 import bannerAsset from "@/assets/cartinha.png";
@@ -119,7 +120,7 @@ export function createDefaultStoreContent(): StoreContent {
   return {
     schemaVersion: 1,
     store: {
-      name: first?.store.name ?? "Lar Achadinhos",
+      name: first?.store.name ?? OFFICIAL_STORE_NAME,
       logoUrl: logoAsset.url,
       coverUrl: first?.images[0] ?? "",
       topNotice: "Devoluções gratuitas · Frete grátis",

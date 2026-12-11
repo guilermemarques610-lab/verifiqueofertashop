@@ -31,13 +31,13 @@ export const Route = createFileRoute("/checkout")({
   }),
   head: () => ({
     meta: [
-      { title: "Finalizar pedido — Lar Achadinhos" },
+      { title: "Finalizar pedido — Achadinhos da Thay" },
       {
         name: "description",
         content:
           "Revise seu pedido, informe o endereço de entrega, escolha o método de envio e finalize o pagamento via Pix.",
       },
-      { property: "og:title", content: "Resumo do pedido — Lar Achadinhos" },
+      { property: "og:title", content: "Resumo do pedido — Achadinhos da Thay" },
       {
         property: "og:description",
         content: "Endereço, entrega e pagamento via Pix com desconto exclusivo.",

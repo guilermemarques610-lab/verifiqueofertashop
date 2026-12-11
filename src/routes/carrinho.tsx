@@ -15,12 +15,12 @@ import { reconcileCartSelection } from "@/lib/cart-selection";
 export const Route = createFileRoute("/carrinho")({
   head: () => ({
     meta: [
-      { title: "Carrinho — Lar Achadinhos" },
+      { title: "Carrinho — Achadinhos da Thay" },
       {
         name: "description",
         content: "Confira os itens do seu carrinho, ajuste as quantidades e finalize a compra.",
       },
-      { property: "og:title", content: "Carrinho — Lar Achadinhos" },
+      { property: "og:title", content: "Carrinho — Achadinhos da Thay" },
       {
         property: "og:description",
         content: "Confira os itens do seu carrinho e finalize a compra com frete grátis.",

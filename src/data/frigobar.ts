@@ -1,3 +1,4 @@
+import { OFFICIAL_STORE_NAME } from "@/data/store-name";
 import type { Product } from "./products";
 import frigobar1 from "@/assets/products/frigobar-restored/frigobar-1.webp.asset.json";
 import frigobar2 from "@/assets/products/frigobar-restored/frigobar-2.webp.asset.json";
@@ -213,7 +214,7 @@ export const frigobarProduct: Product = {
     },
   ],
   store: {
-    name: "Lar Achadinhos",
+    name: OFFICIAL_STORE_NAME,
     storeReviews: "",
     soldCount: "",
     responseRate: "",

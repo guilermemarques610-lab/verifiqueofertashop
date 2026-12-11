@@ -12,13 +12,13 @@ import { PackageSearch } from "lucide-react";
 export const Route = createFileRoute("/obrigado")({
   head: () => ({
     meta: [
-      { title: "Pedido confirmado — Lar Achadinhos" },
+      { title: "Pedido confirmado — Achadinhos da Thay" },
       {
         name: "description",
         content: "Você recebe o código de rastreio e todos os detalhes da compra por e-mail.",
       },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Pedido confirmado — Lar Achadinhos" },
+      { property: "og:title", content: "Pedido confirmado — Achadinhos da Thay" },
       {
         property: "og:description",
         content: "Seu código de rastreio e os detalhes da compra chegam direto no seu e-mail.",
@@ -54,7 +54,7 @@ function ObrigadoPage() {
       <div className="mx-auto w-full max-w-md">
         <div className="flex items-center justify-center gap-2 pb-4">
           <StoreLogo className="size-7" />
-          <span className="text-sm font-bold">Lar Achadinhos</span>
+          <span className="text-sm font-bold">Achadinhos da Thay</span>
         </div>
 
         <section className="rounded-2xl bg-background p-6 text-center shadow-sm">

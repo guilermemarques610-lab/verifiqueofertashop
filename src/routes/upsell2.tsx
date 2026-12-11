@@ -5,7 +5,7 @@ import { OfferPage } from "@/components/store/OfferPage";
 export const Route = createFileRoute("/upsell2")({
   head: () => ({
     meta: [
-      { title: "Oferta exclusiva para seu treino | Lar Achadinhos" },
+      { title: "Oferta exclusiva para seu treino | Achadinhos da Thay" },
       { name: "description", content: "JBL PartyBox Stage 320 em uma oferta única para quem está montando o treino em casa." },
       { name: "robots", content: "noindex" },
       { property: "og:title", content: "Oferta exclusiva: treine com som de verdade" },

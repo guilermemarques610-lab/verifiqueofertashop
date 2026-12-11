@@ -77,7 +77,7 @@ export function OfferPage(props: OfferPageProps) {
       <main className="mx-auto w-full max-w-md px-4">
         <div className="flex items-center justify-center gap-2 py-4">
           <StoreLogo className="size-7" />
-          <span className="text-sm font-bold">Lar Achadinhos</span>
+          <span className="text-sm font-bold">Achadinhos da Thay</span>
         </div>
         <section className="rounded-2xl bg-background p-5 text-center shadow-sm">
           <span className="inline-block rounded-full bg-brand-soft px-3 py-1 text-[11px] font-bold uppercase text-brand-soft-foreground">

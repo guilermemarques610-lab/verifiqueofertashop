@@ -9,10 +9,10 @@ import { Button } from "@/components/ui/button";
 import { CheckCircle2, Circle, Radio, Save, ShieldCheck, Zap } from "lucide-react";
 export const Route = createFileRoute("/_authenticated/admin/api")({
   head: () => ({ meta: [
-    { title: "API de pagamentos — Lar Achadinhos" },
-    { name: "description", content: "Configure as gateways e escolha a plataforma de Pix da Lar Achadinhos." },
+    { title: "API de pagamentos — Achadinhos da Thay" },
+    { name: "description", content: "Configure as gateways e escolha a plataforma de Pix da Achadinhos da Thay." },
     { name: "robots", content: "noindex" },
-    { property: "og:title", content: "API de pagamentos — Lar Achadinhos" },
+    { property: "og:title", content: "API de pagamentos — Achadinhos da Thay" },
     { property: "og:description", content: "Gerencie as plataformas de pagamento Pix no painel da loja." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }), component: PaymentSettings,

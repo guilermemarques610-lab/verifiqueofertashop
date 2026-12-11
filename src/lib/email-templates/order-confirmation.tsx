@@ -24,10 +24,10 @@ interface Props {
 const Email = ({ customerName, orderId, items, total, trackingUrl }: Props) => (
   <Html lang="pt-BR" dir="ltr">
     <Head />
-    <Preview>Pagamento confirmado. Seu pedido na Lar Achadinhos já está em preparação.</Preview>
+    <Preview>Pagamento confirmado. Seu pedido na Achadinhos da Thay já está em preparação.</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Text style={brand}>Lar Achadinhos</Text>
+        <Text style={brand}>Achadinhos da Thay</Text>
         <Heading style={heading}>Pagamento confirmado!</Heading>
         <Text style={paragraph}>Olá{customerName ? `, ${customerName}` : ''}! Recebemos o pagamento do seu pedido e agora ele já está em preparação.</Text>
         <Section style={summary}>
@@ -43,7 +43,7 @@ const Email = ({ customerName, orderId, items, total, trackingUrl }: Props) => (
           </Section>
         ) : null}
         <Hr style={divider} />
-        <Text style={footer}>Atendimento Lar Achadinhos</Text>
+        <Text style={footer}>Atendimento Achadinhos da Thay</Text>
       </Container>
     </Body>
   </Html>

@@ -5,7 +5,7 @@ import { OfferPage } from "@/components/store/OfferPage";
 export const Route = createFileRoute("/upsell")({
   head: () => ({
     meta: [
-      { title: "Oferta exclusiva: complete sua academia em casa | Lar Achadinhos" },
+      { title: "Oferta exclusiva: complete sua academia em casa | Achadinhos da Thay" },
       { name: "description", content: "Bicicleta Spinning com oferta única para quem acabou de comprar a esteira." },
       { name: "robots", content: "noindex" },
       { property: "og:title", content: "Oferta exclusiva: bicicleta spinning" },

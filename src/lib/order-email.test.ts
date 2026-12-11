@@ -7,7 +7,7 @@ import { resendPaidOrderEmail, sendPaidOrderEmail, sendPanelEmailTest } from "./
 
 const model: OrderEmailModel = { id: "model", name: "Novo modelo", enabled: true, is_default: false, product_id: null, delay_hours: 0,
   subject: "Pedido {{pedido}}", body: "{{nome}} comprou {{itens}} por {{valor}}, código {{rastreio}}", title: "Confirmado", highlight: "Olá {{nome}}",
-  button_text: "Acompanhar meu pedido", button_url: "https://example.invalid/wrong", accent_color: "#f26522", signature: "Atendimento", alt_link_text: "", sender_name: "Lar Achadinhos", reply_to: null };
+  button_text: "Acompanhar meu pedido", button_url: "https://example.invalid/wrong", accent_color: "#f26522", signature: "Atendimento", alt_link_text: "", sender_name: "Achadinhos da Thay", reply_to: null };
 
 it("sends only an enabled immediate model matching this purchase", () => {
   assert.equal(selectOrderEmailModel([{ ...model, enabled: false }], []), null);

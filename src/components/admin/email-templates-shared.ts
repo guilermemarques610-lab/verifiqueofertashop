@@ -32,7 +32,7 @@ export const NOVO: Omit<Template, "id" | "position"> = {
   delay_hours: 0,
   enabled: false,
   product_id: null,
-  sender_name: "Lar Achadinhos",
+  sender_name: "Achadinhos da Thay",
   sender_email: null,
   reply_to: null,
   title: "Pedido postado",

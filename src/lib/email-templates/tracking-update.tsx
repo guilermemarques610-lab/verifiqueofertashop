@@ -29,7 +29,7 @@ const Email = ({ customerName, orderId, statusLabel, description, location, trac
     <Preview>{statusLabel || 'Há uma nova atualização no rastreio do seu pedido.'}</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Text style={brand}>Lar Achadinhos</Text>
+        <Text style={brand}>Achadinhos da Thay</Text>
         <Heading style={heading}>Atualização do seu pedido</Heading>
         <Text style={paragraph}>Olá{customerName ? `, ${customerName}` : ''}! Seu pedido{orderId ? ` ${orderId}` : ''} teve uma nova movimentação.</Text>
         <Section style={updateBox}>
@@ -44,7 +44,7 @@ const Email = ({ customerName, orderId, statusLabel, description, location, trac
           </Section>
         ) : null}
         <Hr style={divider} />
-        <Text style={footer}>Atendimento Lar Achadinhos</Text>
+        <Text style={footer}>Atendimento Achadinhos da Thay</Text>
       </Container>
     </Body>
   </Html>
